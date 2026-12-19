@@ -15,7 +15,6 @@ Physical motion is currently paused. On 19 Dec, the MG90S servo heated up during
 Missing submission items still to add before final judging:
 - Demo video (1-2 min, FirmGen + board running): `[PENDING]`
 - FirmGen task list screenshots (generated plan and iteration history): `[PENDING: drop into firmgen/screenshots/]`
-- FirmGen exported chat file (`Export Chat` on FirmGen Home screen): `[PENDING: drop into firmgen/chat_export/]`
 - Team group photo and final selection of 4-6 photos: `[PENDING: candidate build photos are in photos/candidates/]`
 - Team name confirmation (`PROJECT_CONTEXT.md` lists Team 24 / Divyakriti Prabhu Uma; `RUN-GUIDE.md` lists TEAM JAARVISS)
 - Final Gerber confirmation (`pcb/gerbers/` holds `Output/PCB/gerbers/` plus `Tester-Controller-FINAL.zip`)
@@ -236,7 +235,9 @@ Every reply ends with `#DONE`:
 
 - Prompt archive and plan: [`firmgen/prompts/`](firmgen/prompts/)
 - Task list screenshots (generated plan + iteration history): `[PENDING: upload to firmgen/screenshots/]`
-- Exported chat file (`Export Chat`, top-right of FirmGen Home screen): `[PENDING: upload to firmgen/chat_export/]`
+- Exported chat files (CraftifAI `Export Chat`):
+  - Main project chat (Dec 19, 2026): [`firmgen/chat_export/main_project_chat-833cce4f-191f-4bd5-85ae-1e21ee6a4562.html`](firmgen/chat_export/main_project_chat-833cce4f-191f-4bd5-85ae-1e21ee6a4562.html)
+  - MCU setup / bench chat (Dec 18, 2026): [`firmgen/chat_export/mcu_setup_chat-b215dec1-a3a2-4380-ae7f-fad668ca5e6c.html`](firmgen/chat_export/mcu_setup_chat-b215dec1-a3a2-4380-ae7f-fad668ca5e6c.html)
 
 ## Measured results and logs
 
