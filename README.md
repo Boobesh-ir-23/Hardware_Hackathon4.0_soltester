@@ -16,7 +16,6 @@ Missing submission items still to add before final judging:
 - Demo video (1-2 min, FirmGen + board running): `[PENDING]`
 - FirmGen active Task List plan screenshot (iteration prompts are uploaded in `firmgen/screenshots/`; add a screenshot of the open Task List panel if available): `[OPTIONAL / PENDING]`
 - Team group photo and final selection of 4-6 photos: `[PENDING: candidate build photos are in photos/candidates/]`
-- Team name confirmation (`PROJECT_CONTEXT.md` lists Team 24 / Divyakriti Prabhu Uma; `RUN-GUIDE.md` lists TEAM JAARVISS)
 - Final Gerber confirmation (`pcb/gerbers/` holds `Output/PCB/gerbers/` plus `Tester-Controller-FINAL.zip`)
 
 ## Demo video
@@ -361,5 +360,5 @@ Additional candidate files: [`early.jpg`](photos/candidates/early.jpg), [`scales
 ## Team
 
 - Event: PCB Cupid Hardware Hackathon 4.0 (KCT Coimbatore, 16-19 Dec 2026)
-- Team: `[CONFIRM: Team 24 / Divyakriti Prabhu Uma vs TEAM JAARVISS]`
-- Member listed in context: Boobesh IR (3rd-year B.E. EEE, SSN College of Engineering)
+- Team: Team Jaarvis (no.24)
+- Members: Divyakriti, JaiPrakash, Avinash, and Boobesh (3rd year, SSN College of Engineering)
