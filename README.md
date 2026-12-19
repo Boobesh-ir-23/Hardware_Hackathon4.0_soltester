@@ -14,7 +14,7 @@ Physical motion is currently paused. On 19 Dec, the MG90S servo heated up during
 
 Missing submission items still to add before final judging:
 - Demo video (1-2 min, FirmGen + board running): `[PENDING]`
-- FirmGen task list screenshots (generated plan and iteration history): `[PENDING: drop into firmgen/screenshots/]`
+- FirmGen active Task List plan screenshot (iteration prompts are uploaded in `firmgen/screenshots/`; add a screenshot of the open Task List panel if available): `[OPTIONAL / PENDING]`
 - Team group photo and final selection of 4-6 photos: `[PENDING: candidate build photos are in photos/candidates/]`
 - Team name confirmation (`PROJECT_CONTEXT.md` lists Team 24 / Divyakriti Prabhu Uma; `RUN-GUIDE.md` lists TEAM JAARVISS)
 - Final Gerber confirmation (`pcb/gerbers/` holds `Output/PCB/gerbers/` plus `Tester-Controller-FINAL.zip`)
@@ -137,7 +137,8 @@ Schematic PDF: [`pcb/docs/Schematic.pdf`](pcb/docs/Schematic.pdf)
 
 | Asset | File |
 |---|---|
-| Full assembly CAD (`.STEP`) | [`cad/OnHand.step`](cad/OnHand.step) |
+| Full assembly CAD (`.STEP`, final built design) | [`cad/OnHand.step`](cad/OnHand.step) |
+| Earlier CAD revisions (`.STEP`) | [`cad/previous_revisions/Compact.step`](cad/previous_revisions/Compact.step), [`cad/previous_revisions/Traverse.step`](cad/previous_revisions/Traverse.step) |
 | Assembly renders | [`cad/renders/OnHand.png`](cad/renders/OnHand.png), [`How-the-servo-fits.png`](cad/renders/How-the-servo-fits.png), [`Where-the-home-switches-are.png`](cad/renders/Where-the-home-switches-are.png), [`Where-the-PCB-goes.png`](cad/renders/Where-the-PCB-goes.png) |
 | Laser cut (3 mm acrylic, 68 parts) | [`cad/laser_cut_acrylic_3mm/Sheet600x450.dxf`](cad/laser_cut_acrylic_3mm/Sheet600x450.dxf), [`01_ACRYLIC_ONLY_3mm.stl`](cad/laser_cut_acrylic_3mm/01_ACRYLIC_ONLY_3mm.stl), [`Sheet-key.svg`](cad/laser_cut_acrylic_3mm/Sheet-key.svg) |
 | 3D print (PLA, 17 parts) | [`cad/3d_print_pla/02_PLA_ONLY.stl`](cad/3d_print_pla/02_PLA_ONLY.stl) and [`cad/3d_print_pla/single parts/`](cad/3d_print_pla/single%20parts/) |
@@ -234,7 +235,23 @@ Every reply ends with `#DONE`:
 ### FirmGen deliverables
 
 - Prompt archive and plan: [`firmgen/prompts/`](firmgen/prompts/)
-- Task list screenshots (generated plan + iteration history): `[PENDING: upload to firmgen/screenshots/]`
+- FirmGen iteration screenshots (task/clarification flow):
+  - Note: an additional screenshot showing the expanded **Task List** plan view can be added if captured.
+
+<p align="center"><img src="firmgen/screenshots/01_firmgen_ui_glyph_pinout_mismatch.jpg" alt="FirmGen desktop UI showing Glyph S3 pinout mismatch debug iteration" width="760"></p>
+
+*FirmGen desktop UI showing `stepper_test`, ESP32-S3 detection, Live Intelligence panel, and the `Report LED not blinking` iteration (catching the USB-OTG GPIO15 vs Glyph S3 mismatch).*
+
+<table>
+  <tr>
+    <td><img src="firmgen/screenshots/02_firmgen_gpio21_polarity_prompt.png" alt="FirmGen prompt confirming APP_LED_GPIO updated from 15 to 21 and asking LED polarity" width="420"></td>
+    <td><img src="firmgen/screenshots/03_firmgen_motor_identification_prompt.png" alt="FirmGen motor identification prompt for ULN2003 boards" width="420"></td>
+  </tr>
+  <tr>
+    <td>Updated `APP_LED_GPIO` from 15 to 21 and requested Glyph S3 LED polarity</td>
+    <td>Motor identification prompt verifying exact model and steps/rev for ULN2003</td>
+  </tr>
+</table>
 - Exported chat files (CraftifAI `Export Chat`):
   - Main project chat (Dec 19, 2026): [`firmgen/chat_export/main_project_chat-833cce4f-191f-4bd5-85ae-1e21ee6a4562.html`](firmgen/chat_export/main_project_chat-833cce4f-191f-4bd5-85ae-1e21ee6a4562.html)
   - MCU setup / bench chat (Dec 18, 2026): [`firmgen/chat_export/mcu_setup_chat-b215dec1-a3a2-4380-ae7f-fad668ca5e6c.html`](firmgen/chat_export/mcu_setup_chat-b215dec1-a3a2-4380-ae7f-fad668ca5e6c.html)
