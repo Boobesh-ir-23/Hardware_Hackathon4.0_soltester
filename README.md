@@ -5,7 +5,13 @@ SolTester is a low-cost automated bare PCB inspection prototype that explores ca
 
 **Repository:** https://github.com/Boobesh-ir-23/Hardware_Hackathon4.0_soltester
 
-![SolTester full 3D assembly](cad/renders/OnHand.png)
+![SolTester built hardware prototype](photos/soltester_prototype_hero.jpg)
+
+## Demo Video
+
+[![SolTester Demo Video](https://img.youtube.com/vi/Y9Y4i48g_1M/hqdefault.jpg)](https://youtu.be/Y9Y4i48g_1M)
+
+Watch the demo video: https://youtu.be/Y9Y4i48g_1M
 
 ## Problem Statement and Intended Users
 
