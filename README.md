@@ -1,42 +1,27 @@
 # SolTester
+## Single-Probe Capacitive Bare-PCB Inspection System
 
-Low-cost, single-probe capacitive bare PCB tester built for Problem Statement 10 at PCB Cupid Hardware Hackathon 4.0 (KCT Coimbatore, 16-19 Dec 2026).
+SolTester is a low-cost automated bare PCB inspection prototype that explores capacitance-based screening for potential open circuits, short circuits, and net integrity defects using a single movable probe.
 
-Repo: `https://github.com/Boobesh-ir-23/Hardware_Hackathon4.0_soltester`
+**Repository:** https://github.com/Boobesh-ir-23/Hardware_Hackathon4.0_soltester
 
 ![SolTester full 3D assembly](cad/renders/OnHand.png)
 
-## Status on 19 Dec 2026
+## Problem Statement and Intended Users
 
-This repository contains the mechanical CAD, controller PCB KiCad files and Gerbers, PlatformIO test firmware, FirmGen ESP-IDF v5.5 project, Gerber-to-capacitance browser app, and raw scan logs collected during the hackathon.
+Published research reports bare-board defect rates of approximately 5% for single-sided boards and 5–10% for plated-through-hole boards (Renbi and Delsing, IMAPS 2011). Late-stage defect detection can substantially increase manufacturing and rework costs (NXP). A fabrication-related Vcc–GND short may also cause electrical damage during initial power-up (KiCad forum reference below).
 
-Physical motion is currently paused. On 19 Dec, the MG90S servo heated up during an experimental `-90` degree stroke trial (~305 us pulse vs 500-2,500 us on one MG90S datasheet). No golden-board reference has been saved yet, and the full 73-pad scan has not completed. All numbers below come from measured logs or cited sources.
+Commercial flying probe systems can be cost prohibitive for student laboratories and small prototype facilities. The cited pricing references list an IndiaMART offering at ₹11,50,000 excluding tax and published estimates in the approximate range of $50,000–$500,000.
 
-Missing submission items still to add before final judging:
-- Demo video (1-2 min, FirmGen + board running): `[PENDING]`
-- FirmGen active Task List plan screenshot (iteration prompts are uploaded in `firmgen/screenshots/`; add a screenshot of the open Task List panel if available): `[OPTIONAL / PENDING]`
-- Team group photo and final selection of 4-6 photos: `[PENDING: candidate build photos are in photos/candidates/]`
-- Final Gerber confirmation (`pcb/gerbers/` holds `Output/PCB/gerbers/` plus `Tester-Controller-FINAL.zip`)
+Problem Statement 10 calls for an affordable automated system to inspect bare PCBs for open circuits, short circuits, and incorrect connections against expected net data, identify potential fault locations, and accommodate different board designs with minimal fixture changes.
 
-## Demo video
+**Target users:** educational hardware laboratories, independent prototype developers, and small-batch assembly facilities seeking preliminary bare-board screening before component assembly.
 
-`[PENDING: add 1-2 min demo video link here]`
+## Operating Principle
 
-## Problem and target users
+The bare PCB is positioned over a grounded aluminium reference plate, separated by a thin insulating layer. PCB copper features couple capacitively to the reference plate; the measured response depends on copper area, geometry, dielectric spacing, and surrounding conductive structures.
 
-Bare-board defect rates are reported at 5% for single-sided boards and 5-10% for plated-through-hole boards (Renbi and Delsing, IMAPS 2011). Catching a defect later in assembly costs roughly 10 times as much (NXP). A single Vcc-GND fab short can blow a fuse or destroy parts on first power-up (KiCad forum thread below).
-
-Commercial flying-probe testers are priced well outside student labs and small prototype shops: Rs 11,50,000 excluding tax on IndiaMART, and roughly $50k-$500k in published ranges (OpenFPT report, Accio).
-
-PS 10 asks for an affordable, automated system that checks bare PCBs for opens, shorts, and wrong connections against expected net data, reports fault locations, and handles different board designs with minimal fixture changes.
-
-Target users: student hardware labs, independent prototype builders, and small-batch assembly shops that want bare-board screening before soldering components.
-
-## How it works
-
-The bare PCB lies flat on a grounded aluminium plate with a thin insulating sheet underneath. Each copper net forms a capacitor to ground proportional to its copper area and coupling to nearby ground.
-
-Instead of two probes checking pairs (`O(M^2)`), one probe touches each exposed pad once (`O(N)`).
+Rather than testing pad pairs with two probes (pairwise workload scaling as `O(M^2)`), the single-probe approach measures each exposed pad individually, giving a nominal measurement workload of `O(N)`.
 
 ### Sensing
 
@@ -46,7 +31,7 @@ The primary sensor is the ESP32-S3 capacitive touch peripheral on GPIO 1 of the 
 2. Touch reading with the probe down on the pad.
 3. `delta = touch - hover` after lifting the probe.
 
-Subtracting the hover baseline cancels slow cable and sensor drift.
+Subtracting the hover baseline helps compensate for gradual changes in cable coupling and sensor baseline.
 
 A note on TL072 op-amp fallback: early design notes considered a TL072 charge-timing fallback, but the TL072 datasheet requires at least 10 V on older revisions (4.5 V on newer revisions, with limited input range). That makes it a poor fit for a 5 V rail, so it was not bought or fitted (`docs/PARTS-LIST.md`).
 
@@ -61,13 +46,13 @@ Following IBM US 6,005,394 and Digital Equipment Corp. US 5,256,975, each pad re
 - Measured near the bare stray baseline (~0 pF delta): missed contact or oxidized pad, trigger retest instead of false fail.
 - Frozen sensor reading (no noise, stuck value): flagged as probe touching metal or shorted to the bed (confirmed with a 100 uF capacitor test).
 
-Any flagged net should be confirmed resistively with a meter or hand probe, similar to Seica's single-probe workflow.
+Flagged nets require confirmation using an independent resistive continuity or isolation measurement, consistent with established single-probe inspection workflows.
 
 ### Gerber-only net extraction
 
 The browser app (`website/captest.html`) reads the fabrication Gerber zip directly without requiring EDA project files. It traces copper layers, connects layers through plated drill holes, identifies exposed pads from solder mask openings, and reads net names when Gerber X2 attributes are present.
 
-Checked against our own controller board KiCad file as the answer key (`docs/CAPACITANCE-TEST.md`):
+The Gerber extraction results were compared against the controller-board KiCad design as the reference (`docs/CAPACITANCE-TEST.md`):
 - 73 of 73 bare top pads matched KiCad within 1 mm.
 - 28 of 28 nets matched one-to-one (no split or merged nets).
 - 17 net names read from Gerber X2 attributes; 11 single-pad unconnected nets numbered automatically.
@@ -77,7 +62,7 @@ Checked against our own controller board KiCad file as the answer key (`docs/CAP
 
 *Optical alignment page projecting the Gerber pad map onto a real photo of the bare controller PCB taped on the bed (28/28 independent U1 pads matched, 0.12 mm median error, 0.24 mm largest error; tip landing not marked in this screenshot).*
 
-### Comparison with OpenFPT (Hackathon 3.0 winner)
+### Technical Comparison with OpenFPT (Hackathon 3.0)
 
 Facts below come from OpenFPT's published report (`Team-04`) and GitHub repository (`jishnu1711/Open-FPT`):
 
@@ -94,9 +79,9 @@ Facts below come from OpenFPT's published report (`Team-04`) and GitHub reposito
 
 OpenFPT's §16 Future Work explicitly lists "capacitance via charge timing" and automatic PCB alignment.
 
-Prior art note: single-probe capacitive testing is established in industry and patents, including Honeywell US 4,229,693 (1980, insulator film pierced from above rather than placed underneath), DEC US 5,256,975 (1993), IBM US 6,005,394 (1999), Seica's capacitive tester (PCD&F 2007), and IPC-9252 indirect testing. This project adapts the method within a sub-Rs 5,000 hackathon parts list and shop constraints (no pogo pins, muxes, belts, rails, or copper foil in the event shop).
+Single-probe capacitive inspection has prior implementations in industry and patent literature, including Honeywell US 4,229,693 (1980), DEC US 5,256,975 (1993), IBM US 6,005,394 (1999), Seica capacitive testing (PCD&F 2007), and indirect testing concepts referenced by IPC-9252. SolTester adapts this established principle to a low-cost hackathon prototype and the available component constraints.
 
-## Hardware and wiring
+## Hardware Design and Wiring
 
 ### Controller pinout (installed build, from `docs/RUN-GUIDE.md`)
 
@@ -113,7 +98,7 @@ Prior art note: single-probe capacitive testing is established in industry and p
 
 Note: `docs/PARTS-LIST.md` contains an earlier 16 Dec planned pin map before PCB routing; the table above is the actual installed wiring.
 
-Power warning: feed `J2` from a 5 V 2 A centre-positive supply only. Do not connect 12 V; the controller board has no onboard regulator ahead of the motors and servo.
+**Power requirement:** Supply `J2` from a 5 V, 2 A, centre-positive source only. Do not apply 12 V directly; the controller board does not include an upstream regulator for the motor and servo supply path.
 
 Reference images:
 
@@ -132,7 +117,7 @@ Reference images:
 
 Schematic PDF: [`pcb/docs/Schematic.pdf`](pcb/docs/Schematic.pdf)
 
-## CAD, fabrication, and PCB files
+## CAD, Fabrication, and PCB Design Files
 
 | Asset | File |
 |---|---|
@@ -146,7 +131,7 @@ Schematic PDF: [`pcb/docs/Schematic.pdf`](pcb/docs/Schematic.pdf)
 | PCB BOM CSV | [`pcb/docs/Parts-on-board.csv`](pcb/docs/Parts-on-board.csv) |
 | 1:1 print check PDF | [`pcb/docs/Print-at-100-percent.pdf`](pcb/docs/Print-at-100-percent.pdf) |
 
-Controller PCB specs (submitted to Lion Circuits on 17 Dec): 100 x 70 mm, 2 layers, 1.6 mm thickness, 1 oz copper, green solder mask.
+**Controller PCB fabrication specifications:** 100 × 70 mm, 2 layers, 1.6 mm thickness, 1 oz copper, green solder mask.
 
 <table>
   <tr>
@@ -161,7 +146,7 @@ Controller PCB specs (submitted to Lion Circuits on 17 Dec): 100 x 70 mm, 2 laye
   </tr>
 </table>
 
-## Bill of materials (planned Variant A, shop prices)
+## Bill of Materials (Variant A, Hackathon Shop Pricing)
 
 From [`docs/PARTS-LIST.md`](docs/PARTS-LIST.md) (16 Dec shop list; separate fab budgets covered acrylic, PLA, and the controller PCB):
 
@@ -194,7 +179,7 @@ Controller board components are listed in [`pcb/docs/Parts-on-board.csv`](pcb/do
 
 ## Build and run instructions
 
-Full step-by-step instructions, alignment guidance, and troubleshooting are in [`docs/RUN-GUIDE.md`](docs/RUN-GUIDE.md).
+Detailed assembly, operating, alignment, and troubleshooting instructions are available in [`docs/RUN-GUIDE.md`](docs/RUN-GUIDE.md).
 
 1. Flash [`firmware/platformio_captest/`](firmware/platformio_captest/) to the Glyph ESP32-S3 via VS Code + PlatformIO. Close the Serial Monitor before connecting the web app.
 2. Connect the Glyph over USB. Verify mechanical travel and servo pulse limits before powering the motor/servo supply.
@@ -221,13 +206,13 @@ Every reply ends with `#DONE`:
 | `s` | Switch states |
 | `!` | Stop active move |
 
-## Firmware and FirmGen (CraftifAI)
+## Firmware and FirmGen Development (CraftifAI)
 
 ### Repository layout
 
 - [`firmware/platformio_captest/`](firmware/platformio_captest/): Installed PlatformIO firmware used for the 19 Dec physical capacitance trials.
 - [`firmware/platformio_motion/`](firmware/platformio_motion/): Earlier PlatformIO motion bring-up firmware.
-- [`firmware/firmgen_esp_idf/`](firmware/firmgen_esp_idf/): Full ESP-IDF v5.5 C port of `Firmware-CapTest` structured in FirmGen's layered architecture (`app/`, `bsp/`, `configs/`, `modules/`, `platforms/esp32/`). Active modules include `cap_protocol`, `xy_motion`, `servo_scale`, and `cap_stats` (pure C, zero heap); platform drivers include `cap_link`, `motion_hw`, `servo_hw`, `cap_sensor` (`TOUCH_PAD_NUM1`, `r`, `c`, `c90 <id>`, `last90`), and `led_blink`. Earlier bench files (`axis_limit`, `servo_motion`, `stepper_motion`, `motor_bench`, `servo_bench`) remain in tree inactive. Built image size: `0x3cc20` bytes (248,864 bytes); details in [`firmware/firmgen_esp_idf/firmware/docs/overview.md`](firmware/firmgen_esp_idf/firmware/docs/overview.md) and [`protocol.md`](firmware/firmgen_esp_idf/firmware/docs/protocol.md).
+- [`firmware/firmgen_esp_idf/`](firmware/firmgen_esp_idf/): Layered ESP-IDF v5.5 C project generated with FirmGen (`app/`, `bsp/`, `configs/`, `modules/`, `platforms/esp32/`). Current revision builds cleanly with LED bring-up on GPIO 21 and the portable `CAP90` protocol parser (`modules/cap_protocol.c`) wired to `platforms/esp32/cap_link.c`. Hardware verification of the protocol link is pending; motion, measurement, and servo output are not yet implemented in this ESP-IDF tree (details in [`firmware/firmgen_esp_idf/firmware/docs/overview.md`](firmware/firmgen_esp_idf/firmware/docs/overview.md) and [`protocol.md`](firmware/firmgen_esp_idf/firmware/docs/protocol.md)).
 - [`firmware/calibration_sketches/`](firmware/calibration_sketches/): Standalone helper sketches (`ProbeCheck`, `ServoAngle`, `ServoSweep`).
 - [`website/`](website/): Local web UI, Gerber parser, board-alignment math, optional live camera guidance (`js/livecam.js`), and 3D machine viewer (`models/machine.glb`).
 
@@ -257,9 +242,9 @@ Every reply ends with `#DONE`:
 
 ## Measured results and logs
 
-All raw logs live in [`calibration_data/`](calibration_data/).
+Raw measurement and calibration records are maintained in [`calibration_data/`](calibration_data/).
 
-### Signal scale by copper size (measured 19 Dec, from `docs/RUN-GUIDE.md`)
+### Sensor Response by Copper Feature (Recorded Measurements)
 
 | Surface touched | Measured reading (counts) |
 |---|---|
@@ -270,11 +255,11 @@ All raw logs live in [`calibration_data/`](calibration_data/).
 | `+5V` | +36,000 to +38,000 |
 | `GND` (largest copper) | +300,000 to +414,000 |
 
-Small and medium nets repeated within ~30 counts; GND varied up to ~25% between pads depending on tip landing. A multimeter check confirmed GND pad to aluminium plate is open, ruling out a DC short. A 100 uF capacitor froze the reading with zero noise, used to detect accidental metallic shorts.
+Small and medium nets showed repeatability within approximately 30 counts in the recorded trials. GND measurements varied by up to approximately 25% depending on probe landing position. A multimeter check confirmed that the GND pad was not DC-connected to the aluminium reference plate. A 100 µF capacitor produced a frozen response with zero noise and was used as a reference condition for identifying accidental metallic contact.
 
-### Physical scan run (`calibration_data/controller-scan.md`, 19 Dec)
+### Physical Scan Results (`calibration_data/controller-scan.md`)
 
-118 replies were recorded across 10 visited pads before shutdown due to servo heating: 5 had repeatable contact, 5 stayed unverified, and 63 were untested.
+The recorded scan contains 118 replies across 10 visited pads before testing was halted due to servo heating. Five pads had repeatable contact measurements, five remained unverified, and 63 pads were not tested.
 
 | Pad | Net | Drop 1 | Drop 2 | Mean counts |
 |---|---|---:|---:|---:|
@@ -284,13 +269,13 @@ Small and medium nets repeated within ~30 counts; GND varied up to ~25% between 
 | J6 pin 1 | `/PROBE` | 2,537.00 | 2,519.62 | 2,528 |
 | J7 pin 1 | `/HAND` | 7,646.90 | 7,661.62 | 7,654 |
 
-The two GND pads agreed within 0.37%. Only 1 of 176 same-net pairs had two verified ends, so no board-level pass/fail claim is made.
+The two measured GND pads agreed within 0.37%. Only one of the 176 same-net pad pairs had both ends verified; therefore, these results do not support a complete board-level pass/fail conclusion.
 
 In the follow-up stationary check ([`calibration_data/verification-2026-12-19.md`](calibration_data/verification-2026-12-19.md)), 0 of 60 completed drops reached the 800-count contact threshold after the tip gap opened up (peak change +99.46 counts at `-40°`).
 
 ## Known limitations
 
-Hardware and build limitations observed:
+**Mechanical and hardware limitations:**
 - MG90S servo heated during the experimental `-90°` stroke (~305 us command vs 500-2,500 us range on one MG90S datasheet). Motion is paused until mechanical reach and installed servo limits are verified.
 - Probe tip wandered 1-1.6 mm (mostly in Y) between and during runs, likely from horn/tip flex or play.
 - Servo arm swings in an arc, causing sideways scrub on contact. A straight-down spring-loaded pogo pin would address this.
@@ -298,24 +283,22 @@ Hardware and build limitations observed:
 - X travel is 0-93 mm while the controller PCB is 100 mm wide; out-of-reach pads are skipped.
 - No golden-board reference has been saved on the real machine yet.
 
-Method limitations:
+**Measurement-method limitations:**
 - 3.3 V measurement cannot meet IPC-9252's 40 VDC isolation test requirement.
 - Single-probe capacitance is weaker on distributed high-resistance partial opens and hairline shorts (Renbi and Delsing, IMAPS 2011) without resistive confirmation.
 - Etch, plating, dielectric, and humidity variation shift raw capacitance (IBM US 6,005,394), requiring golden-board calibration and tolerance bands.
 - Capacitance reflects copper area, not net identity; two swapped equal-area nets can pass.
 - Exposed pads on the bottom side or under solder mask cannot be probed from the top.
 
-Planned next steps:
+**Recommended engineering work:**
 - Verify mechanical travel and servo pulse limits, or replace the arc arm with a straight-down pogo-pin Z axis.
 - Complete a full 73-pad scan and save a golden-board baseline, then test deliberately faulted boards.
-- Verify the ported ESP-IDF v5.5 firmware (`firmware/firmgen_esp_idf/`) on live hardware once mechanical travel and servo pulse limits are cleared.
+- Wire motion, touch sensing, and abort handling into the FirmGen ESP-IDF project (`firmware/firmgen_esp_idf/`).
 - Validate closed-loop camera alignment (`website/js/livecam.js`) on live hardware.
 
-## Project photos
+## Prototype and Calibration Photographs
 
-Candidate progress and calibration photos are staged in [`photos/candidates/`](photos/candidates/). Replace or curate to the final 4-6 photos and add 1 team group photo:
-
-- Team group photo: `[PENDING]`
+Selected prototype and calibration photographs are included below. Additional build and calibration images are available in [`photos/candidates/`]:
 
 <table>
   <tr>
@@ -357,8 +340,8 @@ Additional candidate files: [`early.jpg`](photos/candidates/early.jpg), [`scales
 - Glyph ESP32-S3 pinout: https://learn.pcbcupid.com/documentation/modules/glyph/glyph-esp32s3/glyph-esp32-s3-pinouts
 - MG90S datasheet referenced in thermal investigation: https://www.tinytronics.nl/product_files/000263_Data_Sheet_of_MG90S_Analog_Servo_Motor.pdf
 
-## Team
+## Team and Event
 
-- Event: PCB Cupid Hardware Hackathon 4.0 (KCT Coimbatore, 16-19 Dec 2026)
-- Team: Team Jaarvis (no.24)
-- Members: Divyakriti, JaiPrakash, Avinash, and Boobesh (3rd year, SSN College of Engineering)
+- **Event:** PCB Cupid Hardware Hackathon 4.0, KCT Coimbatore (16–19 December 2026)
+- **Team:** Team Jaarvis (Team No. 24)
+- **Members:** Divyakriti, JaiPrakash, Avinash, and Boobesh
