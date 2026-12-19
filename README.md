@@ -236,9 +236,6 @@ Every reply ends with `#DONE`:
     <td>Motor identification prompt verifying exact model and steps/rev for ULN2003</td>
   </tr>
 </table>
-- Exported chat files (CraftifAI `Export Chat`):
-  - Main project chat (Dec 19, 2026): [`firmgen/chat_export/main_project_chat-833cce4f-191f-4bd5-85ae-1e21ee6a4562.html`](firmgen/chat_export/main_project_chat-833cce4f-191f-4bd5-85ae-1e21ee6a4562.html)
-  - MCU setup / bench chat (Dec 18, 2026): [`firmgen/chat_export/mcu_setup_chat-b215dec1-a3a2-4380-ae7f-fad668ca5e6c.html`](firmgen/chat_export/mcu_setup_chat-b215dec1-a3a2-4380-ae7f-fad668ca5e6c.html)
 
 ## Measured results and logs
 
