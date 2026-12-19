@@ -219,8 +219,11 @@ Every reply ends with `#DONE`:
 ### FirmGen deliverables
 
 - Prompt archive and plan: [`firmgen/prompts/`](firmgen/prompts/)
-- FirmGen iteration screenshots (task/clarification flow):
-  - Note: an additional screenshot showing the expanded **Task List** plan view can be added if captured.
+- FirmGen Task List and iteration screenshots:
+
+<p align="center"><img src="firmgen/screenshots/00_firmgen_task_list_plan.png" alt="FirmGen Task List showing 8 of 10 steps complete for the GPIO8 servo bench milestone" width="380"></p>
+
+<p align="center"><em>FirmGen Task List (8/10, 80%) showing the generated plan for the GPIO8 servo bench milestone (host unit tests and unloaded 45-degree shaft calibration open).</em></p>
 
 <p align="center"><img src="firmgen/screenshots/01_firmgen_ui_glyph_pinout_mismatch.jpg" alt="FirmGen desktop UI showing Glyph S3 pinout mismatch debug iteration" width="760"></p>
 
