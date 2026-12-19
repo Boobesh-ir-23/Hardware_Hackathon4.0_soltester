@@ -4,6 +4,8 @@ Low-cost, single-probe capacitive bare PCB tester built for Problem Statement 10
 
 Repo: `https://github.com/Boobesh-ir-23/Hardware_Hackathon4.0_soltester`
 
+![SolTester full 3D assembly](cad/renders/OnHand.png)
+
 ## Status on 19 Dec 2026
 
 This repository contains the mechanical CAD, controller PCB KiCad files and Gerbers, PlatformIO test firmware, FirmGen ESP-IDF v5.5 project, Gerber-to-capacitance browser app, and raw scan logs collected during the hackathon.
@@ -73,6 +75,10 @@ Checked against our own controller board KiCad file as the answer key (`docs/CAP
 - 17 net names read from Gerber X2 attributes; 11 single-pad unconnected nets numbered automatically.
 - Copper area estimates agreed within roughly 5-12% on signal nets (used as reference only, never as the pass/fail rule).
 
+![Optical alignment overlay on the manufactured bare controller PCB showing 28 of 28 U1 pads matched with 0.12 mm median error and 0.24 mm largest error](calibration_data/phone-check-preview.png)
+
+*Optical alignment page projecting the Gerber pad map onto a real photo of the bare controller PCB taped on the bed (28/28 independent U1 pads matched, 0.12 mm median error, 0.24 mm largest error; tip landing not marked in this screenshot).*
+
 ### Comparison with OpenFPT (Hackathon 3.0 winner)
 
 Facts below come from OpenFPT's published report (`Team-04`) and GitHub repository (`jishnu1711/Open-FPT`):
@@ -112,10 +118,21 @@ Note: `docs/PARTS-LIST.md` contains an earlier 16 Dec planned pin map before PCB
 Power warning: feed `J2` from a 5 V 2 A centre-positive supply only. Do not connect 12 V; the controller board has no onboard regulator ahead of the motors and servo.
 
 Reference images:
-- Glyph S3 pinout: [`cad/renders/Glyph_S3_Pinouts.png`](cad/renders/Glyph_S3_Pinouts.png)
-- Controller board top: [`pcb/docs/Board-top.png`](pcb/docs/Board-top.png)
-- Controller board bottom: [`pcb/docs/Board-bottom.png`](pcb/docs/Board-bottom.png)
-- Schematic PDF: [`pcb/docs/Schematic.pdf`](pcb/docs/Schematic.pdf)
+
+<table>
+  <tr>
+    <td><img src="pcb/docs/Board-top.png" alt="Controller PCB top render" width="420"></td>
+    <td><img src="pcb/docs/Board-bottom.png" alt="Controller PCB bottom render" width="420"></td>
+  </tr>
+  <tr>
+    <td>Controller PCB top (Glyph S3 socket, 5 V terminal, motor/servo/probe/switch headers)</td>
+    <td>Controller PCB bottom (routing and silkscreen)</td>
+  </tr>
+</table>
+
+<p align="center"><img src="cad/renders/Glyph_S3_Pinouts.png" alt="Glyph ESP32-S3 pinout reference" width="640"></p>
+
+Schematic PDF: [`pcb/docs/Schematic.pdf`](pcb/docs/Schematic.pdf)
 
 ## CAD, fabrication, and PCB files
 
@@ -131,6 +148,19 @@ Reference images:
 | 1:1 print check PDF | [`pcb/docs/Print-at-100-percent.pdf`](pcb/docs/Print-at-100-percent.pdf) |
 
 Controller PCB specs (submitted to Lion Circuits on 17 Dec): 100 x 70 mm, 2 layers, 1.6 mm thickness, 1 oz copper, green solder mask.
+
+<table>
+  <tr>
+    <td><img src="cad/renders/How-the-servo-fits.png" alt="MG90S servo arm mount detail" width="280"></td>
+    <td><img src="cad/renders/Where-the-home-switches-are.png" alt="X and Y home switch mounting locations" width="280"></td>
+    <td><img src="cad/renders/Where-the-PCB-goes.png" alt="Electronics enclosure layout" width="280"></td>
+  </tr>
+  <tr>
+    <td>Servo arm mount</td>
+    <td>X and Y home switches</td>
+    <td>Controller PCB and driver bay</td>
+  </tr>
+</table>
 
 ## Bill of materials (planned Variant A, shop prices)
 
@@ -269,13 +299,27 @@ Planned next steps:
 Candidate progress and calibration photos are staged in [`photos/candidates/`](photos/candidates/). Replace or curate to the final 4-6 photos and add 1 team group photo:
 
 - Team group photo: `[PENDING]`
-- [`photos/candidates/early.jpg`](photos/candidates/early.jpg)
-- [`photos/candidates/sheet.jpg`](photos/candidates/sheet.jpg)
-- [`photos/candidates/scales.jpg`](photos/candidates/scales.jpg)
-- [`photos/candidates/tips.jpg`](photos/candidates/tips.jpg)
-- [`photos/candidates/20,40.jpeg`](photos/candidates/20,40.jpeg)
-- [`photos/candidates/70,50.jpeg`](photos/candidates/70,50.jpeg)
-- [`photos/candidates/100,100.jpeg`](photos/candidates/100,100.jpeg)
+
+<table>
+  <tr>
+    <td><img src="photos/candidates/20,40.jpeg" alt="Probe over calibration grid at 20,40 mm with X limit switch visible" width="420"></td>
+    <td><img src="photos/candidates/100,100.jpeg" alt="Probe positioned near 100,100 mm corner of calibration grid" width="420"></td>
+  </tr>
+  <tr>
+    <td>Built acrylic carriage, probe tip, and X limit switch at (20, 40) mm</td>
+    <td>Probe at the (100, 100) mm corner of the calibration grid</td>
+  </tr>
+  <tr>
+    <td><img src="photos/candidates/tips.jpg" alt="Close-up montage of probe tip landings against a ruler" width="420"></td>
+    <td><img src="photos/candidates/sheet.jpg" alt="24-frame calibration run contact sheet" width="420"></td>
+  </tr>
+  <tr>
+    <td>Close-up probe tip checks against a ruler</td>
+    <td>24-frame calibration run contact sheet</td>
+  </tr>
+</table>
+
+Additional candidate files: [`early.jpg`](photos/candidates/early.jpg), [`scales.jpg`](photos/candidates/scales.jpg), [`70,50.jpeg`](photos/candidates/70,50.jpeg).
 
 ## References
 
