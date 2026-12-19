@@ -212,7 +212,7 @@ Every reply ends with `#DONE`:
 
 - [`firmware/platformio_captest/`](firmware/platformio_captest/): Installed PlatformIO firmware used for the 19 Dec physical capacitance trials.
 - [`firmware/platformio_motion/`](firmware/platformio_motion/): Earlier PlatformIO motion bring-up firmware.
-- [`firmware/firmgen_esp_idf/`](firmware/firmgen_esp_idf/): Layered ESP-IDF v5.5 C project generated with FirmGen (`app/`, `bsp/`, `configs/`, `modules/`, `platforms/esp32/`). Current revision builds cleanly with LED bring-up on GPIO 21 and the portable `CAP90` protocol parser (`modules/cap_protocol.c`) wired to `platforms/esp32/cap_link.c`. Hardware verification of the protocol link is pending; motion, measurement, and servo output are not yet implemented in this ESP-IDF tree (details in [`firmware/firmgen_esp_idf/firmware/docs/overview.md`](firmware/firmgen_esp_idf/firmware/docs/overview.md) and [`protocol.md`](firmware/firmgen_esp_idf/firmware/docs/protocol.md)).
+- [`firmware/firmgen_esp_idf/`](firmware/firmgen_esp_idf/): Full ESP-IDF v5.5 C port of `Firmware-CapTest` structured in FirmGen's layered architecture (`app/`, `bsp/`, `configs/`, `modules/`, `platforms/esp32/`). Active modules include `cap_protocol`, `xy_motion`, `servo_scale`, and `cap_stats` (pure C, zero heap); platform drivers include `cap_link`, `motion_hw`, `servo_hw`, `cap_sensor` (`TOUCH_PAD_NUM1`, `r`, `c`, `c90 <id>`, `last90`), and `led_blink`. Earlier bench files (`axis_limit`, `servo_motion`, `stepper_motion`, `motor_bench`, `servo_bench`) remain in tree inactive. Built image size: `0x3cc20` bytes (248,864 bytes); details in [`firmware/firmgen_esp_idf/firmware/docs/overview.md`](firmware/firmgen_esp_idf/firmware/docs/overview.md) and [`protocol.md`](firmware/firmgen_esp_idf/firmware/docs/protocol.md).
 - [`firmware/calibration_sketches/`](firmware/calibration_sketches/): Standalone helper sketches (`ProbeCheck`, `ServoAngle`, `ServoSweep`).
 - [`website/`](website/): Local web UI, Gerber parser, board-alignment math, optional live camera guidance (`js/livecam.js`), and 3D machine viewer (`models/machine.glb`).
 
@@ -236,6 +236,13 @@ Every reply ends with `#DONE`:
     <td>Motor identification prompt verifying exact model and steps/rev for ULN2003</td>
   </tr>
 </table>
+
+#### Exported FirmGen Chats (CraftifAI)
+
+| Chat export | Date | Messages | File |
+|---|---|---:|---|
+| Main project chat (Glyph S3 bring-up and CAP90 host link) | 19 Dec 2026 | 76 | [`main_project_chat-833cce4f-191f-4bd5-85ae-1e21ee6a4562.html`](firmgen/chat_export/main_project_chat-833cce4f-191f-4bd5-85ae-1e21ee6a4562.html) |
+| MCU setup and bench chat | 18 Dec 2026 | 155 | [`mcu_setup_chat-b215dec1-a3a2-4380-ae7f-fad668ca5e6c.html`](firmgen/chat_export/mcu_setup_chat-b215dec1-a3a2-4380-ae7f-fad668ca5e6c.html) |
 
 ## Measured results and logs
 
@@ -290,12 +297,16 @@ In the follow-up stationary check ([`calibration_data/verification-2026-12-19.md
 **Recommended engineering work:**
 - Verify mechanical travel and servo pulse limits, or replace the arc arm with a straight-down pogo-pin Z axis.
 - Complete a full 73-pad scan and save a golden-board baseline, then test deliberately faulted boards.
-- Wire motion, touch sensing, and abort handling into the FirmGen ESP-IDF project (`firmware/firmgen_esp_idf/`).
+- Verify the ported ESP-IDF v5.5 firmware (`firmware/firmgen_esp_idf/`) on live hardware once mechanical travel and servo pulse limits are cleared.
 - Validate closed-loop camera alignment (`website/js/livecam.js`) on live hardware.
 
 ## Prototype and Calibration Photographs
 
-Selected prototype and calibration photographs are included below. Additional build and calibration images are available in [`photos/candidates/`]:
+Selected prototype and calibration photographs are included below. Additional build and calibration images are available in [`photos/candidates/`](photos/candidates/):
+
+<p align="center"><img src="photos/team_group_photo.jpg" alt="Team Jaarvis (Team No. 24) with the SolTester prototype at PCB Cupid Hardware Hackathon 4.0" width="760"></p>
+
+<p align="center"><em>Team Jaarvis (Team No. 24) with the SolTester prototype at PCB Cupid Hardware Hackathon 4.0</em></p>
 
 <table>
   <tr>
