@@ -1,20 +1,20 @@
 {
   "schema": "firmgen.build/1",
-  "source_fingerprint": "84bce8f69988c0dee68350dde129192cbaa7db030cabb5131da06de92eda9ba0",
+  "source_fingerprint": "c0440b6db7a08cb9552699b1ecf57feeae664571ced714f41c9b99f7aafb66a6",
   "image": "build/stepper_test.elf",
-  "image_sha256": "98f6d0d9869a11f35171e06ce314152cc265c9c3baf463cffcb6960176891e2f",
+  "image_sha256": "a5b714f1b6664bf4b05dfd96d33948d4500e0386747c9c0dc204fa3806edee83",
   "platform": "espidf",
   "configuration": "C:\\FirmGen\\Prerequisites\\06_ESP-IDF\\esp-idf-release-v5.5",
-  "compile_database_sha256": "f5e00a781057113990aa7e2328f36c4406bb4a25d7a36c2f5e3aac0dd18a9834",
+  "compile_database_sha256": "d811dd1393c348d2ba5f141960ba2ac36b2c59c2ce3911c0bc1406fc3a4e8ee7",
   "metadata_hashes": {
     "build/CMakeCache.txt": "8a8a2afe128ffb7f5912953a34380375df45826a8aca02a3a00d508574d3fcb6",
     "build/CMakeFiles/3.30.2/CMakeCCompiler.cmake": "50758f59f0b7b72f197b8dd46bbcdb3c7f7a77c911969e8521d75e4c7cc03812",
-    "build/bootloader/bootloader.bin": "2338b9c3ecac0d11c6a0443030dd1b9c229bc2ee0eab4b7187588a6f9dcfe605",
-    "build/compile_commands.json": "f5e00a781057113990aa7e2328f36c4406bb4a25d7a36c2f5e3aac0dd18a9834",
+    "build/bootloader/bootloader.bin": "c86f654cd93b5a1b5bfc4ce42a2f855b91cdf9576b9510347fab5d24031af1b5",
+    "build/compile_commands.json": "d811dd1393c348d2ba5f141960ba2ac36b2c59c2ce3911c0bc1406fc3a4e8ee7",
     "build/flasher_args.json": "4dd826ed7d36eab7f24e87aa08fe09b836e408f6a46cbd5d2142673790b7f5fe",
     "build/partition_table/partition-table.bin": "7f00b6c042a89b15b0cac534f82ed988caf29278ff5700b0c511eb1b5bb7c820",
-    "build/project_description.json": "6bc1f5b64665a32416750da57c5592f550529d7d674f4c0cafb8bedd6db2b3b6",
-    "build/stepper_test.bin": "eb936b4e2b30a45108dc54399e912eeeb154a45844b778dc4582f65bfa25f5e9"
+    "build/project_description.json": "5aecf854132aa71d6f63b516b9c0002e99afad07064456c447c3ecfc714b9dda",
+    "build/stepper_test.bin": "0f74164f8803127b5e621e8e5d0607400db6d8031b162904f56c39d96ca3c5e4"
   },
   "compiler_facts": [
     "set(CMAKE_C_COMPILER \"C:/Users/Bobby/.espressif/tools/xtensa-esp-elf/esp-14.2.0_20241119/xtensa-esp-elf/bin/xtensa-esp32s3-elf-gcc.exe\")",

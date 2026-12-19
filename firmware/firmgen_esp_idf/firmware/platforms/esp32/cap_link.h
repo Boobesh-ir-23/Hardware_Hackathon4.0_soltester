@@ -1,10 +1,31 @@
-/* ESP32 USB command runner; owns transport and heartbeat task lifecycle. */
+/* ESP32-S3 USB Serial/JTAG command link & static worker/heartbeat tasks.
+ * Keeps RX live during blocking moves/measurements so any non-CR/LF byte aborts.
+ */
 #ifndef CAP_LINK_H
 #define CAP_LINK_H
-/** @brief Runs CAP90 USB commands and independently starts the LED heartbeat.
- * @pre Call once from application task context.
- * @note Blocks forever on success; returns on startup failure. Driver allocations
- * occur once at installation. No movement or measurement is started.
+
+#include <stdbool.h>
+
+#ifdef __cplusplus
+extern "C" {
+#endif
+
+/** @brief Starts heartbeat, initializes motion/servo/touch, and owns USB Serial/JTAG.
+ *  @note Runs forever on success; returns on startup failure.
  */
 void cap_link_run(void);
+
+/** @brief Formatted write to the exclusive USB Serial/JTAG protocol stream. */
+void cap_link_printf(const char *fmt, ...);
+
+/** @brief True if an abort byte was received while a command is executing. */
+bool cap_link_has_stop(void);
+
+/** @brief Atomically returns and clears the stop flag. */
+bool cap_link_consume_stop(void);
+
+#ifdef __cplusplus
+}
 #endif
+
+#endif /* CAP_LINK_H */

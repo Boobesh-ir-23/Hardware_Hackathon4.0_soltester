@@ -1,221 +1,198 @@
-/* Allocation-free CAP90 parser; no transport or hardware ownership. */
+/* Pure-C CAP90 command framing and parser; zero heap, vendor-free. */
 #include "cap_protocol.h"
+
+#include <stdlib.h>
 #include <string.h>
 
-/* Append strings whose combined size is bounded by the public reply capacity. */
-static void append(char *out, size_t *used, const char *text)
+static bool is_ascii_ws(char c)
 {
-    size_t count = strlen(text);
-    memcpy(&out[*used], text, count);
-    *used += count;
-    out[*used] = '\0';
+    return (c == ' ') || (c == '\t') || (c == '\r') ||
+           (c == '\n') || (c == '\v') || (c == '\f');
 }
 
-/* Format unsigned decimal without libc stream initialization or heap use. */
-static void number(char *out, size_t *used, uint32_t value, size_t width)
+void cap_line_buf_init(cap_line_buf_t *buf)
 {
-    char digits[10];
-    size_t count = 0U;
-    do
+    if (buf == NULL)
     {
-        digits[count] = (char)('0' + (value % 10U));
-        count++;
-        value /= 10U;
-    } while (value != 0U);
-    while (width > count)
-    {
-        out[*used] = '0';
-        (*used)++;
-        width--;
+        return;
     }
-    while (count > 0U)
-    {
-        count--;
-        out[*used] = digits[count];
-        (*used)++;
-    }
-    out[*used] = '\0';
+    memset(buf, 0, sizeof(*buf));
 }
 
-/* Signed micrometres to millimetres, with rounded hundredths when requested. */
-static void position(char *out, size_t *used, int32_t um, bool hundredths)
-{
-    uint32_t magnitude = (um < 0) ? (uint32_t)(-(int64_t)um) : (uint32_t)um;
-    uint32_t scale = hundredths ? 100U : 1000U;
-    if (um < 0)
-    {
-        append(out, used, "-");
-    }
-    if (hundredths)
-    {
-        magnitude = (magnitude + 5U) / 10U;
-    }
-    number(out, used, magnitude / scale, 1U);
-    append(out, used, ".");
-    number(out, used, magnitude % scale, hundredths ? 2U : 3U);
-}
-
-/* ASCII whitespace only; locale-independent host framing. */
-static bool whitespace(char byte)
-{
-    return (byte == ' ') || (byte == '\t') || (byte == '\r') ||
-           (byte == '\n') || (byte == '\v') || (byte == '\f');
-}
-
-void cap_protocol_init(cap_protocol_t *state)
-{
-    if (state != NULL)
-    {
-        memset(state, 0, sizeof(*state));
-        state->servo_deg = 40;
-        state->cruise_hz = 700U;
-    }
-}
-
-/* Execute exactly one trimmed command; only a valid cruise command mutates state. */
-static size_t execute(cap_protocol_t *state, char *reply)
+static bool finalize_line(cap_line_buf_t *buf, char *out_line, size_t out_cap)
 {
     size_t begin = 0U;
-    size_t used = 0U;
-    size_t end = state->length;
-    while ((begin < end) && whitespace(state->line[begin]))
+    size_t end = buf->length;
+    while ((begin < end) && is_ascii_ws(buf->line[begin]))
     {
         begin++;
     }
-    while ((end > begin) && whitespace(state->line[end - 1U]))
+    while ((end > begin) && is_ascii_ws(buf->line[end - 1U]))
     {
         end--;
     }
-    state->line[end] = '\0';
-    state->length = 0U;
+    buf->length = 0U;
+    buf->discard_line = false;
     if (begin == end)
     {
-        return 0U;
+        return false;
     }
-    const char *command = &state->line[begin];
-    append(reply, &used, "> ");
-    append(reply, &used, command);
-    append(reply, &used, "\n");
-    if (strcmp(command, "features") == 0)
+    size_t len = end - begin;
+    if (len >= out_cap)
     {
-        append(reply, &used, "CAP90 v1");
+        return false;
     }
-    else if (strcmp(command, "a") == 0)
-    {
-        append(reply, &used, "Servo at ");
-        number(reply, &used, (uint32_t)state->servo_deg, 1U);
-        append(reply, &used, " deg");
-    }
-    else if (strcmp(command, "?") == 0)
-    {
-        append(reply, &used, state->homed ? "STATE homed=1 x=" : "STATE homed=0 x=");
-        position(reply, &used, state->x_um, false);
-        append(reply, &used, " y=");
-        position(reply, &used, state->y_um, false);
-        append(reply, &used, " servo=");
-        number(reply, &used, (uint32_t)state->servo_deg, 1U);
-    }
-    else if (strcmp(command, "p") == 0)
-    {
-        if (!state->homed)
-        {
-            append(reply, &used, "X unknown, Y unknown. Send h before moving.");
-        }
-        else
-        {
-            append(reply, &used, "Estimated grid: X = ");
-            position(reply, &used, state->x_um, true);
-            append(reply, &used, " mm, Y = ");
-            position(reply, &used, state->y_um, true);
-            append(reply, &used, " mm");
-        }
-    }
-    else if (command[0] == 'v')
-    {
-        uint32_t hz = 0U;
-        bool valid = command[1] != '\0';
-        for (size_t index = 1U; command[index] != '\0'; index++)
-        {
-            if ((command[index] < '0') || (command[index] > '9') || (hz > 900U))
-            {
-                valid = false;
-                break;
-            }
-            hz = hz * 10U + (uint32_t)(command[index] - '0');
-        }
-        if (valid && (hz >= 300U) && (hz <= 900U))
-        {
-            state->cruise_hz = hz;
-            append(reply, &used, "Cruise ");
-            number(reply, &used, hz, 1U);
-            append(reply, &used, " half steps/s");
-        }
-        else
-        {
-            append(reply, &used, "Use v300 through v900");
-        }
-    }
-    else
-    {
-        append(reply, &used, "Unknown command");
-    }
-    append(reply, &used, "\n#DONE\n");
-    return used;
+    memcpy(out_line, &buf->line[begin], len);
+    out_line[len] = '\0';
+    return true;
 }
 
-size_t cap_protocol_feed(cap_protocol_t *state, int32_t byte, uint32_t now_ms,
-                         char *reply, size_t capacity)
+bool cap_line_buf_feed(cap_line_buf_t *buf, int32_t byte, uint32_t now_ms,
+                       char *out_line, size_t out_cap)
 {
-    if ((state == NULL) || (reply == NULL) || (capacity < APP_PROTOCOL_REPLY_BYTES) ||
+    if ((buf == NULL) || (out_line == NULL) || (out_cap < APP_PROTOCOL_LINE_BYTES) ||
         (byte < -1) || (byte > 255))
     {
-        return 0U;
+        return false;
     }
-    reply[0] = '\0';
-    if (state->operation_active)
-    {
-        if ((byte >= 0) && (byte != '\r') && (byte != '\n'))
-        {
-            state->stop_requested = true;
-        }
-        state->length = 0U;
-        state->discard_line = false;
-        return 0U;
-    }
+
     if (byte >= 0)
     {
-        state->last_byte_ms = now_ms;
+        buf->last_byte_ms = now_ms;
         if (byte == '\n')
         {
-            if (!state->discard_line)
+            if (buf->discard_line)
             {
-                return execute(state, reply);
+                buf->length = 0U;
+                buf->discard_line = false;
+                return false;
             }
-            state->length = 0U;
-            state->discard_line = false;
+            return finalize_line(buf, out_line, out_cap);
         }
-        else if (!state->discard_line)
+        if (byte == '\r')
         {
-            if ((byte == 0) || ((byte < 32) && !whitespace((char)byte)) || (byte > 126) ||
-                (state->length >= (APP_PROTOCOL_LINE_BYTES - 1U)))
+            return false;
+        }
+        if (!buf->discard_line)
+        {
+            if ((byte == 0) || ((byte < 32) && !is_ascii_ws((char)byte)) || (byte > 126) ||
+                (buf->length >= (APP_PROTOCOL_LINE_BYTES - 1U)))
             {
-                state->discard_line = true;
+                buf->discard_line = true;
             }
             else
             {
-                state->line[state->length] = (char)byte;
-                state->length++;
+                buf->line[buf->length++] = (char)byte;
             }
         }
+        return false;
     }
-    else if ((uint32_t)(now_ms - state->last_byte_ms) >= APP_PROTOCOL_IDLE_MS)
+
+    if ((buf->length > 0U) && !buf->discard_line &&
+        ((uint32_t)(now_ms - buf->last_byte_ms) >= APP_PROTOCOL_IDLE_MS))
     {
-        if (!state->discard_line && (state->length > 0U))
-        {
-            return execute(state, reply);
-        }
-        state->length = 0U;
-        state->discard_line = false;
+        return finalize_line(buf, out_line, out_cap);
     }
-    return 0U;
+    if (buf->discard_line && ((uint32_t)(now_ms - buf->last_byte_ms) >= APP_PROTOCOL_IDLE_MS))
+    {
+        buf->length = 0U;
+        buf->discard_line = false;
+    }
+    return false;
+}
+
+cap_cmd_t cap_protocol_parse(const char *trimmed_line)
+{
+    cap_cmd_t cmd;
+    memset(&cmd, 0, sizeof(cmd));
+    cmd.kind = CAP_CMD_UNKNOWN;
+    if ((trimmed_line == NULL) || (trimmed_line[0] == '\0'))
+    {
+        cmd.kind = CAP_CMD_NONE;
+        return cmd;
+    }
+
+    size_t len = strlen(trimmed_line);
+    if (len >= sizeof(cmd.raw))
+    {
+        len = sizeof(cmd.raw) - 1U;
+    }
+    memcpy(cmd.raw, trimmed_line, len);
+    cmd.raw[len] = '\0';
+
+    const char *s = cmd.raw;
+
+    if (strcmp(s, "run") == 0)
+    {
+        cmd.kind = CAP_CMD_RUN;
+        return cmd;
+    }
+    if (strcmp(s, "once") == 0)
+    {
+        cmd.kind = CAP_CMD_ONCE;
+        return cmd;
+    }
+    if (s[0] == 'v')
+    {
+        cmd.kind = CAP_CMD_CRUISE;
+        char *end = NULL;
+        long hz = strtol(s + 1, &end, 10);
+        if ((s[1] != '\0') && (end != NULL) && (*end == '\0') &&
+            (hz >= APP_CRUISE_HZ_MIN) && (hz <= APP_CRUISE_HZ_MAX))
+        {
+            cmd.cruise_hz = hz;
+            cmd.cruise_valid = true;
+        }
+        return cmd;
+    }
+
+    const char *comma = strchr(s, ',');
+    if (comma != NULL)
+    {
+        char *end = NULL;
+        float x = strtof(s, &end);
+        if ((end == s) || (end != comma))
+        {
+            cmd.kind = CAP_CMD_BAD_XY;
+            return cmd;
+        }
+        const char *ys = end + 1;
+        float y = strtof(ys, &end);
+        if ((end == ys) || (*end != '\0'))
+        {
+            cmd.kind = CAP_CMD_BAD_XY;
+            return cmd;
+        }
+        cmd.kind = CAP_CMD_MOVE_XY;
+        cmd.x = x;
+        cmd.y = y;
+        return cmd;
+    }
+
+    if (strcmp(s, "h") == 0)         { cmd.kind = CAP_CMD_HOME_BOTH; }
+    else if (strcmp(s, "1") == 0)    { cmd.kind = CAP_CMD_HOME_X; }
+    else if (strcmp(s, "2") == 0)    { cmd.kind = CAP_CMD_HOME_Y; }
+    else if (strcmp(s, "s") == 0)    { cmd.kind = CAP_CMD_SWITCHES; }
+    else if (strcmp(s, "x") == 0)    { cmd.kind = CAP_CMD_JOG_X_POS; }
+    else if (strcmp(s, "X") == 0)    { cmd.kind = CAP_CMD_JOG_X_NEG; }
+    else if (strcmp(s, "y") == 0)    { cmd.kind = CAP_CMD_JOG_Y_POS; }
+    else if (strcmp(s, "Y") == 0)    { cmd.kind = CAP_CMD_JOG_Y_NEG; }
+    else if (strcmp(s, "u") == 0)    { cmd.kind = CAP_CMD_SERVO_UP; }
+    else if (strcmp(s, "d") == 0)    { cmd.kind = CAP_CMD_SERVO_DOWN; }
+    else if (strcmp(s, "+") == 0)    { cmd.kind = CAP_CMD_SERVO_PLUS; }
+    else if (strcmp(s, "-") == 0)    { cmd.kind = CAP_CMD_SERVO_MINUS; }
+    else if (strcmp(s, "a") == 0)    { cmd.kind = CAP_CMD_SERVO_ANGLE; }
+    else if (strcmp(s, "p") == 0)    { cmd.kind = CAP_CMD_POS; }
+    else if (strcmp(s, "c") == 0)    { cmd.kind = CAP_CMD_CAP; }
+    else if (strcmp(s, "features") == 0) { cmd.kind = CAP_CMD_FEATURES; }
+    else if (strcmp(s, "last90") == 0)   { cmd.kind = CAP_CMD_LAST90; }
+    else if (strncmp(s, "c90 ", 4) == 0)
+    {
+        cmd.kind = CAP_CMD_C90;
+        cmd.id = strtoul(s + 4, NULL, 10);
+    }
+    else if (strcmp(s, "r") == 0)    { cmd.kind = CAP_CMD_RAW; }
+    else if (strcmp(s, "?") == 0)    { cmd.kind = CAP_CMD_STATE; }
+
+    return cmd;
 }

@@ -1,15 +1,8 @@
 #ifndef BOARD_H
 #define BOARD_H
 
-/* Board support — the ONE place that records what is physically wired to what.
- *
- * This header is DECLARATIVE. It records board facts (which pin, which active level, which
- * bus) and pure helpers over them. It performs no I/O and includes no vendor SDK header:
- * the code that actually drives a pin lives in platforms/<vendor>/.
- *
- * Raw pin numbers stay in configs/app_config.h, because the Firmware Topology editor reads
- * and writes the APP_* macros there. This header turns them into named board facts so that
- * app/ and services/ never handle a GPIO number and never guess a polarity.
+/* Declarative board facts for PCB Cupid Glyph S3 (ESP32-S3).
+ * No I/O and no vendor SDK headers. Raw values live in configs/app_config.h.
  */
 
 #include <stdbool.h>
@@ -21,49 +14,39 @@
 #define BOARD_NAME "PCB Cupid Glyph S3"
 #endif
 
-/* Board identity, for logs and diagnostics. */
 const char *board_name(void);
 
-/* ---- Indicator LED -------------------------------------------------------------------
- * An LED's ACTIVE level is a board fact, not a preference: an active-low LED lights on 0.
- * Getting it backwards inverts every state at once and reads like several unrelated bugs.
- * It is knowable only from the schematic or board user manual — never from the pin number.
- *
- * So there is deliberately NO default here. Declaring a pin without its polarity warns; the
- * helper below simply does not exist until the polarity is declared, so any code that tries
- * to use it fails at the call site with a clear message rather than silently inverting.
- */
-/* User-supplied GLYPH-S3 wiring: GPIO21 single-color LED, active-high.
- * Polarity selected by user; visible operation remains to be checked. */
-#define BOARD_LED_ACTIVE_LEVEL (1U)
-#define BOARD_LED_GPIO APP_LED_GPIO
-/* User supplied GLYPH-S3 bench wiring; switches close to ground. */
-#define BOARD_X_PINS {APP_X_IN1_GPIO, APP_X_IN2_GPIO, APP_X_IN3_GPIO, APP_X_IN4_GPIO}
-#define BOARD_Y_PINS {APP_Y_IN1_GPIO, APP_Y_IN2_GPIO, APP_Y_IN3_GPIO, APP_Y_IN4_GPIO}
-#define BOARD_SERVO_GPIO APP_SERVO_GPIO
-#define BOARD_HOME_X_GPIO APP_HOME_X_GPIO
-#define BOARD_HOME_Y_GPIO APP_HOME_Y_GPIO
+/* Onboard single-color indicator LED: GPIO21, active-high. */
+#define BOARD_LED_ACTIVE_LEVEL   (1U)
+#define BOARD_LED_GPIO           APP_LED_GPIO
 
-#ifdef APP_LED_GPIO
-#ifdef BOARD_LED_ACTIVE_LEVEL
+/* Stepper motor ULN2003 driver inputs (IN1..IN4). */
+#define BOARD_X_PINS             {APP_X_IN1_GPIO, APP_X_IN2_GPIO, APP_X_IN3_GPIO, APP_X_IN4_GPIO}
+#define BOARD_Y_PINS             {APP_Y_IN1_GPIO, APP_Y_IN2_GPIO, APP_Y_IN3_GPIO, APP_Y_IN4_GPIO}
 
-/* The raw pin level that expresses the logical state `on`. Pure — performs no I/O. */
+/* Home limit switches: internal pull-up enabled, active-LOW = pressed. */
+#define BOARD_HOME_X_GPIO        APP_HOME_X_GPIO
+#define BOARD_HOME_Y_GPIO        APP_HOME_Y_GPIO
+#define BOARD_HOME_ACTIVE_LEVEL  (0)
+
+/* MG90S probe servo signal pin. */
+#define BOARD_SERVO_GPIO         APP_SERVO_GPIO
+
+/* Capacitive probe pin (ESP32-S3 TOUCH_PAD_NUM1). */
+#define BOARD_TOUCH_GPIO         APP_TOUCH_GPIO
+#define BOARD_TOUCH_CHANNEL      APP_TOUCH_CHANNEL
+
+/* Pure helper: raw level for logical LED state. */
 static inline uint32_t board_led_level(bool on)
 {
     return on ? (uint32_t)(BOARD_LED_ACTIVE_LEVEL)
               : (uint32_t)(!(BOARD_LED_ACTIVE_LEVEL));
 }
 
-#else
-#warning "APP_LED_GPIO is defined but BOARD_LED_ACTIVE_LEVEL is not, so board_led_level() is unavailable. An LED's active level is a board fact and cannot be inferred from the pin number: add '#define BOARD_LED_ACTIVE_LEVEL 1' (active-high) or 0 (active-low) here, taking the value from the board schematic or user manual."
-#endif /* BOARD_LED_ACTIVE_LEVEL */
-#endif /* APP_LED_GPIO */
-
-/* Add further board facts the same way — bus pins, address straps, button polarity, e.g.:
- *
- *   #define BOARD_I2C_SDA_GPIO   APP_I2C_SDA_GPIO
- *   #define BOARD_I2C_SCL_GPIO   APP_I2C_SCL_GPIO
- *   #define BOARD_I2C_FREQ_HZ    APP_I2C_FREQ_HZ
- */
+/* Pure helper: true when a home limit switch reads pressed (active-LOW). */
+static inline bool board_switch_is_pressed(int level)
+{
+    return level == BOARD_HOME_ACTIVE_LEVEL;
+}
 
 #endif /* BOARD_H */

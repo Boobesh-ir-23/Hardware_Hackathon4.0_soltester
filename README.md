@@ -227,7 +227,7 @@ Every reply ends with `#DONE`:
 
 - [`firmware/platformio_captest/`](firmware/platformio_captest/): Installed PlatformIO firmware used for the 19 Dec physical capacitance trials.
 - [`firmware/platformio_motion/`](firmware/platformio_motion/): Earlier PlatformIO motion bring-up firmware.
-- [`firmware/firmgen_esp_idf/`](firmware/firmgen_esp_idf/): Layered ESP-IDF v5.5 C project generated with FirmGen (`app/`, `bsp/`, `configs/`, `modules/`, `platforms/esp32/`). Current revision builds cleanly with LED bring-up on GPIO 21 and the portable `CAP90` protocol parser (`modules/cap_protocol.c`) wired to `platforms/esp32/cap_link.c`. Hardware verification of the protocol link is pending; motion, measurement, and servo output are not yet implemented in this ESP-IDF tree (details in [`firmware/firmgen_esp_idf/firmware/docs/overview.md`](firmware/firmgen_esp_idf/firmware/docs/overview.md) and [`protocol.md`](firmware/firmgen_esp_idf/firmware/docs/protocol.md)).
+- [`firmware/firmgen_esp_idf/`](firmware/firmgen_esp_idf/): Full ESP-IDF v5.5 C port of `Firmware-CapTest` structured in FirmGen's layered architecture (`app/`, `bsp/`, `configs/`, `modules/`, `platforms/esp32/`). Active modules include `cap_protocol`, `xy_motion`, `servo_scale`, and `cap_stats` (pure C, zero heap); platform drivers include `cap_link`, `motion_hw`, `servo_hw`, `cap_sensor` (`TOUCH_PAD_NUM1`, `r`, `c`, `c90 <id>`, `last90`), and `led_blink`. Earlier bench files (`axis_limit`, `servo_motion`, `stepper_motion`, `motor_bench`, `servo_bench`) remain in tree inactive. Built image size: `0x3cc20` bytes (248,864 bytes); details in [`firmware/firmgen_esp_idf/firmware/docs/overview.md`](firmware/firmgen_esp_idf/firmware/docs/overview.md) and [`protocol.md`](firmware/firmgen_esp_idf/firmware/docs/protocol.md).
 - [`firmware/calibration_sketches/`](firmware/calibration_sketches/): Standalone helper sketches (`ProbeCheck`, `ServoAngle`, `ServoSweep`).
 - [`website/`](website/): Local web UI, Gerber parser, board-alignment math, optional live camera guidance (`js/livecam.js`), and 3D machine viewer (`models/machine.glb`).
 
@@ -308,7 +308,7 @@ Method limitations:
 Planned next steps:
 - Verify mechanical travel and servo pulse limits, or replace the arc arm with a straight-down pogo-pin Z axis.
 - Complete a full 73-pad scan and save a golden-board baseline, then test deliberately faulted boards.
-- Wire motion, touch sensing, and abort handling into the FirmGen ESP-IDF project (`firmware/firmgen_esp_idf/`).
+- Verify the ported ESP-IDF v5.5 firmware (`firmware/firmgen_esp_idf/`) on live hardware once mechanical travel and servo pulse limits are cleared.
 - Validate closed-loop camera alignment (`website/js/livecam.js`) on live hardware.
 
 ## Project photos

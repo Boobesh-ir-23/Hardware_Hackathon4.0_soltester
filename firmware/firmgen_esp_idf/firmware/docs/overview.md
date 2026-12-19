@@ -1,25 +1,42 @@
-# PCB Cupid Glyph S3 LED bring-up
+# Glyph S3 Bare PCB Tester (FirmGen ESP-IDF v5.5 Port)
 
-ESP-IDF v5.5 C application for ESP32-S3, 4 MB flash, no PSRAM, using built-in USB Serial/JTAG (VID 0x303A).
+Full ESP-IDF v5.5 C port of `PCB Cupid hackathon/Firmware-CapTest/src/main.cpp` structured in FirmGen's layered architecture.
 
-## Ownership and behavior
-- configs/app_config.h: APP_LED_GPIO=21 and APP_LED_HALF_PERIOD_MS=500U. Retained bench constants are unused by startup.
-- bsp/board.h: board identity, named LED alias and active-high level helper, using user-supplied Glyph wiring rather than the unrelated selected USB-OTG board record.
-- app/app.c: invokes only the blocking LED runner. Existing motor and servo modules are retained but not started.
-- platforms/esp32/led_blink.c: owns GPIO and task delays. Preloads LOW before enabling output, then alternates HIGH/LOW with nominal 500 ms relative delays. Late scheduling stretches intervals; no catch-up toggles occur.
+## Layer Map
+- `configs/app_config.h`: all raw `APP_*` pinouts, motion calibration, servo scale/limits, touch sampling, and static buffer sizes.
+- `bsp/board.h`: declarative board facts (`PCB Cupid Glyph S3`), active-high LED helper, active-LOW switch helper.
+- `modules/` *(pure C, zero SDK headers, zero heap, host-testable)*:
+  - `cap_protocol.{h,c}`: line accumulator (`\n` + 2000 ms idle flush) and parser for all CAP90 commands.
+  - `xy_motion.{h,c}`: piecewise-linear X lookup (`commandX[]` <-> `gridX[]`), half-step `SEQ[8][4]`, rounding, trapezoidal/triangular `sqrtf` ramp, bounds check.
+  - `servo_scale.{h,c}`: `1305 us + deg * 11.111`, manual `-79..+40` clamp, pulse safety clamp, 14-bit LEDC duty conversion.
+  - `cap_stats.{h,c}`: Welford online mean/SD accumulator and frozen-sensor detector.
+  - `axis_limit.{h,c}`, `servo_motion.{h,c}`, `stepper_motion.{h,c}`: retained from earlier bench milestone (inactive).
+- `platforms/esp32/` *(ESP-IDF SDK calls only)*:
+  - `cap_link.{h,c}`: exclusive `usb_serial_jtag` transport, static `heartbeat` + `cap_cmd` tasks, mutex-protected `cap_link_printf()`, live abort byte detection.
+  - `motion_hw.{h,c}`: LOW-first ULN2003 GPIO init, active-LOW pull-up switches, pull-off homing (`h/1/2`), coordinated Bresenham stepping with switch/abort guard, `run`/`once` route.
+  - `servo_hw.{h,c}`: `esp_driver_ledc` 50 Hz 14-bit PWM on GPIO 8, smooth `4 ms/deg` ramp, always-lift helper, optional `APP_SERVO_DISABLE_PWM_WHEN_IDLE`.
+  - `cap_sensor.{h,c}`: `TOUCH_PAD_NUM1` (GPIO 1) with `BIT4`/`CAP_L4` denoise + timer FSM, single FSM restart on frozen, `r`, `c`, supervised `c90 <id>` (500 ms cooldown, immediate lift-before-print, static `lastReply[220]`), `last90`.
+  - `led_blink.{h,c}`: GPIO 21 active-high 500 ms heartbeat.
+- `app/app.c`: calls `cap_link_run()`.
 
-One normal application startup message identifies board, target and LED pin. ESP-IDF boot diagnostics are separate. No recurring application logs or application heap allocations, extra tasks or timers are introduced. SDK startup retains its own RTOS memory management; this is not a heap-free SDK build.
+## Hardware Wiring (Glyph S3)
+| Function | GPIO |
+|---|---|
+| Status LED (active-high) | 21 |
+| X stepper ULN2003 IN1..IN4 | 13, 14, 15, 16 |
+| Y stepper ULN2003 IN1..IN4 | 9, 10, 17, 18 |
+| X / Y home switches (pull-up, LOW = pressed) | 6, 7 |
+| MG90S probe servo signal | 8 |
+| Capacitive probe (`TOUCH_PAD_NUM1`) | 1 |
 
-GPIO failures are logged and stop blinking. An OFF write is attempted and checked; failed cleanup cannot guarantee a physical LOW. No automatic retry or motor/servo fallback occurs. Reset restarts bring-up.
+## Safety & Known Limitations
+- **Servo pulse range**: `-79 deg` (~427 us) and `c90` `-90 deg` (~305 us) fall below the 500-2500 us range listed on common MG90S datasheets. Confirm mechanical travel and the fitted servo's datasheet before powered deep drops. Set `APP_SERVO_DISABLE_PWM_WHEN_IDLE` to `1` in `app_config.h` to drop holding torque/heat when idle at `UP_DEG`.
+- **No feedback**: there is no encoder, torque, or temperature sensor. Stored home position is invalid after motor power removal.
+- **Fault confirmation**: capacitance screens for opens/shorts; confirm suspected faults with a multimeter.
+- **Memory (FG-MEM-006)**: all application buffers, tasks, semaphores, and `lastReply` are statically allocated. One-time boot-lifetime allocations occur inside `usb_serial_jtag_driver_install()`.
 
-## Build and deployment
-Use IDE Build, flash & monitor for the stepper_test project; detect the native USB device afresh rather than reuse a stale port. This revision built successfully with ESP-IDF v5.5 and flashed to freshly detected COM3. A 12-second capture showed `PCB Cupid Glyph S3; target=esp32s3; status LED GPIO21 active-high` without reported runtime faults or GPIO errors. Physical LED timing remains unobserved. Detection reported 4 MB embedded flash and 2 MB embedded PSRAM, contrary to the requested no-PSRAM hardware description; firmware leaves PSRAM disabled. USB VID was not independently reported by detection. main/entry.c is unchanged; the source manifest is managed by the build tools, not manually edited.
-
-## Checks to run later (no inline tests added)
-- Observe GPIO21 LED lit HIGH and dark LOW, approximately 500 ms each, 1 second full period; measure timing with a scope if accuracy is required.
-- Confirm one Glyph S3/esp32s3/GPIO21 application startup line per reset, no repeating application lines or GPIO errors, and no reboot loop.
-- Verify USB VID 0x303A, reconnect/reset enumeration, and fresh startup output.
-- Exercise GPIO reset/direction/write failures and zero-delay rejection through platform mocks in a later Unit Tests run; confirm checked OFF cleanup and no resumed toggles.
-- Confirm motor and servo routines are never initialized and no recurring allocation occurs in the LED path.
-
-Compilation and serial output do not establish physical LED operation or measured timing.
+## Host Unit Test Cases (Artifacts -> Unit Tests)
+- `cap_protocol`: exact parsing for `h`, `1`, `2`, `s`, `x/X/y/Y`, `u/d/+/-/a`, `p`, `?`, `c`, `r`, `features`, `last90`, `c90 <id>`, `v299/300/700/900/901/abc`, `run`, `once`, valid/malformed `X,Y`, unknown command, 2000 ms idle flush, uint32 wraparound, CRLF trim, oversized/NUL discard.
+- `xy_motion`: `rawXmm`/`gridXmm` exact knots, mid-segment interpolation, round-trip accuracy, out-of-bounds `NAN`, `xy_next_phase` wrap `0..7`, `xy_tick_rate_hz` ramp vs cruise, `xy_in_bounds`.
+- `servo_scale`: clamp below `-79` / above `+40`, pulse widths at `40`, `0`, `-79`, `-90`, duty conversion at 50 Hz 14-bit.
+- `cap_stats`: Welford mean/SD against exact reference, single sample, identical samples (`frozen=true`), varying samples (`frozen=false`).
