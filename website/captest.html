@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Capacitance test from Gerber files</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="importmap">{"imports":{"three":"./vendor/three.module.js"}}</script>
+<style>
+.cap{flex:1;display:grid;grid-template-columns:420px minmax(0,1fr);min-height:0}
+.cap>aside{border-right:1px solid var(--line);overflow-y:auto;min-height:0}
+.cap>aside section{border-bottom:1px solid var(--line);padding:14px 20px;display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.cap>aside h2{font-size:1rem}.cap>aside h2 span{color:var(--soft);margin-right:6px}
+.right{display:grid;grid-template-rows:minmax(260px,1fr) auto;min-height:0;position:relative}
+.views{display:grid;grid-template-rows:auto minmax(0,1fr) auto;min-height:0}
+.vtabs{display:flex;gap:6px;padding:8px 12px;border-bottom:1px solid var(--line);flex-wrap:wrap;align-items:center}
+.vtabs button[aria-pressed=true]{background:var(--mask);border-color:var(--mask);color:white}
+.vbody{position:relative;min-height:0}
+#viewEmpty{position:absolute;inset:0;display:grid;place-items:center;color:var(--soft);z-index:1;pointer-events:none}
+.vbody canvas{position:absolute;inset:0;width:100%;height:100%;display:block;background:var(--stage)}
+#board,summary{cursor:pointer}
+#placeText{padding:6px 12px 8px 34px;margin:0}
+.tabs{border-top:1px solid var(--line);max-height:40vh;overflow:auto;padding:10px 20px}
+table{border-collapse:collapse;width:100%;font-size:.92rem;font-variant-numeric:tabular-nums}
+th,td{text-align:left;padding:4px 8px 4px 0;border-bottom:1px solid var(--line);vertical-align:top}
+.num{text-align:right}.pass{color:var(--mask);font-weight:600}.fail{color:var(--bad);font-weight:600}.muted{color:var(--soft)}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;font-size:.92rem;font-variant-numeric:tabular-nums}
+.kv dt{color:var(--soft)}.kv dd{margin:0}
+.demoPair{font-weight:600;margin-top:6px;border-top:1px solid var(--line);padding-top:6px}.demoRow{display:grid;gap:2px}.demoRow .row{gap:4px;flex-wrap:wrap}.demoVerdict{padding:4px 0 6px}
+.small{font-size:.88rem;color:var(--soft);overflow-wrap:anywhere}
+#model{border:1px solid var(--line);padding:8px 12px}#model>*+*{margin-top:8px}
+.jogpad{display:grid;grid-template-columns:repeat(3,56px);gap:6px}
+.jogpad button{min-height:40px;padding:4px}
+input[type=number]{width:82px}
+#log{font:12px/1.45 Consolas,monospace;background:var(--stage);padding:8px;height:160px;overflow:auto;white-space:pre-wrap;overflow-wrap:anywhere}
+.netlist{max-height:220px;overflow:auto;border:1px solid var(--line);padding:4px 8px}
+.netlist label{display:flex;gap:8px;align-items:baseline;font-size:.92rem}
+.netlist small{margin-left:auto;color:var(--soft)}
+#runNow{font-size:1rem}#deepNote{color:#874609}
+@media(max-width:900px){.cap{grid-template-columns:1fr;overflow:auto}.cap>aside{overflow:visible}.right{min-height:680px}header{gap:6px}}
+</style>
+</head>
+<body>
+<header><h1>PCB capacitance tester</h1><p id="link" role="status">Machine not connected</p>
+<a href="camera.html" target="_blank" rel="noopener">Camera alignment</a> <a href="./">Main tester</a><button id="connect" class="main">Connect machine</button>
+<button id="stop" class="stop" disabled>Stop</button></header>
+<div id="inspection" hidden role="alert" style="padding:12px 20px;background:#fff1c9;border-bottom:1px solid #c98e27">
+  <b>Motion paused.</b> The last −90° scan heated the servo. Stop if there is any heat, binding or buzz.
+  Continue only after verifying the mechanism and servo travel. This machine has no temperature sensor.
+  <button id="continueBatch">I checked the servo · next 6 drops</button>
+  <button id="endBatch" class="stop">End scan</button>
+</div>
+<div class="cap">
+<aside>
+<section>
+<h2><span>1</span>Board files</h2>
+<label class="file">Choose the Gerber zip or layer files<input id="file" type="file" accept=".zip,.gbr,.gtl,.gbl,.gts,.gbs,.gto,.gbo,.gko,.gm1,.drl,.xln,.txt,.g1,.g2,.g3,.g4" multiple hidden></label>
+<fieldset><legend>Side facing up</legend><label><input type="radio" name="side" value="top" checked> Top</label><label><input type="radio" name="side" value="bottom"> Bottom</label></fieldset>
+<p id="boardInfo" class="small"></p>
+<details id="model" hidden><summary>Board material and estimated capacitance</summary>
+<p class="small">These settings only affect the expected pF column. Use the stackup from the PCB maker.</p>
+<label>Board thickness (mm) <input id="mH" type="number" value="1.6" step=".1"></label><br>
+<label>Relative permittivity <input id="mEr" type="number" value="4.3" step=".1"></label><br>
+<label>Effective bed gap (mm) <input id="mGap" type="number" step=".01"></label>
+</details>
+</section>
+<section>
+<h2><span>2</span>Sensor calibration</h2>
+<details><summary>Optional conversion to pF</summary>
+<p class="small">Use raw counts for an uncalibrated probe. For pF, connect known capacitors one at a time and record each reading.</p>
+<div class="row"><label>pF <input id="calPf" type="number" min="0" step="any"></label><button id="calRead" disabled>Read</button><button id="calClear">Clear</button></div>
+<table id="calTable"><thead><tr><th>pF</th><th>Raw</th><th>SD</th><th></th></tr></thead><tbody></tbody></table>
+<dl id="calOut" class="kv"></dl></details>
+</section>
+<section>
+<h2><span>3</span>Home and line-up</h2>
+<div class="row"><button id="home" disabled>Home</button><span id="pos"></span></div>
+<p class="small">Pick at least three distant pads on the picture. Verify tip alignment after homing. Jogging lifts the probe.</p>
+<p id="selPad" class="small">Select a pad to inspect it.</p>
+<div class="row"><div class="jogpad">
+<span></span><button data-jog="0,-1" disabled>Y−</button><span></span>
+<button data-jog="-1,0" disabled>X−</button><button id="probeDown" disabled>Down</button><button data-jog="1,0" disabled>X+</button>
+<span></span><button data-jog="0,1" disabled>Y+</button><button id="probeUp" disabled>Up</button>
+</div><label>Step (mm) <select id="step"><option>0.1</option><option selected>0.5</option><option>1</option><option>5</option></select></label></div>
+<div class="row"><button id="refAdd" disabled>Probe is on this pad</button><button id="contactCheck" disabled>Check contact here</button><button id="goPad" disabled>Go to this pad</button></div>
+<button id="heightCheck" disabled>Check servo travel to −70°</button>
+<p id="checkOut" role="status" class="small"></p>
+<button id="useSpots" hidden>Use six verified top-side positions</button>
+<table id="refTable"><thead><tr><th>Pad</th><th class="num">Board</th><th class="num">Machine</th><th class="num">Miss</th><th></th></tr></thead><tbody></tbody></table>
+<dl id="fitOut" class="kv"></dl>
+</section>
+<section>
+<h2><span>★</span>Demo: three pin pairs</h2>
+<p class="small">Pick 2 pins per pair (click a pad, then "Use selected"). Centre each with Go and the X/Y buttons (0.25 mm), then "Read &amp; store". "Run demo" measures only these pins and judges each pair from the Gerber netlist: same net must read alike (else open), different nets must read differently (else short).</p>
+<div id="demoSlots"></div>
+<div class="row"><button id="demoRun" class="main" disabled>Run demo (6 pins)</button><button id="demoClear" class="text">Forget pins</button></div>
+<p id="demoNow" class="now" role="status"></p>
+</section>
+<section>
+<h2><span>4</span>Choose what to test</h2>
+<div class="row"><button id="selAll" class="text">All nets</button><button id="selNone" class="text">None</button>
+<label><input id="twoOnly" type="checkbox"> Only the 2 farthest pads per net</label></div>
+<div id="netList" class="netlist"></div><p id="planInfo" class="small"></p>
+</section>
+<section>
+<h2><span>5</span>Measure</h2>
+<label><input type="checkbox" id="deep"> Supervised −90° measurement with automatic lift</label>
+<p class="small" id="deepNote" hidden>The previous scan heated the servo. Keep power off until reach and the rated pulse range are verified. This command sends about 305 µs. Inspection pauses are not thermal protection. Watch the machine and cut servo power if it binds, buzzes or heats up. Manual Down stays at −79°.</p>
+<div class="row"><button id="repeat" disabled>Repeat selected pad 10×</button></div>
+<p id="repeatOut" class="small">Estimate repeatability from multiple verified contacts.</p>
+<div class="row"><label>Tolerance ±<input id="tolPct" type="number" value="30" step="1" min="0"> % +</label><label><input id="tolAbs" type="number" value="0.5" min="0" step="0.05"> <span id="unitTol">pF</span></label></div>
+<div class="row"><button id="run" class="main" disabled>Test the chosen nets</button><button id="spot" disabled>Spot-check</button><label><input id="spotN" type="number" value="10" min="1" step="1" style="width:4em"> random pads</label></div>
+<button id="retryMissed" disabled>Retry unverified pads</button>
+<progress id="prog" value="0" max="1" hidden></progress>
+<p id="runNow" class="now" role="status"></p>
+<div class="row"><button id="saveGolden" disabled>This is a good board: learn it</button><button id="csv" disabled>Save results (CSV)</button></div>
+<p id="learnStatus" class="small"></p><p id="goldenInfo" class="small"></p>
+</section>
+<section>
+<h2><span>6</span>Camera guidance (optional)</h2>
+<p class="small">A phone used as a webcam (Phone Link "connected camera", DroidCam or Iriun) looks down at the bed. Put a small dot of bright blue or yellow paint/tape just above the probe tip.</p>
+<div class="row"><select id="camSrc" aria-label="Camera"></select><button id="camStart" type="button">Start camera</button><label class="small">or photo <input id="camPhoto" type="file" accept="image/*"></label></div>
+<label class="small">Phone IP for DroidCam over Wi-Fi (optional, close the DroidCam laptop app first) <input id="camUrl" type="text" placeholder="e.g. 192.168.1.23" style="width:11em"></label>
+<div class="row"><button id="camAlign" type="button" disabled>Align board</button><button id="camMarker" type="button" disabled>Pick marker colour</button></div>
+<label class="small">Pad brightness threshold <output id="camThrOut">85</output><br><input id="camThr" type="range" min="40" max="220" value="85" style="width:100%"></label>
+<p class="small">Tip: select a pad on the board picture, go to it, press Down, jog until the tip is centred, then calibrate. Do it once on the left and once on the right of the board.</p>
+<div class="row"><button id="camTipCal" type="button" disabled>Tip is centred on the selected pad: calibrate</button><button id="camTipClear" type="button" class="text">clear</button></div>
+<label><input type="checkbox" id="camUse" checked> Correct the position with the camera before each reading</label>
+<p id="camStatus" class="small" role="status"></p><p id="camLive" class="now"></p>
+</section>
+<section><h2>Messages</h2><pre id="log"></pre></section>
+</aside>
+<div class="right">
+<div class="views">
+<div class="vtabs"><button data-view="board" aria-pressed="true">Board</button><button data-view="place" aria-pressed="false">How to place it</button><button data-view="machine" aria-pressed="false">On the machine (3D)</button><button data-view="camera" aria-pressed="false">Camera</button></div>
+<div class="vbody"><canvas id="board"></canvas><canvas id="place" hidden></canvas><canvas id="machine3d" hidden></canvas><canvas id="camView" hidden></canvas><p id="viewEmpty" hidden>Choose the Gerber files to see the board.</p></div>
+<ol id="placeText" hidden></ol></div>
+<div class="tabs">
+<h2>Net results</h2>
+<p class="small">Capacitance screens for possible faults. Matching readings do not prove continuity. Check suspected opens and shorts with a meter.</p>
+<table id="results"><thead><tr><th>Net</th><th>Result</th><th class="num">Pads read</th><th class="num">Measured <span id="unitMeas">pF</span></th><th class="num">Expected pF</th><th class="num">Fitted pF</th><th>Details</th></tr></thead><tbody></tbody></table>
+<p class="small" id="modelFit"></p>
+<details><summary id="pairInfo">Same-net pairs</summary><table id="pairTable"><thead><tr><th>Net</th><th>From</th><th>To</th><th>Evidence</th></tr></thead><tbody></tbody></table></details>
+<h2>Every pad</h2><p id="padReadingsInfo" class="small"></p>
+<table id="padReadings"><thead><tr><th class="num">#</th><th>Pad</th><th>Net</th><th class="num">Reading</th><th class="num">Probe up</th><th class="num">Probe down</th><th>Contact</th></tr></thead><tbody></tbody></table>
+</div></div></div>
+<script type="module" src="./js/captest.js"></script>
+<script type="module" src="./js/livecam.js"></script>
+<script type="module" src="./js/demo.js"></script>
+</body></html>

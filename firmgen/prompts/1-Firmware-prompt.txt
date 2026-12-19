@@ -1,0 +1,205 @@
+Build complete, working firmware for the device below. Follow this specification exactly. An existing web page already talks to this device, so pin numbers, command names, reply field names, units and error behaviour must match exactly. Do not add Wi-Fi, Bluetooth, a web server, a display or any other feature. If something is unclear, ask me before writing code. Do not guess.
+
+==================================================
+1. WHAT THE DEVICE IS
+==================================================
+A low-cost tester for bare PCBs (no components fitted). A small X/Y machine moves the PCB and a metal probe, a servo lowers the probe onto one pad at a time, and the ESP32-S3 measures the capacitance of that pad. A web page on a laptop reads the Gerber files, decides where to move, and decides good or bad.
+
+The firmware ONLY moves, measures and replies. It knows nothing about Gerber files or pads. All control comes from the laptop over USB serial.
+
+==================================================
+2. TARGET
+==================================================
+- Board: PCB Cupid Glyph S3. Chip: ESP32-S3, 4 MB flash. Do not enable PSRAM; it is not needed.
+- Framework: ESP-IDF 5.x in C or C++ with FreeRTOS.
+- USB: use the chip's built-in USB Serial/JTAG peripheral (USB vendor ID 0x303A), not UART0 and not TinyUSB. The laptop opens it as a serial port at 115200.
+- The Glyph is powered by the laptop USB. Motors and servo use a separate 5 V supply. Grounds are joined.
+
+==================================================
+3. PINS (fixed, the PCB is already made)
+==================================================
+GPIO1   Robot probe. Capacitive touch channel 1. Also driven to 0 V during the resistance test. Has 470 ohm in series.
+GPIO2   Hand probe. ADC1 channel 1. Has a 2.2 k resistor to 3.3 V outside the chip.
+GPIO6   X home switch to GND. Input with internal pull-up. LOW = pressed.
+GPIO7   Y home switch to GND. Input with internal pull-up. LOW = pressed.
+GPIO8   MG90S servo signal.
+GPIO13, 14, 15, 16   X motor driver ULN2003 IN1, IN2, IN3, IN4.
+GPIO9, 10, 17, 18    Y motor driver ULN2003 IN1, IN2, IN3, IN4.
+Do not use any other GPIO. Set all eight motor pins LOW as the very first action at boot.
+
+==================================================
+4. SERIAL PROTOCOL
+==================================================
+Laptop to device: one text line per command, ending in \n (ignore \r):
+    <id> <COMMAND> [value1] [value2]
+id is an integer chosen by the laptop. COMMAND is not case sensitive. Maximum line length is 120 characters.
+
+Device to laptop: every command gets exactly ONE reply, one line of JSON with the same id, ending in \n:
+    {"id":7,"ok":true}
+    {"id":7,"ok":false,"error":"Home the machine first."}
+
+Emergency stop: the single character ! at any time, without a newline, must stop the machine at once, even in the middle of a move, a servo movement or a measurement. The running command then replies ok:false. On ! also throw away any half-received line.
+Clear the stop flag when a new complete command line has been received, before it is queued. Never clear it when execution starts, or a ! sent just after a command could be lost.
+
+Position event, sent every 60 ms while anything moves, once after each move, and once every second when idle:
+    {"ev":"pos","x":12.345,"y":40.000,"z":0.000,"homed":true}
+x, y, z are in mm with 3 decimals. z = 11.3 * sin(crank angle).
+
+Output rules:
+- Never print anything else starting with "{". Turn ESP_LOG off in the final build (level NONE) so logs cannot break a JSON line.
+- Write each JSON line as one unit, protected by a mutex. Use a TX buffer of at least 4096 bytes, because the HELLO reply is over 1000 characters. HELLO must never be cut.
+- If no laptop is connected, drop the output. Never block or hang.
+
+==================================================
+5. SETTINGS
+==================================================
+All are float. Keep them in RAM and load them from NVS at boot (namespace "tester", one 4-byte blob per setting, key = name). At boot ignore a stored value that is missing or out of range and use the default.
+
+name       default   min    max      meaning
+xsteps     72.08     20     400      X half steps per mm
+ysteps     72.08     20     400      Y half steps per mm
+xdir       1         -1     1        X motor direction, only 1 or -1
+ydir       1         -1     1        Y motor direction, only 1 or -1
+xmax       100       10     110      X travel, mm
+ymax       100       10     110      Y travel, mm
+speed      9         1      14       travel speed, mm/s
+homespeed  3         0.5    6        slow speed, mm/s
+backlash   1.0       0      3        gear slack take-up, mm
+zup        0         0      60       crank angle with probe lifted, degrees
+zdown      32        5      35       lowest allowed crank angle, degrees
+zpress     4         0      10       extra angle after contact, degrees
+zdir       1         -1     1        servo direction, only 1 or -1
+pullup     2200      100    100000   resistor on the hand probe, ohms
+probeohm   470       0      5000     resistor in series with the robot probe, ohms
+
+==================================================
+6. MOTORS (two 28BYJ-48 with ULN2003)
+==================================================
+- Half-step table for IN1..IN4, where bit 0 = IN1: 0001, 0011, 0010, 0110, 0100, 1100, 1000, 1001 (binary, bit 0 on the right).
+- Keep one signed step counter per axis. Coil phase = counter & 7. If the axis direction setting is -1, use (-counter) & 7.
+- Position in mm = counter / steps-per-mm.
+- Straight-line move runTo(x, y, speed): both axes run together using the Bresenham method. The axis with more steps sets the pace. Step time in microseconds = 1000000 / (speed * steps-per-mm of that axis). At default speed this is about 1540 us, so use a hardware timer or microsecond timing, NOT vTaskDelay, for the step timing.
+- Ramp: for the first 60 and last 60 steps, multiply the step time by (2.2 - 1.2 * n / 60), where n is the distance in steps from the nearest end.
+- If timing falls more than 20 ms behind, restart the schedule from now. Never send a burst of fast steps to catch up.
+- Check the stop flag during the move, at least every 16 steps.
+- moveTo(x, y): first runTo(max(0, x - backlash), max(0, y - backlash)) at "speed", then runTo(x, y) at "homespeed". So every move ends in the same direction and gear slack is always equal. Then wait 60 ms, switch ALL coils off (less heat, no electrical noise while measuring) and send one position event.
+- Coils are always off when the machine is not moving.
+
+==================================================
+7. SERVO (probe lift)
+==================================================
+- LEDC PWM at 50 Hz, 14-bit resolution.
+- Pulse width in microseconds = 1500 + zdir * (degrees - 17.5) * 11.111
+- crankTo(angle, ms_per_degree): limit the angle to 0..zdown, then move at most 1 degree per step and wait ms_per_degree between steps. Default is 9 ms per degree. Check the stop flag on each step.
+- lift(): go to zup, wait 120 ms, then set PWM duty to 0 so the servo is quiet. Send a position event. lift() MUST complete even when the stop flag is set, because a lowered probe is dangerous. Restore the stop flag afterwards.
+- At boot: assume the angle is zup, send that pulse for 300 ms, then duty 0.
+
+==================================================
+8. CAPACITANCE SENSOR (most important part)
+==================================================
+- Use the ESP32-S3 built-in touch sensor on GPIO1, in continuous timer-scan mode, with hardware denoise on (lowest 4 bits cancelled, denoise cap level 4).
+- Use the RAW measurement value. Do NOT use the filtered value, the benchmark, or touch/no-touch detection.
+- After starting the sensor wait 60 ms before the first reading.
+- sample(n, gap_ms): take n raw readings gap_ms apart. Return the mean, the sample standard deviation (divide by n-1, use double), and frozen = true if all n readings are exactly identical.
+- measure(): sample(50, 3). If frozen, stop and restart the sensor, wait 80 ms, and sample(50, 3) once more. A real signal always has noise, so identical readings mean the sensor has stopped.
+
+==================================================
+9. COMMANDS
+==================================================
+HELLO
+  Reply with device state and all 15 settings:
+  {"id":1,"ok":true,"device":"pcb-tester","version":1,"homed":false,"x":0.000,"y":0.000,"limits":[0,0],"settings":{"xsteps":{"value":72.08,"min":20,"max":400}, ...all others in the same form... }}
+  limits = [X switch, Y switch], 1 = pressed, 0 = not pressed.
+
+HOME
+  Set homed = false and lift the probe. Then home X, then Y. For each axis:
+  a) If the switch is already pressed, move + up to 8 mm at homespeed until it releases. If it does not: "The home switch stays pressed. Check its wiring."
+  b) Move - up to (axis max + 12) mm at homespeed * 1.6 until pressed. If it is not: "The home switch was never reached. Check motor direction and the switch."
+  c) Move + 2.5 mm at homespeed.
+  d) Move - up to 5 mm at 0.8 mm/s until pressed. If it is not: "The home switch did not trigger twice."
+  e) Set this axis counter to 0.
+  A switch change counts only if it is the same again 4 ms later. At the end: coils off, homed = true, send position, reply ok.
+  On any error: coils off, homed stays false.
+
+MOVE x y
+  If not homed: "Home the machine first."
+  Missing value: "MOVE needs x and y."   Not a real number: "Bad position."
+  Below 0 or above xmax/ymax: "That point is outside the machine."
+  If the crank is more than 0.5 degree below zup, lift first. Never move X or Y with the probe down.
+  Then moveTo(x, y). If stopped: coils off, homed = false, lift, reply "Stopped. Home again before moving."
+
+TOUCH   (needs homed)
+  1) hover = measure() with the probe lifted. If frozen: "The sensor is frozen. Check that the probe is not touching GND, then press RESET."
+  2) jump = the larger of (8 * hover.sd) and (0.01 * hover.mean). before = hover.mean.
+  3) Lower 1 degree at a time, 12 ms per degree, until zdown. After each degree q = sample(6, 2).
+     If q.mean - before > jump: contact found, remember this angle, stop lowering.
+     Otherwise before = the larger of before and q.mean.
+  4) If contact, lower zpress degrees more (never past zdown).
+  5) Wait 120 ms, set servo duty to 0, then c = measure().
+  6) lift().
+  7) If stopped: "Stopped."   If c is frozen: "The sensor froze during contact. The pad may be connected to GND."
+  Otherwise reply:
+  {"id":5,"ok":true,"contact":true,"hover":22010.50,"hoverSd":24.10,"touch":24180.20,"touchSd":26.00,"z":4.95}
+  z = 11.3 * sin(angle where contact was found), or the lowest angle if there was no contact. No contact is NOT an error: reply ok:true with contact:false.
+
+LOWER   (needs homed) crankTo(zdown) at 14 ms per degree, then servo duty 0. If stopped: lift and reply "Stopped."
+
+RAISE   lift().
+
+RESIST   (does not need homed)
+  Measures resistance between the robot probe and the hand probe.
+  1) Stop the touch sensor. Return GPIO1 to normal digital GPIO use and drive it LOW. Wait 10 ms.
+  2) Read GPIO2 64 times, 1 ms apart: ADC1 channel 1, 12 bit, 12 dB attenuation, factory calibration to millivolts. Average to mv.
+  3) Set GPIO1 to input, then fully set up the touch sensor again as in section 8. TOUCH must work normally afterwards.
+  4) If mv > 3069: ohm = -1, meaning not connected. Otherwise ohm = pullup * mv / (3300 - mv) - probeohm, never below 0.
+  Reply {"id":6,"ok":true,"mv":581.2,"ohm":1.3}
+
+TEST X | TEST Y | TEST Z   (does not need homed, for checking parts on the table)
+  X or Y: homed = false. Turn that motor 4076 half steps forward, wait 500 ms, 4076 half steps back, 2000 us per step, then coils off. Stop flag: coils off, reply "Stopped."
+  Z: crankTo(zup + 15) at 20 ms per degree, wait 400 ms, lift().
+  Anything else: "TEST needs X, Y or Z."
+
+RELEASE   all motor coils off.
+
+SET name value   change one setting in RAM only.
+  Unknown name: "Unknown setting."   Not a number, missing or out of range: "Value out of range."
+  xdir, ydir, zdir other than 1 or -1: "Use 1 or -1."
+  Changing xsteps, ysteps, xdir or ydir sets homed = false.
+
+SAVE      write all settings to NVS.
+DEFAULTS  erase the saved settings, reply ok, wait 100 ms, restart.
+Anything else: "Unknown command."
+
+==================================================
+10. STRUCTURE
+==================================================
+- Task 1 (core 0): reads USB, handles ! at once, builds lines, puts each complete line in a queue.
+- Task 2 (core 1): runs one command at a time, owns motors, servo and sensor, sends the reply, and sends the idle position event.
+- Stop flag: atomic, set only by ! from Task 1.
+- The task watchdog must not trigger during a 60 second move. Give other tasks time without disturbing step timing.
+- Separate files: pins, settings, protocol, motors, servo, sensor, commands, main.
+
+==================================================
+11. SAFETY RULES THAT MUST NEVER BREAK
+==================================================
+- No motor or servo movement at boot, except holding the servo at zup for 300 ms.
+- Never MOVE, TOUCH or LOWER before HOME has succeeded.
+- Never move X or Y with the probe lowered.
+- Servo angle never above zdown.
+- After ! the probe always lifts if it was down, and the coils are off.
+
+==================================================
+12. CHECKS
+==================================================
+Build with zero errors. After flashing, run ONLY these checks by yourself. They move nothing:
+  1 HELLO            -> ok:true, device "pcb-tester", exactly 15 settings
+  2 MOVE 10 10       -> ok:false, "Home the machine first."
+  3 TOUCH            -> ok:false, "Home the machine first."
+  4 SET speed 99     -> ok:false, "Value out of range."
+  5 SET xdir 0       -> ok:false, "Use 1 or -1."
+  6 SET abc 1        -> ok:false, "Unknown setting."
+  7 hello            -> same as HELLO
+  8 BANANA           -> ok:false, "Unknown command."
+  9 RESIST           -> ok:true, with the probes apart ohm is -1
+Do NOT run HOME, MOVE, TOUCH, LOWER or TEST by yourself. Ask me first, because I must check that the machine is safe.
+Show me the real serial output of every check.

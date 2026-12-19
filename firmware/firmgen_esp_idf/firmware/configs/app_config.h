@@ -1,0 +1,45 @@
+/* Application LED wiring and timing configuration. */
+#ifndef APP_CONFIG_H
+#define APP_CONFIG_H
+
+#define APP_LINK_RX_BYTES (512U)
+#define APP_LINK_TX_BYTES (1024U)
+#define APP_LINK_POLL_MS (10U)
+#define APP_LINK_LED_STACK_BYTES (3072U)
+#define APP_PROTOCOL_LINE_BYTES (256U)
+#define APP_PROTOCOL_REPLY_BYTES (512U)
+#define APP_PROTOCOL_IDLE_MS (2000U)
+
+#define APP_LED_GPIO (21)
+#define APP_LED_HALF_PERIOD_MS (500U)
+
+#define APP_X_IN1_GPIO (13)
+#define APP_X_IN2_GPIO (14)
+#define APP_X_IN3_GPIO (15)
+#define APP_X_IN4_GPIO (16)
+#define APP_Y_IN1_GPIO (9)
+#define APP_Y_IN2_GPIO (10)
+#define APP_Y_IN3_GPIO (17)
+#define APP_Y_IN4_GPIO (18)
+#define APP_SERVO_GPIO (8)
+#define APP_SERVO_ONLY (1)
+#define APP_SERVO_INITIAL_US (1500U)
+#define APP_SERVO_STROKE_US (1750U)
+#define APP_SERVO_FRAME_US (20000U)
+#define APP_SERVO_TRAVEL_US (1000000U)
+#define APP_SERVO_DWELL_US (1000000U)
+#define APP_SERVO_STARTUP_US (2000000U)
+#define APP_HOME_X_GPIO (6)
+#define APP_HOME_Y_GPIO (7)
+#define APP_MOTOR_STEPS_PER_REV (4096U)
+#define APP_MOTOR_REVOLUTIONS (5U)
+#define APP_MOTOR_SLOW_US (10000U)
+/* 60,000,000 / (4096 * 1465) = 9.999 RPM nominal, not a rated maximum. */
+#define APP_MOTOR_FAST_US (1465U)
+#define APP_MOTOR_RAMP_STEPS (512U)
+#define APP_MOTOR_DWELL_US (250000U)
+#define APP_MOTOR_STARTUP_US (2000000U)
+#define APP_LIMIT_POLL_US (1000U)
+#define APP_LIMIT_RELEASE_US (20000U)
+
+#endif

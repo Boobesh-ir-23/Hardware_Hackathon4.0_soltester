@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Firmware check</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<style>
+  .page { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 32px; padding: 20px; flex: 1; min-height: 0; overflow: auto; align-content: start; }
+  .page section { display: grid; gap: 12px; align-content: start; }
+  #list { list-style: none; padding: 0; } #list li { border-top: 1px solid var(--line); padding: 7px 0; overflow-wrap: anywhere; }
+  #list b { display: inline-block; width: 52px; color: var(--mask); } #list .no b, #list .no small { color: var(--bad); } #list small { display: block; padding-left: 52px; color: var(--soft); font-size: .9rem; }
+  #log { font: 13px/1.5 Consolas, monospace; background: var(--stage); padding: 10px; height: 300px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+  @media (max-width: 800px) { .page { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><h1>Firmware check</h1><p id="link" role="status">Glyph not connected</p><a href="./">Open the tester</a><button id="connect" type="button" class="main">Connect Glyph</button><button id="stop" type="button" class="stop" disabled>Stop</button></header>
+<div class="page">
+  <section>
+    <h2>1. Does it match the website?</h2>
+    <p>USB only. Keep the 5 V adapter off. Nothing should move.</p>
+    <div class="row"><button id="run" type="button" class="main" disabled>Run the checks</button></div>
+    <p id="sum" class="now" role="status"></p><ul id="list"></ul>
+  </section>
+  <section>
+    <h2>2. Test one part at a time</h2>
+    <p id="sw">Switches: run "Watch switches", then press each one.</p>
+    <div class="row"><button id="watch" type="button" disabled>Watch switches</button><button id="ohm" type="button" disabled>Measure resistance</button></div>
+    <p>These move. Turn the 5 V on, keep the motors off the racks and take the arm off the servo.</p>
+    <div class="row"><button data-t="X" type="button" disabled>Turn X motor</button><button data-t="Y" type="button" disabled>Turn Y motor</button><button data-t="Z" type="button" disabled>Move servo</button></div>
+    <p id="part" class="now" role="status"></p>
+    <h2>Messages</h2><pre id="log"></pre>
+    <div class="row"><button id="save" type="button">Save messages</button></div>
+  </section>
+</div>
+<script type="module">
+import { Machine } from './js/machine.js';
+import { runChecks } from './js/check.js';
+const $ = id => document.getElementById(id), m = new Machine(), lines = []; let busy = false, watching = false;
+const log = (dir, text) => { lines.push(`${new Date().toLocaleTimeString()} ${dir} ${text}`); const l = $('log'); l.textContent = lines.slice(-200).join('\n'); l.scrollTop = l.scrollHeight; };
+// Show everything that crosses the cable, except the steady position messages
+const receive = m.receive.bind(m), write = m.write.bind(m);
+m.receive = s => { if (s.trim() && !watching && !s.includes('"ev":"pos"')) log('<', s.trim()); receive(s); };
+m.write = s => { if (!watching) log('>', s.trim()); return write(s); };
+const show = () => { $('link').textContent = m.connected ? 'Glyph connected' : 'Glyph not connected'; $('connect').textContent = m.connected ? 'Disconnect' : 'Connect Glyph'; $('connect').disabled = busy; $('stop').disabled = !m.connected || !busy; for (const b of [$('run'), $('ohm'), ...document.querySelectorAll('[data-t]')]) b.disabled = !m.connected || busy; $('watch').disabled = !m.connected || busy && !watching; };
+const job = f => async () => { if (busy) return; busy = true; $('part').textContent = ''; show(); try { await f(); } catch (e) { $('part').textContent = e.message; log('!', e.message); } busy = false; show(); };
+m.addEventListener('change', show);
+$('connect').onclick = job(() => m.connected ? m.disconnect() : m.connect());
+$('stop').onclick = () => { watching = false; m.stop(); };
+$('run').onclick = job(async () => {
+  $('list').replaceChildren(); $('sum').textContent = 'Checking';
+  const r = await runChecks(m, q => { const li = document.createElement('li'), b = document.createElement('b'); b.textContent = q.ok ? 'OK' : 'Wrong'; li.className = q.ok ? '' : 'no'; li.append(b, q.name); if (q.detail) { const s = document.createElement('small'); s.textContent = q.detail; li.append(s); } $('list').append(li); log(q.ok ? 'OK' : 'WRONG', `${q.name} ${q.detail}`); });
+  const n = r.filter(q => !q.ok).length; $('sum').textContent = n ? `${n} wrong. Save the messages and give them to FirmGen.` : 'All match. The website can use this firmware.';
+});
+$('ohm').onclick = job(async () => { const r = await m.send('RESIST'); $('part').textContent = r.ohm < 0 ? 'Not connected' : `${r.ohm} ohms`; });
+for (const b of document.querySelectorAll('[data-t]')) b.onclick = job(async () => { $('part').textContent = 'Moving'; await m.send(`TEST ${b.dataset.t}`); $('part').textContent = 'Finished. Did it go one way and come back?'; });
+$('watch').onclick = async () => {
+  if (watching) { watching = false; return; }
+  await job(async () => {
+    watching = true; $('watch').textContent = 'Stop watching'; show(); const seen = [new Set(), new Set()];
+    try { while (watching) { const { limits } = await m.send('HELLO', 3000); limits.forEach((v, i) => seen[i].add(v)); $('sw').textContent = limits.map((v, i) => `${'XY'[i]}: ${v ? 'pressed' : 'released'}${seen[i].size > 1 ? ' (works)' : ''}`).join('   '); await new Promise(r => setTimeout(r, 200)); } }
+    finally { watching = false; $('watch').textContent = 'Watch switches'; }
+  })();
+};
+$('save').onclick = () => { const a = Object.assign(document.createElement('a'), { href: URL.createObjectURL(new Blob([lines.join('\n')], { type: 'text/plain' })), download: `firmware-check-${new Date().toISOString().slice(0, 16).replace(/:/g, '-')}.txt` }); a.click(); setTimeout(() => URL.revokeObjectURL(a.href), 5000); };
+show();
+</script>
+</body>
+</html>

@@ -1,0 +1,6 @@
+pad,board_u_mm,board_v_mm,machine_x_mm,machine_y_mm,note
+J4 pin 6,84.70,64.20,13.35,62.69,19 Dec centred by eye; +5V +36580
+J3 pin 1,11.50,64.20,87.17,63.79,19 Dec centred by eye; /MX_IN1 +7140
+J7 pin 1,53.50,5.00,44.70,4.80,19 Dec centred by eye; /HAND +7890
+J2 pin 2,8.50,31.50,91.63,31.60,19 Dec centred by eye; GND contact intermittent at -79 deg
+J10 pin 1,81.50,5.00,17.24,2.88,19 Dec centred by eye; /Y_LIMIT +9790

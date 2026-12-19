@@ -1,0 +1,1316 @@
+{
+  "status": "Three consecutive unverified pads. Check tip height and line-up before retrying.",
+  "eligible": false,
+  "nets": [
+    [
+      "/HAND",
+      "Incomplete",
+      "1/4",
+      "7654.26",
+      "–",
+      "–",
+      "Recheck missing or unverified pads — J7 pin 2, R1 pin 2, U1 pin 25; only one bare pad on this net: learn a good board to judge it"
+    ],
+    [
+      "/MX_IN1",
+      "Not tested",
+      "0/2",
+      "–",
+      "–",
+      "–",
+      ""
+    ],
+    [
+      "/MX_IN2",
+      "Not tested",
+      "0/2",
+      "–",
+      "–",
+      "–",
+      ""
+    ],
+    [
+      "/MX_IN3",
+      "Not tested",
+      "0/2",
+      "–",
+      "–",
+      "–",
+      ""
+    ],
+    [
+      "/MX_IN4",
+      "Not tested",
+      "0/2",
+      "–",
+      "–",
+      "–",
+      ""
+    ],
+    [
+      "/MY_IN1",
+      "Not tested",
+      "0/2",
+      "–",
+      "–",
+      "–",
+      ""
+    ],
+    [
+      "/MY_IN2",
+      "Not tested",
+      "0/2",
+      "–",
+      "–",
+      "–",
+      ""
+    ],
+    [
+      "/MY_IN3",
+      "Not tested",
+      "0/2",
+      "–",
+      "–",
+      "–",
+      ""
+    ],
+    [
+      "/MY_IN4",
+      "Not tested",
+      "0/2",
+      "–",
+      "–",
+      "–",
+      ""
+    ],
+    [
+      "/PROBE",
+      "Incomplete",
+      "1/3",
+      "2528.31",
+      "–",
+      "–",
+      "Recheck missing or unverified pads — J6 pin 2, R4 pin 2; only one bare pad on this net: learn a good board to judge it"
+    ],
+    [
+      "/PROBE_IO",
+      "Not tested",
+      "0/2",
+      "–",
+      "–",
+      "–",
+      ""
+    ],
+    [
+      "/SERVO",
+      "Not tested",
+      "0/2",
+      "–",
+      "–",
+      "–",
+      ""
+    ],
+    [
+      "/X_LIMIT",
+      "Incomplete",
+      "1/3",
+      "9172.45",
+      "–",
+      "–",
+      "Recheck missing or unverified pads — R2 pin 2, U1 pin 24; only one bare pad on this net: learn a good board to judge it"
+    ],
+    [
+      "/Y_LIMIT",
+      "Not tested",
+      "0/3",
+      "–",
+      "–",
+      "–",
+      ""
+    ],
+    [
+      "+3V3",
+      "Incomplete",
+      "0/5",
+      "–",
+      "–",
+      "–",
+      "Recheck missing or unverified pads — R2 pin 1, R3 pin 1, R1 pin 1, U1 pin 2, U1 pin 3"
+    ],
+    [
+      "+5V",
+      "Not tested",
+      "0/9",
+      "–",
+      "–",
+      "–",
+      ""
+    ],
+    [
+      "GND",
+      "Incomplete",
+      "2/15",
+      "323504.38",
+      "–",
+      "–",
+      "Recheck missing or unverified pads — J8 pin 2, J10 pin 2, C1 pin 2, J2 pin 2, J5 pin 1, C2 pin 2, C5 pin 2, U1 pin 4, U1 pin 16, C4 pin 2, J3 pin 5, C3 pin 2, J4 pin 5"
+    ],
+    [
+      "Net 1",
+      "Not tested",
+      "0/1",
+      "–",
+      "–",
+      "–",
+      ""
+    ],
+    [
+      "Net 2",
+      "Not tested",
+      "0/1",
+      "–",
+      "–",
+      "–",
+      ""
+    ],
+    [
+      "Net 3",
+      "Not tested",
+      "0/1",
+      "–",
+      "–",
+      "–",
+      ""
+    ],
+    [
+      "Net 4",
+      "Not tested",
+      "0/1",
+      "–",
+      "–",
+      "–",
+      ""
+    ],
+    [
+      "Net 5",
+      "Not tested",
+      "0/1",
+      "–",
+      "–",
+      "–",
+      ""
+    ],
+    [
+      "Net 6",
+      "Not tested",
+      "0/1",
+      "–",
+      "–",
+      "–",
+      ""
+    ],
+    [
+      "Net 7",
+      "Not tested",
+      "0/1",
+      "–",
+      "–",
+      "–",
+      ""
+    ],
+    [
+      "Net 8",
+      "Not tested",
+      "0/1",
+      "–",
+      "–",
+      "–",
+      ""
+    ],
+    [
+      "Net 9",
+      "Not tested",
+      "0/1",
+      "–",
+      "–",
+      "–",
+      ""
+    ],
+    [
+      "Net 10",
+      "Not tested",
+      "0/1",
+      "–",
+      "–",
+      "–",
+      ""
+    ],
+    [
+      "Net 11",
+      "Not tested",
+      "0/1",
+      "–",
+      "–",
+      "–",
+      ""
+    ]
+  ],
+  "pairs": [
+    [
+      "/HAND",
+      "J7 pin 1",
+      "J7 pin 2",
+      "Unknown"
+    ],
+    [
+      "/HAND",
+      "J7 pin 1",
+      "R1 pin 2",
+      "Unknown"
+    ],
+    [
+      "/HAND",
+      "J7 pin 1",
+      "U1 pin 25",
+      "Unknown"
+    ],
+    [
+      "/HAND",
+      "J7 pin 2",
+      "R1 pin 2",
+      "Unknown"
+    ],
+    [
+      "/HAND",
+      "J7 pin 2",
+      "U1 pin 25",
+      "Unknown"
+    ],
+    [
+      "/HAND",
+      "R1 pin 2",
+      "U1 pin 25",
+      "Unknown"
+    ],
+    [
+      "/MX_IN1",
+      "U1 pin 5",
+      "J3 pin 1",
+      "Unknown"
+    ],
+    [
+      "/MX_IN2",
+      "U1 pin 6",
+      "J3 pin 2",
+      "Unknown"
+    ],
+    [
+      "/MX_IN3",
+      "U1 pin 7",
+      "J3 pin 3",
+      "Unknown"
+    ],
+    [
+      "/MX_IN4",
+      "U1 pin 8",
+      "J3 pin 4",
+      "Unknown"
+    ],
+    [
+      "/MY_IN1",
+      "U1 pin 21",
+      "J4 pin 1",
+      "Unknown"
+    ],
+    [
+      "/MY_IN2",
+      "U1 pin 20",
+      "J4 pin 2",
+      "Unknown"
+    ],
+    [
+      "/MY_IN3",
+      "U1 pin 9",
+      "J4 pin 3",
+      "Unknown"
+    ],
+    [
+      "/MY_IN4",
+      "U1 pin 10",
+      "J4 pin 4",
+      "Unknown"
+    ],
+    [
+      "/PROBE",
+      "J6 pin 1",
+      "J6 pin 2",
+      "Unknown"
+    ],
+    [
+      "/PROBE",
+      "J6 pin 1",
+      "R4 pin 2",
+      "Unknown"
+    ],
+    [
+      "/PROBE",
+      "J6 pin 2",
+      "R4 pin 2",
+      "Unknown"
+    ],
+    [
+      "/PROBE_IO",
+      "R4 pin 1",
+      "U1 pin 26",
+      "Unknown"
+    ],
+    [
+      "/SERVO",
+      "U1 pin 22",
+      "J5 pin 3",
+      "Unknown"
+    ],
+    [
+      "/X_LIMIT",
+      "J9 pin 1",
+      "R2 pin 2",
+      "Unknown"
+    ],
+    [
+      "/X_LIMIT",
+      "J9 pin 1",
+      "U1 pin 24",
+      "Unknown"
+    ],
+    [
+      "/X_LIMIT",
+      "R2 pin 2",
+      "U1 pin 24",
+      "Unknown"
+    ],
+    [
+      "/Y_LIMIT",
+      "J10 pin 1",
+      "R3 pin 2",
+      "Unknown"
+    ],
+    [
+      "/Y_LIMIT",
+      "J10 pin 1",
+      "U1 pin 23",
+      "Unknown"
+    ],
+    [
+      "/Y_LIMIT",
+      "R3 pin 2",
+      "U1 pin 23",
+      "Unknown"
+    ],
+    [
+      "+3V3",
+      "R2 pin 1",
+      "R3 pin 1",
+      "Unknown"
+    ],
+    [
+      "+3V3",
+      "R2 pin 1",
+      "R1 pin 1",
+      "Unknown"
+    ],
+    [
+      "+3V3",
+      "R2 pin 1",
+      "U1 pin 2",
+      "Unknown"
+    ],
+    [
+      "+3V3",
+      "R2 pin 1",
+      "U1 pin 3",
+      "Unknown"
+    ],
+    [
+      "+3V3",
+      "R3 pin 1",
+      "R1 pin 1",
+      "Unknown"
+    ],
+    [
+      "+3V3",
+      "R3 pin 1",
+      "U1 pin 2",
+      "Unknown"
+    ],
+    [
+      "+3V3",
+      "R3 pin 1",
+      "U1 pin 3",
+      "Unknown"
+    ],
+    [
+      "+3V3",
+      "R1 pin 1",
+      "U1 pin 2",
+      "Unknown"
+    ],
+    [
+      "+3V3",
+      "R1 pin 1",
+      "U1 pin 3",
+      "Unknown"
+    ],
+    [
+      "+3V3",
+      "U1 pin 2",
+      "U1 pin 3",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "C1 pin 1",
+      "J2 pin 1",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "C1 pin 1",
+      "C2 pin 1",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "C1 pin 1",
+      "J5 pin 2",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "C1 pin 1",
+      "C5 pin 1",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "C1 pin 1",
+      "C4 pin 1",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "C1 pin 1",
+      "J3 pin 6",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "C1 pin 1",
+      "C3 pin 1",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "C1 pin 1",
+      "J4 pin 6",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "J2 pin 1",
+      "C2 pin 1",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "J2 pin 1",
+      "J5 pin 2",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "J2 pin 1",
+      "C5 pin 1",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "J2 pin 1",
+      "C4 pin 1",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "J2 pin 1",
+      "J3 pin 6",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "J2 pin 1",
+      "C3 pin 1",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "J2 pin 1",
+      "J4 pin 6",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "C2 pin 1",
+      "J5 pin 2",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "C2 pin 1",
+      "C5 pin 1",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "C2 pin 1",
+      "C4 pin 1",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "C2 pin 1",
+      "J3 pin 6",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "C2 pin 1",
+      "C3 pin 1",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "C2 pin 1",
+      "J4 pin 6",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "J5 pin 2",
+      "C5 pin 1",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "J5 pin 2",
+      "C4 pin 1",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "J5 pin 2",
+      "J3 pin 6",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "J5 pin 2",
+      "C3 pin 1",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "J5 pin 2",
+      "J4 pin 6",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "C5 pin 1",
+      "C4 pin 1",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "C5 pin 1",
+      "J3 pin 6",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "C5 pin 1",
+      "C3 pin 1",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "C5 pin 1",
+      "J4 pin 6",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "C4 pin 1",
+      "J3 pin 6",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "C4 pin 1",
+      "C3 pin 1",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "C4 pin 1",
+      "J4 pin 6",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "J3 pin 6",
+      "C3 pin 1",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "J3 pin 6",
+      "J4 pin 6",
+      "Unknown"
+    ],
+    [
+      "+5V",
+      "C3 pin 1",
+      "J4 pin 6",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J8 pin 1",
+      "J8 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J8 pin 1",
+      "J9 pin 2",
+      "Consistent"
+    ],
+    [
+      "GND",
+      "J8 pin 1",
+      "J10 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J8 pin 1",
+      "C1 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J8 pin 1",
+      "J2 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J8 pin 1",
+      "J5 pin 1",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J8 pin 1",
+      "C2 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J8 pin 1",
+      "C5 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J8 pin 1",
+      "U1 pin 4",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J8 pin 1",
+      "U1 pin 16",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J8 pin 1",
+      "C4 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J8 pin 1",
+      "J3 pin 5",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J8 pin 1",
+      "C3 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J8 pin 1",
+      "J4 pin 5",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J8 pin 2",
+      "J9 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J8 pin 2",
+      "J10 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J8 pin 2",
+      "C1 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J8 pin 2",
+      "J2 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J8 pin 2",
+      "J5 pin 1",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J8 pin 2",
+      "C2 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J8 pin 2",
+      "C5 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J8 pin 2",
+      "U1 pin 4",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J8 pin 2",
+      "U1 pin 16",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J8 pin 2",
+      "C4 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J8 pin 2",
+      "J3 pin 5",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J8 pin 2",
+      "C3 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J8 pin 2",
+      "J4 pin 5",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J9 pin 2",
+      "J10 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J9 pin 2",
+      "C1 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J9 pin 2",
+      "J2 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J9 pin 2",
+      "J5 pin 1",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J9 pin 2",
+      "C2 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J9 pin 2",
+      "C5 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J9 pin 2",
+      "U1 pin 4",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J9 pin 2",
+      "U1 pin 16",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J9 pin 2",
+      "C4 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J9 pin 2",
+      "J3 pin 5",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J9 pin 2",
+      "C3 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J9 pin 2",
+      "J4 pin 5",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J10 pin 2",
+      "C1 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J10 pin 2",
+      "J2 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J10 pin 2",
+      "J5 pin 1",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J10 pin 2",
+      "C2 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J10 pin 2",
+      "C5 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J10 pin 2",
+      "U1 pin 4",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J10 pin 2",
+      "U1 pin 16",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J10 pin 2",
+      "C4 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J10 pin 2",
+      "J3 pin 5",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J10 pin 2",
+      "C3 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J10 pin 2",
+      "J4 pin 5",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "C1 pin 2",
+      "J2 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "C1 pin 2",
+      "J5 pin 1",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "C1 pin 2",
+      "C2 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "C1 pin 2",
+      "C5 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "C1 pin 2",
+      "U1 pin 4",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "C1 pin 2",
+      "U1 pin 16",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "C1 pin 2",
+      "C4 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "C1 pin 2",
+      "J3 pin 5",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "C1 pin 2",
+      "C3 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "C1 pin 2",
+      "J4 pin 5",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J2 pin 2",
+      "J5 pin 1",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J2 pin 2",
+      "C2 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J2 pin 2",
+      "C5 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J2 pin 2",
+      "U1 pin 4",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J2 pin 2",
+      "U1 pin 16",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J2 pin 2",
+      "C4 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J2 pin 2",
+      "J3 pin 5",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J2 pin 2",
+      "C3 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J2 pin 2",
+      "J4 pin 5",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J5 pin 1",
+      "C2 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J5 pin 1",
+      "C5 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J5 pin 1",
+      "U1 pin 4",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J5 pin 1",
+      "U1 pin 16",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J5 pin 1",
+      "C4 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J5 pin 1",
+      "J3 pin 5",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J5 pin 1",
+      "C3 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J5 pin 1",
+      "J4 pin 5",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "C2 pin 2",
+      "C5 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "C2 pin 2",
+      "U1 pin 4",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "C2 pin 2",
+      "U1 pin 16",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "C2 pin 2",
+      "C4 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "C2 pin 2",
+      "J3 pin 5",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "C2 pin 2",
+      "C3 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "C2 pin 2",
+      "J4 pin 5",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "C5 pin 2",
+      "U1 pin 4",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "C5 pin 2",
+      "U1 pin 16",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "C5 pin 2",
+      "C4 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "C5 pin 2",
+      "J3 pin 5",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "C5 pin 2",
+      "C3 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "C5 pin 2",
+      "J4 pin 5",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "U1 pin 4",
+      "U1 pin 16",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "U1 pin 4",
+      "C4 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "U1 pin 4",
+      "J3 pin 5",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "U1 pin 4",
+      "C3 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "U1 pin 4",
+      "J4 pin 5",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "U1 pin 16",
+      "C4 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "U1 pin 16",
+      "J3 pin 5",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "U1 pin 16",
+      "C3 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "U1 pin 16",
+      "J4 pin 5",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "C4 pin 2",
+      "J3 pin 5",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "C4 pin 2",
+      "C3 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "C4 pin 2",
+      "J4 pin 5",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J3 pin 5",
+      "C3 pin 2",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "J3 pin 5",
+      "J4 pin 5",
+      "Unknown"
+    ],
+    [
+      "GND",
+      "C3 pin 2",
+      "J4 pin 5",
+      "Unknown"
+    ]
+  ]
+}

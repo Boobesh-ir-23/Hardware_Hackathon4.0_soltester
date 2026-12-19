@@ -1,0 +1,15 @@
+# Build outputs & tool caches
+build/
+.pio/
+.firmgen/docs/
+__pycache__/
+*.pyc
+*.lock
+fp-info-cache
+*-backups/
+*.kicad_prl
+
+# OS / editor noise
+.DS_Store
+Thumbs.db
+.vscode/

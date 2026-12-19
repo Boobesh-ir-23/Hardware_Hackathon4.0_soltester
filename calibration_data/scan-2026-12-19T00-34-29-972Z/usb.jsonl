@@ -1,0 +1,557 @@
+{"time":"2026-12-19T00:34:32.345Z","command":"?","lines":["STATE homed=1 x=21.718 y=3.496 servo=40"]}
+{"time":"2026-12-19T00:34:32.456Z","command":"?","lines":["STATE homed=1 x=21.718 y=3.496 servo=40"]}
+{"time":"2026-12-19T00:34:33.029Z","command":"features","lines":["CAP90 v1"]}
+{"time":"2026-12-19T00:34:33.257Z","command":"21.12,2.50","lines":["Going to X = 21.12, Y = 2.50 mm","Absolute half steps X=1642 Y=180","Estimated grid: X = 21.13 mm, Y = 2.50 mm"]}
+{"time":"2026-12-19T00:34:33.379Z","command":"?","lines":["STATE homed=1 x=21.127 y=2.497 servo=40"]}
+{"time":"2026-12-19T00:34:33.612Z","command":"21.72,3.10","lines":["Going to X = 21.72, Y = 3.10 mm","Absolute half steps X=1684 Y=223","Estimated grid: X = 21.72 mm, Y = 3.09 mm"]}
+{"time":"2026-12-19T00:34:33.729Z","command":"?","lines":["STATE homed=1 x=21.718 y=3.094 servo=40"]}
+{"time":"2026-12-19T00:34:35.537Z","command":"c90 162587280","lines":["Servo at 40 deg","CAP id=162587280 angle=-90 servo=40 hover=42423.42 hoverSd=22.00 touch=42652.76 touchSd=21.17 delta=229.34 frozen=0"]}
+{"time":"2026-12-19T00:34:35.776Z","command":"21.12,2.10","lines":["Going to X = 21.12, Y = 2.10 mm","Absolute half steps X=1642 Y=151","Estimated grid: X = 21.13 mm, Y = 2.09 mm"]}
+{"time":"2026-12-19T00:34:35.899Z","command":"?","lines":["STATE homed=1 x=21.127 y=2.095 servo=40"]}
+{"time":"2026-12-19T00:34:36.129Z","command":"21.72,2.70","lines":["Going to X = 21.72, Y = 2.70 mm","Absolute half steps X=1684 Y=195","Estimated grid: X = 21.72 mm, Y = 2.71 mm"]}
+{"time":"2026-12-19T00:34:36.255Z","command":"?","lines":["STATE homed=1 x=21.718 y=2.705 servo=40"]}
+{"time":"2026-12-19T00:34:38.076Z","command":"c90 162587281","lines":["Servo at 40 deg","CAP id=162587281 angle=-90 servo=40 hover=42425.24 hoverSd=16.65 touch=42665.16 touchSd=21.45 delta=239.92 frozen=0"]}
+{"time":"2026-12-19T00:34:38.214Z","command":"21.52,2.50","lines":["Going to X = 21.52, Y = 2.50 mm","Absolute half steps X=1670 Y=180","Estimated grid: X = 21.52 mm, Y = 2.50 mm"]}
+{"time":"2026-12-19T00:34:38.334Z","command":"?","lines":["STATE homed=1 x=21.521 y=2.497 servo=40"]}
+{"time":"2026-12-19T00:34:38.579Z","command":"22.12,3.10","lines":["Going to X = 22.12, Y = 3.10 mm","Absolute half steps X=1713 Y=223","Estimated grid: X = 22.13 mm, Y = 3.09 mm"]}
+{"time":"2026-12-19T00:34:38.701Z","command":"?","lines":["STATE homed=1 x=22.127 y=3.094 servo=40"]}
+{"time":"2026-12-19T00:34:40.494Z","command":"c90 162587282","lines":["Servo at 40 deg","CAP id=162587282 angle=-90 servo=40 hover=42422.10 hoverSd=17.18 touch=364471.62 touchSd=210.21 delta=322049.53 frozen=0"]}
+{"time":"2026-12-19T00:34:42.648Z","command":"c90 162587283","lines":["Servo at 40 deg","CAP id=162587283 angle=-90 servo=40 hover=42423.78 hoverSd=19.49 touch=365011.12 touchSd=70.31 delta=322587.34 frozen=0"]}
+{"time":"2026-12-19T00:34:43.087Z","command":"24.63,2.68","lines":["Going to X = 24.63, Y = 2.68 mm","Absolute half steps X=1891 Y=193","Estimated grid: X = 24.63 mm, Y = 2.68 mm"]}
+{"time":"2026-12-19T00:34:43.212Z","command":"?","lines":["STATE homed=1 x=24.634 y=2.678 servo=40"]}
+{"time":"2026-12-19T00:34:43.440Z","command":"24.63,3.28","lines":["Going to X = 24.63, Y = 3.28 mm","Absolute half steps X=1891 Y=236","Estimated grid: X = 24.63 mm, Y = 3.27 mm"]}
+{"time":"2026-12-19T00:34:43.561Z","command":"?","lines":["STATE homed=1 x=24.634 y=3.274 servo=40"]}
+{"time":"2026-12-19T00:34:45.370Z","command":"c90 162587284","lines":["Servo at 40 deg","CAP id=162587284 angle=-90 servo=40 hover=42443.62 hoverSd=22.81 touch=42693.94 touchSd=26.27 delta=250.32 frozen=0"]}
+{"time":"2026-12-19T00:34:45.603Z","command":"24.03,2.28","lines":["Going to X = 24.03, Y = 2.28 mm","Absolute half steps X=1848 Y=164","Estimated grid: X = 24.03 mm, Y = 2.28 mm"]}
+{"time":"2026-12-19T00:34:45.725Z","command":"?","lines":["STATE homed=1 x=24.028 y=2.275 servo=40"]}
+{"time":"2026-12-19T00:34:45.965Z","command":"24.63,2.88","lines":["Going to X = 24.63, Y = 2.88 mm","Absolute half steps X=1891 Y=208","Estimated grid: X = 24.63 mm, Y = 2.89 mm"]}
+{"time":"2026-12-19T00:34:46.087Z","command":"?","lines":["STATE homed=1 x=24.634 y=2.886 servo=40"]}
+{"time":"2026-12-19T00:34:47.890Z","command":"c90 162587285","lines":["Servo at 40 deg","CAP id=162587285 angle=-90 servo=40 hover=42437.60 hoverSd=19.14 touch=42694.04 touchSd=26.75 delta=256.44 frozen=0"]}
+{"time":"2026-12-19T00:34:48.029Z","command":"24.43,2.68","lines":["Going to X = 24.43, Y = 2.68 mm","Absolute half steps X=1877 Y=193","Estimated grid: X = 24.44 mm, Y = 2.68 mm"]}
+{"time":"2026-12-19T00:34:48.150Z","command":"?","lines":["STATE homed=1 x=24.437 y=2.678 servo=40"]}
+{"time":"2026-12-19T00:34:48.398Z","command":"25.03,3.28","lines":["Going to X = 25.03, Y = 3.28 mm","Absolute half steps X=1919 Y=236","Estimated grid: X = 25.03 mm, Y = 3.27 mm"]}
+{"time":"2026-12-19T00:34:48.522Z","command":"?","lines":["STATE homed=1 x=25.028 y=3.274 servo=40"]}
+{"time":"2026-12-19T00:34:50.244Z","command":"c90 162587286","lines":["Servo at 40 deg","CAP id=162587286 angle=-90 servo=40 hover=42438.82 hoverSd=19.85 touch=42683.90 touchSd=20.03 delta=245.08 frozen=0"]}
+{"time":"2026-12-19T00:34:50.479Z","command":"24.03,3.08","lines":["Going to X = 24.03, Y = 3.08 mm","Absolute half steps X=1848 Y=222","Estimated grid: X = 24.03 mm, Y = 3.08 mm"]}
+{"time":"2026-12-19T00:34:50.601Z","command":"?","lines":["STATE homed=1 x=24.028 y=3.080 servo=40"]}
+{"time":"2026-12-19T00:34:50.837Z","command":"24.63,3.68","lines":["Going to X = 24.63, Y = 3.68 mm","Absolute half steps X=1891 Y=265","Estimated grid: X = 24.63 mm, Y = 3.68 mm"]}
+{"time":"2026-12-19T00:34:50.962Z","command":"?","lines":["STATE homed=1 x=24.634 y=3.676 servo=40"]}
+{"time":"2026-12-19T00:34:52.765Z","command":"c90 162587287","lines":["Servo at 40 deg","CAP id=162587287 angle=-90 servo=40 hover=42453.68 hoverSd=17.60 touch=42688.54 touchSd=24.38 delta=234.86 frozen=0"]}
+{"time":"2026-12-19T00:34:52.999Z","command":"23.63,2.68","lines":["Going to X = 23.63, Y = 2.68 mm","Absolute half steps X=1820 Y=193","Estimated grid: X = 23.63 mm, Y = 2.68 mm"]}
+{"time":"2026-12-19T00:34:53.122Z","command":"?","lines":["STATE homed=1 x=23.634 y=2.678 servo=40"]}
+{"time":"2026-12-19T00:34:53.353Z","command":"24.23,3.28","lines":["Going to X = 24.23, Y = 3.28 mm","Absolute half steps X=1862 Y=236","Estimated grid: X = 24.23 mm, Y = 3.27 mm"]}
+{"time":"2026-12-19T00:34:53.474Z","command":"?","lines":["STATE homed=1 x=24.225 y=3.274 servo=40"]}
+{"time":"2026-12-19T00:34:55.293Z","command":"c90 162587288","lines":["Servo at 40 deg","CAP id=162587288 angle=-90 servo=40 hover=42446.40 hoverSd=19.63 touch=42690.96 touchSd=27.65 delta=244.56 frozen=0"]}
+{"time":"2026-12-19T00:34:55.527Z","command":"23.63,2.28","lines":["Going to X = 23.63, Y = 2.28 mm","Absolute half steps X=1820 Y=164","Estimated grid: X = 23.63 mm, Y = 2.28 mm"]}
+{"time":"2026-12-19T00:34:55.654Z","command":"?","lines":["STATE homed=1 x=23.634 y=2.275 servo=40"]}
+{"time":"2026-12-19T00:34:55.885Z","command":"24.23,2.88","lines":["Going to X = 24.23, Y = 2.88 mm","Absolute half steps X=1862 Y=208","Estimated grid: X = 24.23 mm, Y = 2.89 mm"]}
+{"time":"2026-12-19T00:34:56.011Z","command":"?","lines":["STATE homed=1 x=24.225 y=2.886 servo=40"]}
+{"time":"2026-12-19T00:34:57.827Z","command":"c90 162587289","lines":["Servo at 40 deg","CAP id=162587289 angle=-90 servo=40 hover=42423.20 hoverSd=18.06 touch=42684.86 touchSd=19.36 delta=261.66 frozen=0"]}
+{"time":"2026-12-19T00:34:58.067Z","command":"25.03,2.28","lines":["Going to X = 25.03, Y = 2.28 mm","Absolute half steps X=1919 Y=164","Estimated grid: X = 25.03 mm, Y = 2.28 mm"]}
+{"time":"2026-12-19T00:34:58.184Z","command":"?","lines":["STATE homed=1 x=25.028 y=2.275 servo=40"]}
+{"time":"2026-12-19T00:34:58.417Z","command":"25.03,2.88","lines":["Going to X = 25.03, Y = 2.88 mm","Absolute half steps X=1919 Y=208","Estimated grid: X = 25.03 mm, Y = 2.89 mm"]}
+{"time":"2026-12-19T00:34:58.550Z","command":"?","lines":["STATE homed=1 x=25.028 y=2.886 servo=40"]}
+{"time":"2026-12-19T00:35:00.341Z","command":"c90 162587290","lines":["Servo at 40 deg","CAP id=162587290 angle=-90 servo=40 hover=42438.50 hoverSd=18.91 touch=42693.46 touchSd=22.34 delta=254.96 frozen=0"]}
+{"time":"2026-12-19T00:35:00.579Z","command":"24.43,3.68","lines":["Going to X = 24.43, Y = 3.68 mm","Absolute half steps X=1877 Y=265","Estimated grid: X = 24.44 mm, Y = 3.68 mm"]}
+{"time":"2026-12-19T00:35:00.714Z","command":"?","lines":["STATE homed=1 x=24.437 y=3.676 servo=40"]}
+{"time":"2026-12-19T00:35:00.959Z","command":"25.03,3.68","lines":["Going to X = 25.03, Y = 3.68 mm","Absolute half steps X=1919 Y=265","Estimated grid: X = 25.03 mm, Y = 3.68 mm"]}
+{"time":"2026-12-19T00:35:01.081Z","command":"?","lines":["STATE homed=1 x=25.028 y=3.676 servo=40"]}
+{"time":"2026-12-19T00:35:02.911Z","command":"c90 162587291","lines":["Servo at 40 deg","CAP id=162587291 angle=-90 servo=40 hover=42441.66 hoverSd=16.91 touch=42698.38 touchSd=20.80 delta=256.72 frozen=0"]}
+{"time":"2026-12-19T00:35:03.252Z","command":"23.63,3.08","lines":["Going to X = 23.63, Y = 3.08 mm","Absolute half steps X=1820 Y=222","Estimated grid: X = 23.63 mm, Y = 3.08 mm"]}
+{"time":"2026-12-19T00:35:03.379Z","command":"?","lines":["STATE homed=1 x=23.634 y=3.080 servo=40"]}
+{"time":"2026-12-19T00:35:03.624Z","command":"24.23,3.68","lines":["Going to X = 24.23, Y = 3.68 mm","Absolute half steps X=1862 Y=265","Estimated grid: X = 24.23 mm, Y = 3.68 mm"]}
+{"time":"2026-12-19T00:35:03.747Z","command":"?","lines":["STATE homed=1 x=24.225 y=3.676 servo=40"]}
+{"time":"2026-12-19T00:35:05.574Z","command":"c90 162587292","lines":["Servo at 40 deg","CAP id=162587292 angle=-90 servo=40 hover=42434.74 hoverSd=19.13 touch=42673.74 touchSd=21.73 delta=239.00 frozen=0"]}
+{"time":"2026-12-19T00:35:05.926Z","command":"24.03,1.88","lines":["Going to X = 24.03, Y = 1.88 mm","Absolute half steps X=1848 Y=136","Estimated grid: X = 24.03 mm, Y = 1.89 mm"]}
+{"time":"2026-12-19T00:35:06.055Z","command":"?","lines":["STATE homed=1 x=24.028 y=1.887 servo=40"]}
+{"time":"2026-12-19T00:35:06.285Z","command":"24.63,2.48","lines":["Going to X = 24.63, Y = 2.48 mm","Absolute half steps X=1891 Y=179","Estimated grid: X = 24.63 mm, Y = 2.48 mm"]}
+{"time":"2026-12-19T00:35:06.408Z","command":"?","lines":["STATE homed=1 x=24.634 y=2.483 servo=40"]}
+{"time":"2026-12-19T00:35:08.236Z","command":"c90 162587293","lines":["Servo at 40 deg","CAP id=162587293 angle=-90 servo=40 hover=42438.72 hoverSd=18.80 touch=42703.62 touchSd=20.03 delta=264.90 frozen=0"]}
+{"time":"2026-12-19T00:35:08.474Z","command":"25.43,3.28","lines":["Going to X = 25.43, Y = 3.28 mm","Absolute half steps X=1948 Y=236","Estimated grid: X = 25.44 mm, Y = 3.27 mm"]}
+{"time":"2026-12-19T00:35:08.603Z","command":"?","lines":["STATE homed=1 x=25.437 y=3.274 servo=40"]}
+{"time":"2026-12-19T00:35:10.423Z","command":"c90 162587294","lines":["Servo at 40 deg","CAP id=162587294 angle=-90 servo=40 hover=42446.56 hoverSd=16.22 touch=51628.02 touchSd=16.97 delta=9181.46 frozen=0"]}
+{"time":"2026-12-19T00:35:12.610Z","command":"c90 162587295","lines":["Servo at 40 deg","CAP id=162587295 angle=-90 servo=40 hover=42456.64 hoverSd=18.33 touch=51620.08 touchSd=13.65 delta=9163.44 frozen=0"]}
+{"time":"2026-12-19T00:35:13.172Z","command":"29.42,3.05","lines":["Going to X = 29.42, Y = 3.05 mm","Absolute half steps X=2231 Y=220","Estimated grid: X = 29.42 mm, Y = 3.05 mm"]}
+{"time":"2026-12-19T00:35:13.296Z","command":"?","lines":["STATE homed=1 x=29.423 y=3.052 servo=40"]}
+{"time":"2026-12-19T00:35:13.542Z","command":"29.42,3.65","lines":["Going to X = 29.42, Y = 3.65 mm","Absolute half steps X=2231 Y=263","Estimated grid: X = 29.42 mm, Y = 3.65 mm"]}
+{"time":"2026-12-19T00:35:13.662Z","command":"?","lines":["STATE homed=1 x=29.423 y=3.649 servo=40"]}
+{"time":"2026-12-19T00:35:15.496Z","command":"c90 162587296","lines":["Servo at 40 deg","CAP id=162587296 angle=-90 servo=40 hover=42469.92 hoverSd=15.22 touch=42722.56 touchSd=21.18 delta=252.64 frozen=0"]}
+{"time":"2026-12-19T00:35:15.730Z","command":"28.82,2.65","lines":["Going to X = 28.82, Y = 2.65 mm","Absolute half steps X=2188 Y=191","Estimated grid: X = 28.82 mm, Y = 2.65 mm"]}
+{"time":"2026-12-19T00:35:15.853Z","command":"?","lines":["STATE homed=1 x=28.817 y=2.650 servo=40"]}
+{"time":"2026-12-19T00:35:16.101Z","command":"29.42,3.25","lines":["Going to X = 29.42, Y = 3.25 mm","Absolute half steps X=2231 Y=234","Estimated grid: X = 29.42 mm, Y = 3.25 mm"]}
+{"time":"2026-12-19T00:35:16.224Z","command":"?","lines":["STATE homed=1 x=29.423 y=3.246 servo=40"]}
+{"time":"2026-12-19T00:35:17.954Z","command":"c90 162587297","lines":["Servo at 40 deg","CAP id=162587297 angle=-90 servo=40 hover=42441.16 hoverSd=15.73 touch=42699.24 touchSd=21.06 delta=258.08 frozen=0"]}
+{"time":"2026-12-19T00:35:18.202Z","command":"28.82,4.05","lines":["Going to X = 28.82, Y = 4.05 mm","Absolute half steps X=2188 Y=292","Estimated grid: X = 28.82 mm, Y = 4.05 mm"]}
+{"time":"2026-12-19T00:35:18.331Z","command":"?","lines":["STATE homed=1 x=28.817 y=4.051 servo=40"]}
+{"time":"2026-12-19T00:35:18.578Z","command":"29.42,4.05","lines":["Going to X = 29.42, Y = 4.05 mm","Absolute half steps X=2231 Y=292","Estimated grid: X = 29.42 mm, Y = 4.05 mm"]}
+{"time":"2026-12-19T00:35:18.705Z","command":"?","lines":["STATE homed=1 x=29.423 y=4.051 servo=40"]}
+{"time":"2026-12-19T00:35:20.444Z","command":"c90 162587298","lines":["Servo at 40 deg","CAP id=162587298 angle=-90 servo=40 hover=42470.76 hoverSd=18.46 touch=42728.42 touchSd=14.82 delta=257.66 frozen=0"]}
+{"time":"2026-12-19T00:35:20.686Z","command":"28.42,3.05","lines":["Going to X = 28.42, Y = 3.05 mm","Absolute half steps X=2160 Y=220","Estimated grid: X = 28.42 mm, Y = 3.05 mm"]}
+{"time":"2026-12-19T00:35:20.819Z","command":"?","lines":["STATE homed=1 x=28.423 y=3.052 servo=40"]}
+{"time":"2026-12-19T00:35:21.055Z","command":"29.02,3.65","lines":["Going to X = 29.02, Y = 3.65 mm","Absolute half steps X=2202 Y=263","Estimated grid: X = 29.01 mm, Y = 3.65 mm"]}
+{"time":"2026-12-19T00:35:21.186Z","command":"?","lines":["STATE homed=1 x=29.014 y=3.649 servo=40"]}
+{"time":"2026-12-19T00:35:23.002Z","command":"c90 162587299","lines":["Servo at 40 deg","CAP id=162587299 angle=-90 servo=40 hover=42465.34 hoverSd=15.68 touch=42720.00 touchSd=20.79 delta=254.66 frozen=0"]}
+{"time":"2026-12-19T00:35:23.250Z","command":"28.42,2.65","lines":["Going to X = 28.42, Y = 2.65 mm","Absolute half steps X=2160 Y=191","Estimated grid: X = 28.42 mm, Y = 2.65 mm"]}
+{"time":"2026-12-19T00:35:23.372Z","command":"?","lines":["STATE homed=1 x=28.423 y=2.650 servo=40"]}
+{"time":"2026-12-19T00:35:23.620Z","command":"29.02,3.25","lines":["Going to X = 29.02, Y = 3.25 mm","Absolute half steps X=2202 Y=234","Estimated grid: X = 29.01 mm, Y = 3.25 mm"]}
+{"time":"2026-12-19T00:35:23.756Z","command":"?","lines":["STATE homed=1 x=29.014 y=3.246 servo=40"]}
+{"time":"2026-12-19T00:35:25.559Z","command":"c90 162587300","lines":["Servo at 40 deg","CAP id=162587300 angle=-90 servo=40 hover=42463.90 hoverSd=19.65 touch=42722.48 touchSd=25.01 delta=258.58 frozen=0"]}
+{"time":"2026-12-19T00:35:25.795Z","command":"28.42,4.05","lines":["Going to X = 28.42, Y = 4.05 mm","Absolute half steps X=2160 Y=292","Estimated grid: X = 28.42 mm, Y = 4.05 mm"]}
+{"time":"2026-12-19T00:35:25.913Z","command":"?","lines":["STATE homed=1 x=28.423 y=4.051 servo=40"]}
+{"time":"2026-12-19T00:35:26.150Z","command":"29.02,4.05","lines":["Going to X = 29.02, Y = 4.05 mm","Absolute half steps X=2202 Y=292","Estimated grid: X = 29.01 mm, Y = 4.05 mm"]}
+{"time":"2026-12-19T00:35:26.294Z","command":"?","lines":["STATE homed=1 x=29.014 y=4.051 servo=40"]}
+{"time":"2026-12-19T00:35:28.113Z","command":"c90 162587301","lines":["Servo at 40 deg","CAP id=162587301 angle=-90 servo=40 hover=42470.36 hoverSd=15.21 touch=42718.48 touchSd=21.81 delta=248.12 frozen=0"]}
+{"time":"2026-12-19T00:35:28.463Z","command":"28.82,2.25","lines":["Going to X = 28.82, Y = 2.25 mm","Absolute half steps X=2188 Y=162","Estimated grid: X = 28.82 mm, Y = 2.25 mm"]}
+{"time":"2026-12-19T00:35:28.576Z","command":"?","lines":["STATE homed=1 x=28.817 y=2.248 servo=40"]}
+{"time":"2026-12-19T00:35:28.814Z","command":"29.42,2.85","lines":["Going to X = 29.42, Y = 2.85 mm","Absolute half steps X=2231 Y=205","Estimated grid: X = 29.42 mm, Y = 2.84 mm"]}
+{"time":"2026-12-19T00:35:28.954Z","command":"?","lines":["STATE homed=1 x=29.423 y=2.844 servo=40"]}
+{"time":"2026-12-19T00:35:30.786Z","command":"c90 162587302","lines":["Servo at 40 deg","CAP id=162587302 angle=-90 servo=40 hover=42472.36 hoverSd=17.67 touch=42710.94 touchSd=22.59 delta=238.58 frozen=0"]}
+{"time":"2026-12-19T00:35:31.134Z","command":"28.82,4.45","lines":["Going to X = 28.82, Y = 4.45 mm","Absolute half steps X=2188 Y=321","Estimated grid: X = 28.82 mm, Y = 4.45 mm"]}
+{"time":"2026-12-19T00:35:31.261Z","command":"?","lines":["STATE homed=1 x=28.817 y=4.453 servo=40"]}
+{"time":"2026-12-19T00:35:31.503Z","command":"29.42,4.45","lines":["Going to X = 29.42, Y = 4.45 mm","Absolute half steps X=2231 Y=321","Estimated grid: X = 29.42 mm, Y = 4.45 mm"]}
+{"time":"2026-12-19T00:35:31.619Z","command":"?","lines":["STATE homed=1 x=29.423 y=4.453 servo=40"]}
+{"time":"2026-12-19T00:35:33.434Z","command":"c90 162587303","lines":["Servo at 40 deg","CAP id=162587303 angle=-90 servo=40 hover=42467.96 hoverSd=18.80 touch=42710.02 touchSd=18.08 delta=242.06 frozen=0"]}
+{"time":"2026-12-19T00:35:33.777Z","command":"28.02,3.05","lines":["Going to X = 28.02, Y = 3.05 mm","Absolute half steps X=2131 Y=220","Estimated grid: X = 28.01 mm, Y = 3.05 mm"]}
+{"time":"2026-12-19T00:35:33.911Z","command":"?","lines":["STATE homed=1 x=28.014 y=3.052 servo=40"]}
+{"time":"2026-12-19T00:35:34.148Z","command":"28.62,3.65","lines":["Going to X = 28.62, Y = 3.65 mm","Absolute half steps X=2174 Y=263","Estimated grid: X = 28.62 mm, Y = 3.65 mm"]}
+{"time":"2026-12-19T00:35:34.280Z","command":"?","lines":["STATE homed=1 x=28.620 y=3.649 servo=40"]}
+{"time":"2026-12-19T00:35:36.093Z","command":"c90 162587304","lines":["Servo at 40 deg","CAP id=162587304 angle=-90 servo=40 hover=42463.68 hoverSd=18.13 touch=42714.78 touchSd=23.01 delta=251.10 frozen=0"]}
+{"time":"2026-12-19T00:35:36.328Z","command":"28.02,2.65","lines":["Going to X = 28.02, Y = 2.65 mm","Absolute half steps X=2131 Y=191","Estimated grid: X = 28.01 mm, Y = 2.65 mm"]}
+{"time":"2026-12-19T00:35:36.450Z","command":"?","lines":["STATE homed=1 x=28.014 y=2.650 servo=40"]}
+{"time":"2026-12-19T00:35:36.698Z","command":"28.62,3.25","lines":["Going to X = 28.62, Y = 3.25 mm","Absolute half steps X=2174 Y=234","Estimated grid: X = 28.62 mm, Y = 3.25 mm"]}
+{"time":"2026-12-19T00:35:36.820Z","command":"?","lines":["STATE homed=1 x=28.620 y=3.246 servo=40"]}
+{"time":"2026-12-19T00:35:38.632Z","command":"c90 162587305","lines":["Servo at 40 deg","CAP id=162587305 angle=-90 servo=40 hover=42456.76 hoverSd=14.88 touch=42707.76 touchSd=17.39 delta=251.00 frozen=0"]}
+{"time":"2026-12-19T00:35:38.884Z","command":"28.42,2.25","lines":["Going to X = 28.42, Y = 2.25 mm","Absolute half steps X=2160 Y=162","Estimated grid: X = 28.42 mm, Y = 2.25 mm"]}
+{"time":"2026-12-19T00:35:39.008Z","command":"?","lines":["STATE homed=1 x=28.423 y=2.248 servo=40"]}
+{"time":"2026-12-19T00:35:39.245Z","command":"29.02,2.85","lines":["Going to X = 29.02, Y = 2.85 mm","Absolute half steps X=2202 Y=205","Estimated grid: X = 29.01 mm, Y = 2.84 mm"]}
+{"time":"2026-12-19T00:35:39.373Z","command":"?","lines":["STATE homed=1 x=29.014 y=2.844 servo=40"]}
+{"time":"2026-12-19T00:35:41.219Z","command":"c90 162587306","lines":["Servo at 40 deg","CAP id=162587306 angle=-90 servo=40 hover=42463.54 hoverSd=18.61 touch=42706.18 touchSd=19.50 delta=242.64 frozen=0"]}
+{"time":"2026-12-19T00:35:41.678Z","command":"31.86,3.86","lines":["Going to X = 31.86, Y = 3.86 mm","Absolute half steps X=2404 Y=278","Estimated grid: X = 31.86 mm, Y = 3.86 mm"]}
+{"time":"2026-12-19T00:35:41.807Z","command":"?","lines":["STATE homed=1 x=31.859 y=3.857 servo=40"]}
+{"time":"2026-12-19T00:35:43.625Z","command":"c90 162587307","lines":["Servo at 40 deg","CAP id=162587307 angle=-90 servo=40 hover=42462.84 hoverSd=17.81 touch=42699.76 touchSd=23.90 delta=236.92 frozen=0"]}
+{"time":"2026-12-19T00:35:43.878Z","command":"31.26,2.86","lines":["Going to X = 31.26, Y = 2.86 mm","Absolute half steps X=2361 Y=206","Estimated grid: X = 31.25 mm, Y = 2.86 mm"]}
+{"time":"2026-12-19T00:35:44.003Z","command":"?","lines":["STATE homed=1 x=31.254 y=2.858 servo=40"]}
+{"time":"2026-12-19T00:35:44.256Z","command":"31.86,3.46","lines":["Going to X = 31.86, Y = 3.46 mm","Absolute half steps X=2404 Y=249","Estimated grid: X = 31.86 mm, Y = 3.45 mm"]}
+{"time":"2026-12-19T00:35:44.383Z","command":"?","lines":["STATE homed=1 x=31.859 y=3.454 servo=40"]}
+{"time":"2026-12-19T00:35:46.177Z","command":"c90 162587308","lines":["Servo at 40 deg","CAP id=162587308 angle=-90 servo=40 hover=42460.84 hoverSd=15.91 touch=42718.56 touchSd=26.50 delta=257.72 frozen=0"]}
+{"time":"2026-12-19T00:35:46.301Z","command":"31.66,3.26","lines":["Going to X = 31.66, Y = 3.26 mm","Absolute half steps X=2390 Y=235","Estimated grid: X = 31.66 mm, Y = 3.26 mm"]}
+{"time":"2026-12-19T00:35:46.419Z","command":"?","lines":["STATE homed=1 x=31.662 y=3.260 servo=40"]}
+{"time":"2026-12-19T00:35:46.645Z","command":"32.26,3.86","lines":["Going to X = 32.26, Y = 3.86 mm","Absolute half steps X=2432 Y=278","Estimated grid: X = 32.25 mm, Y = 3.86 mm"]}
+{"time":"2026-12-19T00:35:46.770Z","command":"?","lines":["STATE homed=1 x=32.254 y=3.857 servo=40"]}
+{"time":"2026-12-19T00:35:48.590Z","command":"c90 162587309","lines":["Servo at 40 deg","CAP id=162587309 angle=-90 servo=40 hover=42467.44 hoverSd=14.86 touch=42701.92 touchSd=21.39 delta=234.48 frozen=0"]}
+{"time":"2026-12-19T00:35:48.815Z","command":"31.26,3.66","lines":["Going to X = 31.26, Y = 3.66 mm","Absolute half steps X=2361 Y=264","Estimated grid: X = 31.25 mm, Y = 3.66 mm"]}
+{"time":"2026-12-19T00:35:48.934Z","command":"?","lines":["STATE homed=1 x=31.254 y=3.663 servo=40"]}
+{"time":"2026-12-19T00:35:49.165Z","command":"31.86,4.26","lines":["Going to X = 31.86, Y = 4.26 mm","Absolute half steps X=2404 Y=307","Estimated grid: X = 31.86 mm, Y = 4.26 mm"]}
+{"time":"2026-12-19T00:35:49.280Z","command":"?","lines":["STATE homed=1 x=31.859 y=4.259 servo=40"]}
+{"time":"2026-12-19T00:35:51.000Z","command":"c90 162587310","lines":["Servo at 40 deg","CAP id=162587310 angle=-90 servo=40 hover=42472.28 hoverSd=18.66 touch=42701.66 touchSd=23.47 delta=229.38 frozen=0"]}
+{"time":"2026-12-19T00:35:51.232Z","command":"30.86,3.26","lines":["Going to X = 30.86, Y = 3.26 mm","Absolute half steps X=2333 Y=235","Estimated grid: X = 30.86 mm, Y = 3.26 mm"]}
+{"time":"2026-12-19T00:35:51.361Z","command":"?","lines":["STATE homed=1 x=30.859 y=3.260 servo=40"]}
+{"time":"2026-12-19T00:35:51.604Z","command":"31.46,3.86","lines":["Going to X = 31.46, Y = 3.86 mm","Absolute half steps X=2376 Y=278","Estimated grid: X = 31.46 mm, Y = 3.86 mm"]}
+{"time":"2026-12-19T00:35:51.723Z","command":"?","lines":["STATE homed=1 x=31.465 y=3.857 servo=40"]}
+{"time":"2026-12-19T00:35:53.465Z","command":"c90 162587311","lines":["Servo at 40 deg","CAP id=162587311 angle=-90 servo=40 hover=42463.86 hoverSd=19.30 touch=42708.90 touchSd=19.11 delta=245.04 frozen=0"]}
+{"time":"2026-12-19T00:35:53.698Z","command":"30.86,2.86","lines":["Going to X = 30.86, Y = 2.86 mm","Absolute half steps X=2333 Y=206","Estimated grid: X = 30.86 mm, Y = 2.86 mm"]}
+{"time":"2026-12-19T00:35:53.815Z","command":"?","lines":["STATE homed=1 x=30.859 y=2.858 servo=40"]}
+{"time":"2026-12-19T00:35:54.044Z","command":"31.46,3.46","lines":["Going to X = 31.46, Y = 3.46 mm","Absolute half steps X=2376 Y=249","Estimated grid: X = 31.46 mm, Y = 3.45 mm"]}
+{"time":"2026-12-19T00:35:54.162Z","command":"?","lines":["STATE homed=1 x=31.465 y=3.454 servo=40"]}
+{"time":"2026-12-19T00:35:55.958Z","command":"c90 162587312","lines":["Servo at 40 deg","CAP id=162587312 angle=-90 servo=40 hover=42460.22 hoverSd=15.40 touch=42712.44 touchSd=23.46 delta=252.22 frozen=0"]}
+{"time":"2026-12-19T00:35:56.183Z","command":"32.26,2.86","lines":["Going to X = 32.26, Y = 2.86 mm","Absolute half steps X=2432 Y=206","Estimated grid: X = 32.25 mm, Y = 2.86 mm"]}
+{"time":"2026-12-19T00:35:56.301Z","command":"?","lines":["STATE homed=1 x=32.254 y=2.858 servo=40"]}
+{"time":"2026-12-19T00:35:56.530Z","command":"32.26,3.46","lines":["Going to X = 32.26, Y = 3.46 mm","Absolute half steps X=2432 Y=249","Estimated grid: X = 32.25 mm, Y = 3.45 mm"]}
+{"time":"2026-12-19T00:35:56.654Z","command":"?","lines":["STATE homed=1 x=32.254 y=3.454 servo=40"]}
+{"time":"2026-12-19T00:35:58.473Z","command":"c90 162587313","lines":["Servo at 40 deg","CAP id=162587313 angle=-90 servo=40 hover=42464.48 hoverSd=16.28 touch=42704.82 touchSd=24.28 delta=240.34 frozen=0"]}
+{"time":"2026-12-19T00:35:58.740Z","command":"31.66,4.26","lines":["Going to X = 31.66, Y = 4.26 mm","Absolute half steps X=2390 Y=307","Estimated grid: X = 31.66 mm, Y = 4.26 mm"]}
+{"time":"2026-12-19T00:35:58.874Z","command":"?","lines":["STATE homed=1 x=31.662 y=4.259 servo=40"]}
+{"time":"2026-12-19T00:35:59.113Z","command":"32.26,4.26","lines":["Going to X = 32.26, Y = 4.26 mm","Absolute half steps X=2432 Y=307","Estimated grid: X = 32.25 mm, Y = 4.26 mm"]}
+{"time":"2026-12-19T00:35:59.231Z","command":"?","lines":["STATE homed=1 x=32.254 y=4.259 servo=40"]}
+{"time":"2026-12-19T00:36:01.042Z","command":"c90 162587314","lines":["Servo at 40 deg","CAP id=162587314 angle=-90 servo=40 hover=42471.78 hoverSd=18.01 touch=42696.60 touchSd=18.60 delta=224.82 frozen=0"]}
+{"time":"2026-12-19T00:36:01.375Z","command":"30.86,3.66","lines":["Going to X = 30.86, Y = 3.66 mm","Absolute half steps X=2333 Y=264","Estimated grid: X = 30.86 mm, Y = 3.66 mm"]}
+{"time":"2026-12-19T00:36:01.498Z","command":"?","lines":["STATE homed=1 x=30.859 y=3.663 servo=40"]}
+{"time":"2026-12-19T00:36:01.723Z","command":"31.46,4.26","lines":["Going to X = 31.46, Y = 4.26 mm","Absolute half steps X=2376 Y=307","Estimated grid: X = 31.46 mm, Y = 4.26 mm"]}
+{"time":"2026-12-19T00:36:01.845Z","command":"?","lines":["STATE homed=1 x=31.465 y=4.259 servo=40"]}
+{"time":"2026-12-19T00:36:03.576Z","command":"c90 162587315","lines":["Servo at 40 deg","CAP id=162587315 angle=-90 servo=40 hover=42482.30 hoverSd=18.79 touch=42696.36 touchSd=23.30 delta=214.06 frozen=0"]}
+{"time":"2026-12-19T00:36:03.929Z","command":"31.26,2.46","lines":["Going to X = 31.26, Y = 2.46 mm","Absolute half steps X=2361 Y=177","Estimated grid: X = 31.25 mm, Y = 2.46 mm"]}
+{"time":"2026-12-19T00:36:04.046Z","command":"?","lines":["STATE homed=1 x=31.254 y=2.456 servo=40"]}
+{"time":"2026-12-19T00:36:04.272Z","command":"31.86,3.06","lines":["Going to X = 31.86, Y = 3.06 mm","Absolute half steps X=2404 Y=221","Estimated grid: X = 31.86 mm, Y = 3.07 mm"]}
+{"time":"2026-12-19T00:36:04.390Z","command":"?","lines":["STATE homed=1 x=31.859 y=3.066 servo=40"]}
+{"time":"2026-12-19T00:36:06.220Z","command":"c90 162587316","lines":["Servo at 40 deg","CAP id=162587316 angle=-90 servo=40 hover=42477.14 hoverSd=18.71 touch=42715.02 touchSd=20.84 delta=237.88 frozen=0"]}
+{"time":"2026-12-19T00:36:06.458Z","command":"32.66,3.86","lines":["Going to X = 32.66, Y = 3.86 mm","Absolute half steps X=2461 Y=278","Estimated grid: X = 32.66 mm, Y = 3.86 mm"]}
+{"time":"2026-12-19T00:36:06.574Z","command":"?","lines":["STATE homed=1 x=32.662 y=3.857 servo=40"]}
+{"time":"2026-12-19T00:36:08.380Z","command":"c90 162587317","lines":["Servo at 40 deg","CAP id=162587317 angle=-90 servo=40 hover=42472.02 hoverSd=17.44 touch=42717.50 touchSd=23.57 delta=245.48 frozen=0"]}
+{"time":"2026-12-19T00:36:08.925Z","command":"35.55,3.59","lines":["Going to X = 35.55, Y = 3.59 mm","Absolute half steps X=2666 Y=259","Estimated grid: X = 35.55 mm, Y = 3.59 mm"]}
+{"time":"2026-12-19T00:36:09.042Z","command":"?","lines":["STATE homed=1 x=35.549 y=3.593 servo=40"]}
+{"time":"2026-12-19T00:36:09.281Z","command":"35.55,4.19","lines":["Going to X = 35.55, Y = 4.19 mm","Absolute half steps X=2666 Y=302","Estimated grid: X = 35.55 mm, Y = 4.19 mm"]}
+{"time":"2026-12-19T00:36:09.396Z","command":"?","lines":["STATE homed=1 x=35.549 y=4.190 servo=40"]}
+{"time":"2026-12-19T00:36:11.182Z","command":"c90 162587318","lines":["Servo at 40 deg","CAP id=162587318 angle=-90 servo=40 hover=42440.68 hoverSd=18.18 touch=42683.82 touchSd=24.43 delta=243.14 frozen=0"]}
+{"time":"2026-12-19T00:36:11.456Z","command":"34.95,3.19","lines":["Going to X = 34.95, Y = 3.19 mm","Absolute half steps X=2623 Y=230","Estimated grid: X = 34.94 mm, Y = 3.19 mm"]}
+{"time":"2026-12-19T00:36:11.576Z","command":"?","lines":["STATE homed=1 x=34.944 y=3.191 servo=40"]}
+{"time":"2026-12-19T00:36:11.817Z","command":"35.55,3.79","lines":["Going to X = 35.55, Y = 3.79 mm","Absolute half steps X=2666 Y=273","Estimated grid: X = 35.55 mm, Y = 3.79 mm"]}
+{"time":"2026-12-19T00:36:11.938Z","command":"?","lines":["STATE homed=1 x=35.549 y=3.787 servo=40"]}
+{"time":"2026-12-19T00:36:13.733Z","command":"c90 162587319","lines":["Servo at 40 deg","CAP id=162587319 angle=-90 servo=40 hover=42448.80 hoverSd=19.53 touch=42685.62 touchSd=23.59 delta=236.82 frozen=0"]}
+{"time":"2026-12-19T00:36:13.959Z","command":"34.95,4.59","lines":["Going to X = 34.95, Y = 4.59 mm","Absolute half steps X=2623 Y=331","Estimated grid: X = 34.94 mm, Y = 4.59 mm"]}
+{"time":"2026-12-19T00:36:14.078Z","command":"?","lines":["STATE homed=1 x=34.944 y=4.592 servo=40"]}
+{"time":"2026-12-19T00:36:14.304Z","command":"35.55,4.59","lines":["Going to X = 35.55, Y = 4.59 mm","Absolute half steps X=2666 Y=331","Estimated grid: X = 35.55 mm, Y = 4.59 mm"]}
+{"time":"2026-12-19T00:36:14.424Z","command":"?","lines":["STATE homed=1 x=35.549 y=4.592 servo=40"]}
+{"time":"2026-12-19T00:36:16.243Z","command":"c90 162587320","lines":["Servo at 40 deg","CAP id=162587320 angle=-90 servo=40 hover=42450.08 hoverSd=19.70 touch=42696.84 touchSd=23.42 delta=246.76 frozen=0"]}
+{"time":"2026-12-19T00:36:16.491Z","command":"34.55,3.59","lines":["Going to X = 34.55, Y = 3.59 mm","Absolute half steps X=2595 Y=259","Estimated grid: X = 34.55 mm, Y = 3.59 mm"]}
+{"time":"2026-12-19T00:36:16.622Z","command":"?","lines":["STATE homed=1 x=34.549 y=3.593 servo=40"]}
+{"time":"2026-12-19T00:36:16.886Z","command":"35.15,4.19","lines":["Going to X = 35.15, Y = 4.19 mm","Absolute half steps X=2638 Y=302","Estimated grid: X = 35.15 mm, Y = 4.19 mm"]}
+{"time":"2026-12-19T00:36:17.013Z","command":"?","lines":["STATE homed=1 x=35.155 y=4.190 servo=40"]}
+{"time":"2026-12-19T00:36:18.826Z","command":"c90 162587321","lines":["Servo at 40 deg","CAP id=162587321 angle=-90 servo=40 hover=42458.92 hoverSd=16.67 touch=42703.36 touchSd=22.24 delta=244.44 frozen=0"]}
+{"time":"2026-12-19T00:36:19.062Z","command":"34.55,3.19","lines":["Going to X = 34.55, Y = 3.19 mm","Absolute half steps X=2595 Y=230","Estimated grid: X = 34.55 mm, Y = 3.19 mm"]}
+{"time":"2026-12-19T00:36:19.183Z","command":"?","lines":["STATE homed=1 x=34.549 y=3.191 servo=40"]}
+{"time":"2026-12-19T00:36:19.413Z","command":"35.15,3.79","lines":["Going to X = 35.15, Y = 3.79 mm","Absolute half steps X=2638 Y=273","Estimated grid: X = 35.15 mm, Y = 3.79 mm"]}
+{"time":"2026-12-19T00:36:19.528Z","command":"?","lines":["STATE homed=1 x=35.155 y=3.787 servo=40"]}
+{"time":"2026-12-19T00:36:21.332Z","command":"c90 162587322","lines":["Servo at 40 deg","CAP id=162587322 angle=-90 servo=40 hover=42457.08 hoverSd=18.63 touch=42693.42 touchSd=19.18 delta=236.34 frozen=0"]}
+{"time":"2026-12-19T00:36:21.565Z","command":"34.95,2.79","lines":["Going to X = 34.95, Y = 2.79 mm","Absolute half steps X=2623 Y=201","Estimated grid: X = 34.94 mm, Y = 2.79 mm"]}
+{"time":"2026-12-19T00:36:21.690Z","command":"?","lines":["STATE homed=1 x=34.944 y=2.789 servo=40"]}
+{"time":"2026-12-19T00:36:21.938Z","command":"35.55,3.39","lines":["Going to X = 35.55, Y = 3.39 mm","Absolute half steps X=2666 Y=244","Estimated grid: X = 35.55 mm, Y = 3.39 mm"]}
+{"time":"2026-12-19T00:36:22.062Z","command":"?","lines":["STATE homed=1 x=35.549 y=3.385 servo=40"]}
+{"time":"2026-12-19T00:36:23.894Z","command":"c90 162587323","lines":["Servo at 40 deg","CAP id=162587323 angle=-90 servo=40 hover=42459.44 hoverSd=17.97 touch=42691.42 touchSd=20.78 delta=231.98 frozen=0"]}
+{"time":"2026-12-19T00:36:24.237Z","command":"34.95,4.99","lines":["Going to X = 34.95, Y = 4.99 mm","Absolute half steps X=2623 Y=360","Estimated grid: X = 34.94 mm, Y = 4.99 mm"]}
+{"time":"2026-12-19T00:36:24.359Z","command":"?","lines":["STATE homed=1 x=34.944 y=4.994 servo=40"]}
+{"time":"2026-12-19T00:36:24.598Z","command":"35.55,4.99","lines":["Going to X = 35.55, Y = 4.99 mm","Absolute half steps X=2666 Y=360","Estimated grid: X = 35.55 mm, Y = 4.99 mm"]}
+{"time":"2026-12-19T00:36:24.714Z","command":"?","lines":["STATE homed=1 x=35.549 y=4.994 servo=40"]}
+{"time":"2026-12-19T00:36:26.515Z","command":"c90 162587324","lines":["Servo at 40 deg","CAP id=162587324 angle=-90 servo=40 hover=42479.48 hoverSd=20.77 touch=42695.80 touchSd=24.90 delta=216.32 frozen=0"]}
+{"time":"2026-12-19T00:36:26.745Z","command":"34.55,3.99","lines":["Going to X = 34.55, Y = 3.99 mm","Absolute half steps X=2595 Y=288","Estimated grid: X = 34.55 mm, Y = 4.00 mm"]}
+{"time":"2026-12-19T00:36:26.860Z","command":"?","lines":["STATE homed=1 x=34.549 y=3.996 servo=40"]}
+{"time":"2026-12-19T00:36:27.099Z","command":"35.15,4.59","lines":["Going to X = 35.15, Y = 4.59 mm","Absolute half steps X=2638 Y=331","Estimated grid: X = 35.15 mm, Y = 4.59 mm"]}
+{"time":"2026-12-19T00:36:27.220Z","command":"?","lines":["STATE homed=1 x=35.155 y=4.592 servo=40"]}
+{"time":"2026-12-19T00:36:29.031Z","command":"c90 162587325","lines":["Servo at 40 deg","CAP id=162587325 angle=-90 servo=40 hover=42461.18 hoverSd=19.22 touch=42698.62 touchSd=25.86 delta=237.44 frozen=0"]}
+{"time":"2026-12-19T00:36:29.371Z","command":"34.55,2.79","lines":["Going to X = 34.55, Y = 2.79 mm","Absolute half steps X=2595 Y=201","Estimated grid: X = 34.55 mm, Y = 2.79 mm"]}
+{"time":"2026-12-19T00:36:29.491Z","command":"?","lines":["STATE homed=1 x=34.549 y=2.789 servo=40"]}
+{"time":"2026-12-19T00:36:29.713Z","command":"35.15,3.39","lines":["Going to X = 35.15, Y = 3.39 mm","Absolute half steps X=2638 Y=244","Estimated grid: X = 35.15 mm, Y = 3.39 mm"]}
+{"time":"2026-12-19T00:36:29.830Z","command":"?","lines":["STATE homed=1 x=35.155 y=3.385 servo=40"]}
+{"time":"2026-12-19T00:36:31.633Z","command":"c90 162587326","lines":["Servo at 40 deg","CAP id=162587326 angle=-90 servo=40 hover=42468.28 hoverSd=20.77 touch=42706.04 touchSd=25.64 delta=237.76 frozen=0"]}
+{"time":"2026-12-19T00:36:31.977Z","command":"34.55,4.99","lines":["Going to X = 34.55, Y = 4.99 mm","Absolute half steps X=2595 Y=360","Estimated grid: X = 34.55 mm, Y = 4.99 mm"]}
+{"time":"2026-12-19T00:36:32.094Z","command":"?","lines":["STATE homed=1 x=34.549 y=4.994 servo=40"]}
+{"time":"2026-12-19T00:36:32.332Z","command":"35.15,4.99","lines":["Going to X = 35.15, Y = 4.99 mm","Absolute half steps X=2638 Y=360","Estimated grid: X = 35.15 mm, Y = 4.99 mm"]}
+{"time":"2026-12-19T00:36:32.452Z","command":"?","lines":["STATE homed=1 x=35.155 y=4.994 servo=40"]}
+{"time":"2026-12-19T00:36:34.268Z","command":"c90 162587327","lines":["Servo at 40 deg","CAP id=162587327 angle=-90 servo=40 hover=42458.30 hoverSd=19.35 touch=42696.72 touchSd=19.77 delta=238.42 frozen=0"]}
+{"time":"2026-12-19T00:38:45.791Z","command":"features","lines":["CAP90 v1"]}
+{"time":"2026-12-19T00:38:46.041Z","command":"34.95,3.59","lines":["Going to X = 34.95, Y = 3.59 mm","Absolute half steps X=2623 Y=259","Estimated grid: X = 34.94 mm, Y = 3.59 mm"]}
+{"time":"2026-12-19T00:38:46.178Z","command":"?","lines":["STATE homed=1 x=34.944 y=3.593 servo=40"]}
+{"time":"2026-12-19T00:38:46.425Z","command":"35.55,4.19","lines":["Going to X = 35.55, Y = 4.19 mm","Absolute half steps X=2666 Y=302","Estimated grid: X = 35.55 mm, Y = 4.19 mm"]}
+{"time":"2026-12-19T00:38:46.560Z","command":"?","lines":["STATE homed=1 x=35.549 y=4.190 servo=40"]}
+{"time":"2026-12-19T00:38:48.293Z","command":"c90 162587328","lines":["Servo at 40 deg","CAP id=162587328 angle=-90 servo=40 hover=42441.30 hoverSd=15.53 touch=42642.60 touchSd=11.89 delta=201.30 frozen=0"]}
+{"time":"2026-12-19T00:38:48.527Z","command":"34.95,3.19","lines":["Going to X = 34.95, Y = 3.19 mm","Absolute half steps X=2623 Y=230","Estimated grid: X = 34.94 mm, Y = 3.19 mm"]}
+{"time":"2026-12-19T00:38:48.658Z","command":"?","lines":["STATE homed=1 x=34.944 y=3.191 servo=40"]}
+{"time":"2026-12-19T00:38:48.910Z","command":"35.55,3.79","lines":["Going to X = 35.55, Y = 3.79 mm","Absolute half steps X=2666 Y=273","Estimated grid: X = 35.55 mm, Y = 3.79 mm"]}
+{"time":"2026-12-19T00:38:49.035Z","command":"?","lines":["STATE homed=1 x=35.549 y=3.787 servo=40"]}
+{"time":"2026-12-19T00:38:50.775Z","command":"c90 162587329","lines":["Servo at 40 deg","CAP id=162587329 angle=-90 servo=40 hover=42457.26 hoverSd=17.23 touch=42664.06 touchSd=24.54 delta=206.80 frozen=0"]}
+{"time":"2026-12-19T00:38:51.038Z","command":"34.95,4.59","lines":["Going to X = 34.95, Y = 4.59 mm","Absolute half steps X=2623 Y=331","Estimated grid: X = 34.94 mm, Y = 4.59 mm"]}
+{"time":"2026-12-19T00:38:51.157Z","command":"?","lines":["STATE homed=1 x=34.944 y=4.592 servo=40"]}
+{"time":"2026-12-19T00:38:51.422Z","command":"35.55,4.59","lines":["Going to X = 35.55, Y = 4.59 mm","Absolute half steps X=2666 Y=331","Estimated grid: X = 35.55 mm, Y = 4.59 mm"]}
+{"time":"2026-12-19T00:38:51.545Z","command":"?","lines":["STATE homed=1 x=35.549 y=4.592 servo=40"]}
+{"time":"2026-12-19T00:38:53.377Z","command":"c90 162587330","lines":["Servo at 40 deg","CAP id=162587330 angle=-90 servo=40 hover=42461.02 hoverSd=15.29 touch=42660.88 touchSd=19.72 delta=199.86 frozen=0"]}
+{"time":"2026-12-19T00:38:53.616Z","command":"34.55,3.59","lines":["Going to X = 34.55, Y = 3.59 mm","Absolute half steps X=2595 Y=259","Estimated grid: X = 34.55 mm, Y = 3.59 mm"]}
+{"time":"2026-12-19T00:38:53.739Z","command":"?","lines":["STATE homed=1 x=34.549 y=3.593 servo=40"]}
+{"time":"2026-12-19T00:38:53.992Z","command":"35.15,4.19","lines":["Going to X = 35.15, Y = 4.19 mm","Absolute half steps X=2638 Y=302","Estimated grid: X = 35.15 mm, Y = 4.19 mm"]}
+{"time":"2026-12-19T00:38:54.119Z","command":"?","lines":["STATE homed=1 x=35.155 y=4.190 servo=40"]}
+{"time":"2026-12-19T00:38:55.862Z","command":"c90 162587331","lines":["Servo at 40 deg","CAP id=162587331 angle=-90 servo=40 hover=42464.62 hoverSd=12.94 touch=42676.10 touchSd=28.03 delta=211.48 frozen=0"]}
+{"time":"2026-12-19T00:38:56.098Z","command":"34.55,3.19","lines":["Going to X = 34.55, Y = 3.19 mm","Absolute half steps X=2595 Y=230","Estimated grid: X = 34.55 mm, Y = 3.19 mm"]}
+{"time":"2026-12-19T00:38:56.226Z","command":"?","lines":["STATE homed=1 x=34.549 y=3.191 servo=40"]}
+{"time":"2026-12-19T00:38:56.473Z","command":"35.15,3.79","lines":["Going to X = 35.15, Y = 3.79 mm","Absolute half steps X=2638 Y=273","Estimated grid: X = 35.15 mm, Y = 3.79 mm"]}
+{"time":"2026-12-19T00:38:56.605Z","command":"?","lines":["STATE homed=1 x=35.155 y=3.787 servo=40"]}
+{"time":"2026-12-19T00:38:58.438Z","command":"c90 162587332","lines":["Servo at 40 deg","CAP id=162587332 angle=-90 servo=40 hover=42442.96 hoverSd=16.10 touch=42665.62 touchSd=21.45 delta=222.66 frozen=0"]}
+{"time":"2026-12-19T00:38:58.684Z","command":"34.95,2.79","lines":["Going to X = 34.95, Y = 2.79 mm","Absolute half steps X=2623 Y=201","Estimated grid: X = 34.94 mm, Y = 2.79 mm"]}
+{"time":"2026-12-19T00:38:58.800Z","command":"?","lines":["STATE homed=1 x=34.944 y=2.789 servo=40"]}
+{"time":"2026-12-19T00:38:59.046Z","command":"35.55,3.39","lines":["Going to X = 35.55, Y = 3.39 mm","Absolute half steps X=2666 Y=244","Estimated grid: X = 35.55 mm, Y = 3.39 mm"]}
+{"time":"2026-12-19T00:38:59.174Z","command":"?","lines":["STATE homed=1 x=35.549 y=3.385 servo=40"]}
+{"time":"2026-12-19T00:39:00.987Z","command":"c90 162587333","lines":["Servo at 40 deg","CAP id=162587333 angle=-90 servo=40 hover=42451.54 hoverSd=18.95 touch=42660.50 touchSd=19.43 delta=208.96 frozen=0"]}
+{"time":"2026-12-19T00:39:01.348Z","command":"34.95,4.99","lines":["Going to X = 34.95, Y = 4.99 mm","Absolute half steps X=2623 Y=360","Estimated grid: X = 34.94 mm, Y = 4.99 mm"]}
+{"time":"2026-12-19T00:39:01.486Z","command":"?","lines":["STATE homed=1 x=34.944 y=4.994 servo=40"]}
+{"time":"2026-12-19T00:39:01.727Z","command":"35.55,4.99","lines":["Going to X = 35.55, Y = 4.99 mm","Absolute half steps X=2666 Y=360","Estimated grid: X = 35.55 mm, Y = 4.99 mm"]}
+{"time":"2026-12-19T00:39:01.864Z","command":"?","lines":["STATE homed=1 x=35.549 y=4.994 servo=40"]}
+{"time":"2026-12-19T00:39:03.600Z","command":"c90 162587334","lines":["Servo at 40 deg","CAP id=162587334 angle=-90 servo=40 hover=42463.64 hoverSd=18.73 touch=42660.60 touchSd=17.35 delta=196.96 frozen=0"]}
+{"time":"2026-12-19T00:39:03.863Z","command":"34.55,3.99","lines":["Going to X = 34.55, Y = 3.99 mm","Absolute half steps X=2595 Y=288","Estimated grid: X = 34.55 mm, Y = 4.00 mm"]}
+{"time":"2026-12-19T00:39:03.989Z","command":"?","lines":["STATE homed=1 x=34.549 y=3.996 servo=40"]}
+{"time":"2026-12-19T00:39:04.249Z","command":"35.15,4.59","lines":["Going to X = 35.15, Y = 4.59 mm","Absolute half steps X=2638 Y=331","Estimated grid: X = 35.15 mm, Y = 4.59 mm"]}
+{"time":"2026-12-19T00:39:04.376Z","command":"?","lines":["STATE homed=1 x=35.155 y=4.592 servo=40"]}
+{"time":"2026-12-19T00:39:06.192Z","command":"c90 162587335","lines":["Servo at 40 deg","CAP id=162587335 angle=-90 servo=40 hover=42452.62 hoverSd=15.16 touch=42671.40 touchSd=18.48 delta=218.78 frozen=0"]}
+{"time":"2026-12-19T00:39:06.542Z","command":"34.55,2.79","lines":["Going to X = 34.55, Y = 2.79 mm","Absolute half steps X=2595 Y=201","Estimated grid: X = 34.55 mm, Y = 2.79 mm"]}
+{"time":"2026-12-19T00:39:06.675Z","command":"?","lines":["STATE homed=1 x=34.549 y=2.789 servo=40"]}
+{"time":"2026-12-19T00:39:06.932Z","command":"35.15,3.39","lines":["Going to X = 35.15, Y = 3.39 mm","Absolute half steps X=2638 Y=244","Estimated grid: X = 35.15 mm, Y = 3.39 mm"]}
+{"time":"2026-12-19T00:39:07.058Z","command":"?","lines":["STATE homed=1 x=35.155 y=3.385 servo=40"]}
+{"time":"2026-12-19T00:39:08.880Z","command":"c90 162587336","lines":["Servo at 40 deg","CAP id=162587336 angle=-90 servo=40 hover=42441.22 hoverSd=18.73 touch=42684.70 touchSd=22.93 delta=243.48 frozen=0"]}
+{"time":"2026-12-19T00:39:09.227Z","command":"34.55,4.99","lines":["Going to X = 34.55, Y = 4.99 mm","Absolute half steps X=2595 Y=360","Estimated grid: X = 34.55 mm, Y = 4.99 mm"]}
+{"time":"2026-12-19T00:39:09.353Z","command":"?","lines":["STATE homed=1 x=34.549 y=4.994 servo=40"]}
+{"time":"2026-12-19T00:39:09.601Z","command":"35.15,4.99","lines":["Going to X = 35.15, Y = 4.99 mm","Absolute half steps X=2638 Y=360","Estimated grid: X = 35.15 mm, Y = 4.99 mm"]}
+{"time":"2026-12-19T00:39:09.737Z","command":"?","lines":["STATE homed=1 x=35.155 y=4.994 servo=40"]}
+{"time":"2026-12-19T00:39:11.596Z","command":"c90 162587337","lines":["Servo at 40 deg","CAP id=162587337 angle=-90 servo=40 hover=42453.92 hoverSd=17.51 touch=42654.78 touchSd=19.28 delta=200.86 frozen=0"]}
+{"time":"2026-12-19T00:39:12.057Z","command":"37.99,3.79","lines":["Going to X = 37.99, Y = 3.79 mm","Absolute half steps X=2839 Y=273","Estimated grid: X = 37.99 mm, Y = 3.79 mm"]}
+{"time":"2026-12-19T00:39:12.188Z","command":"?","lines":["STATE homed=1 x=37.986 y=3.787 servo=40"]}
+{"time":"2026-12-19T00:39:12.444Z","command":"37.99,4.39","lines":["Going to X = 37.99, Y = 4.39 mm","Absolute half steps X=2839 Y=316","Estimated grid: X = 37.99 mm, Y = 4.38 mm"]}
+{"time":"2026-12-19T00:39:12.570Z","command":"?","lines":["STATE homed=1 x=37.986 y=4.384 servo=40"]}
+{"time":"2026-12-19T00:39:14.388Z","command":"c90 162587338","lines":["Servo at 40 deg","CAP id=162587338 angle=-90 servo=40 hover=42428.32 hoverSd=17.18 touch=42603.52 touchSd=19.55 delta=175.20 frozen=0"]}
+{"time":"2026-12-19T00:39:14.625Z","command":"37.39,3.39","lines":["Going to X = 37.39, Y = 3.39 mm","Absolute half steps X=2797 Y=244","Estimated grid: X = 37.39 mm, Y = 3.39 mm"]}
+{"time":"2026-12-19T00:39:14.761Z","command":"?","lines":["STATE homed=1 x=37.394 y=3.385 servo=40"]}
+{"time":"2026-12-19T00:39:15.006Z","command":"37.99,3.99","lines":["Going to X = 37.99, Y = 3.99 mm","Absolute half steps X=2839 Y=288","Estimated grid: X = 37.99 mm, Y = 4.00 mm"]}
+{"time":"2026-12-19T00:39:15.136Z","command":"?","lines":["STATE homed=1 x=37.986 y=3.996 servo=40"]}
+{"time":"2026-12-19T00:39:16.964Z","command":"c90 162587339","lines":["Servo at 40 deg","CAP id=162587339 angle=-90 servo=40 hover=42420.94 hoverSd=12.60 touch=42615.70 touchSd=15.70 delta=194.76 frozen=0"]}
+{"time":"2026-12-19T00:39:17.118Z","command":"37.79,3.79","lines":["Going to X = 37.79, Y = 3.79 mm","Absolute half steps X=2825 Y=273","Estimated grid: X = 37.79 mm, Y = 3.79 mm"]}
+{"time":"2026-12-19T00:39:17.242Z","command":"?","lines":["STATE homed=1 x=37.789 y=3.787 servo=40"]}
+{"time":"2026-12-19T00:39:17.490Z","command":"38.39,4.39","lines":["Going to X = 38.39, Y = 4.39 mm","Absolute half steps X=2868 Y=316","Estimated grid: X = 38.39 mm, Y = 4.38 mm"]}
+{"time":"2026-12-19T00:39:17.617Z","command":"?","lines":["STATE homed=1 x=38.394 y=4.384 servo=40"]}
+{"time":"2026-12-19T00:39:19.372Z","command":"c90 162587340","lines":["Servo at 40 deg","CAP id=162587340 angle=-90 servo=40 hover=42428.32 hoverSd=18.80 touch=44965.32 touchSd=14.02 delta=2537.00 frozen=0"]}
+{"time":"2026-12-19T00:39:21.623Z","command":"c90 162587341","lines":["Servo at 40 deg","CAP id=162587341 angle=-90 servo=40 hover=42445.58 hoverSd=18.12 touch=44965.20 touchSd=13.12 delta=2519.62 frozen=0"]}
+{"time":"2026-12-19T00:39:22.301Z","command":"42.75,4.11","lines":["Going to X = 42.75, Y = 4.11 mm","Absolute half steps X=3183 Y=296","Estimated grid: X = 42.76 mm, Y = 4.11 mm"]}
+{"time":"2026-12-19T00:39:22.432Z","command":"?","lines":["STATE homed=1 x=42.755 y=4.107 servo=40"]}
+{"time":"2026-12-19T00:39:22.679Z","command":"42.75,4.71","lines":["Going to X = 42.75, Y = 4.71 mm","Absolute half steps X=3183 Y=339","Estimated grid: X = 42.76 mm, Y = 4.70 mm"]}
+{"time":"2026-12-19T00:39:22.804Z","command":"?","lines":["STATE homed=1 x=42.755 y=4.703 servo=40"]}
+{"time":"2026-12-19T00:39:24.615Z","command":"c90 162587342","lines":["Servo at 40 deg","CAP id=162587342 angle=-90 servo=40 hover=42491.00 hoverSd=18.11 touch=42669.62 touchSd=20.78 delta=178.62 frozen=0"]}
+{"time":"2026-12-19T00:39:24.872Z","command":"42.15,3.71","lines":["Going to X = 42.15, Y = 3.71 mm","Absolute half steps X=3136 Y=267","Estimated grid: X = 42.15 mm, Y = 3.70 mm"]}
+{"time":"2026-12-19T00:39:25.007Z","command":"?","lines":["STATE homed=1 x=42.154 y=3.704 servo=40"]}
+{"time":"2026-12-19T00:39:25.264Z","command":"42.75,4.31","lines":["Going to X = 42.75, Y = 4.31 mm","Absolute half steps X=3183 Y=311","Estimated grid: X = 42.76 mm, Y = 4.31 mm"]}
+{"time":"2026-12-19T00:39:25.391Z","command":"?","lines":["STATE homed=1 x=42.755 y=4.315 servo=40"]}
+{"time":"2026-12-19T00:39:27.199Z","command":"c90 162587343","lines":["Servo at 40 deg","CAP id=162587343 angle=-90 servo=40 hover=42475.08 hoverSd=15.25 touch=42683.60 touchSd=20.77 delta=208.52 frozen=0"]}
+{"time":"2026-12-19T00:39:27.461Z","command":"42.15,5.11","lines":["Going to X = 42.15, Y = 5.11 mm","Absolute half steps X=3136 Y=368","Estimated grid: X = 42.15 mm, Y = 5.11 mm"]}
+{"time":"2026-12-19T00:39:27.591Z","command":"?","lines":["STATE homed=1 x=42.154 y=5.105 servo=40"]}
+{"time":"2026-12-19T00:39:27.843Z","command":"42.75,5.11","lines":["Going to X = 42.75, Y = 5.11 mm","Absolute half steps X=3183 Y=368","Estimated grid: X = 42.76 mm, Y = 5.11 mm"]}
+{"time":"2026-12-19T00:39:27.971Z","command":"?","lines":["STATE homed=1 x=42.755 y=5.105 servo=40"]}
+{"time":"2026-12-19T00:39:29.802Z","command":"c90 162587344","lines":["Servo at 40 deg","CAP id=162587344 angle=-90 servo=40 hover=42472.28 hoverSd=14.77 touch=42681.50 touchSd=18.55 delta=209.22 frozen=0"]}
+{"time":"2026-12-19T00:39:30.052Z","command":"41.75,4.11","lines":["Going to X = 41.75, Y = 4.11 mm","Absolute half steps X=3106 Y=296","Estimated grid: X = 41.75 mm, Y = 4.11 mm"]}
+{"time":"2026-12-19T00:39:30.177Z","command":"?","lines":["STATE homed=1 x=41.746 y=4.107 servo=40"]}
+{"time":"2026-12-19T00:39:30.424Z","command":"42.35,4.71","lines":["Going to X = 42.35, Y = 4.71 mm","Absolute half steps X=3151 Y=339","Estimated grid: X = 42.35 mm, Y = 4.70 mm"]}
+{"time":"2026-12-19T00:39:30.551Z","command":"?","lines":["STATE homed=1 x=42.346 y=4.703 servo=40"]}
+{"time":"2026-12-19T00:39:32.295Z","command":"c90 162587345","lines":["Servo at 40 deg","CAP id=162587345 angle=-90 servo=40 hover=42489.60 hoverSd=19.25 touch=42675.82 touchSd=24.77 delta=186.22 frozen=0"]}
+{"time":"2026-12-19T00:39:32.548Z","command":"41.75,3.71","lines":["Going to X = 41.75, Y = 3.71 mm","Absolute half steps X=3106 Y=267","Estimated grid: X = 41.75 mm, Y = 3.70 mm"]}
+{"time":"2026-12-19T00:39:32.685Z","command":"?","lines":["STATE homed=1 x=41.746 y=3.704 servo=40"]}
+{"time":"2026-12-19T00:39:32.934Z","command":"42.35,4.31","lines":["Going to X = 42.35, Y = 4.31 mm","Absolute half steps X=3151 Y=311","Estimated grid: X = 42.35 mm, Y = 4.31 mm"]}
+{"time":"2026-12-19T00:39:33.057Z","command":"?","lines":["STATE homed=1 x=42.346 y=4.315 servo=40"]}
+{"time":"2026-12-19T00:39:34.879Z","command":"c90 162587346","lines":["Servo at 40 deg","CAP id=162587346 angle=-90 servo=40 hover=42472.72 hoverSd=19.45 touch=42680.88 touchSd=21.29 delta=208.16 frozen=0"]}
+{"time":"2026-12-19T00:39:35.140Z","command":"42.15,3.31","lines":["Going to X = 42.15, Y = 3.31 mm","Absolute half steps X=3136 Y=239","Estimated grid: X = 42.15 mm, Y = 3.32 mm"]}
+{"time":"2026-12-19T00:39:35.263Z","command":"?","lines":["STATE homed=1 x=42.154 y=3.316 servo=40"]}
+{"time":"2026-12-19T00:39:35.522Z","command":"42.75,3.91","lines":["Going to X = 42.75, Y = 3.91 mm","Absolute half steps X=3183 Y=282","Estimated grid: X = 42.76 mm, Y = 3.91 mm"]}
+{"time":"2026-12-19T00:39:35.638Z","command":"?","lines":["STATE homed=1 x=42.755 y=3.912 servo=40"]}
+{"time":"2026-12-19T00:39:37.371Z","command":"c90 162587347","lines":["Servo at 40 deg","CAP id=162587347 angle=-90 servo=40 hover=42473.48 hoverSd=20.89 touch=42679.42 touchSd=16.80 delta=205.94 frozen=0"]}
+{"time":"2026-12-19T00:39:37.726Z","command":"42.15,5.51","lines":["Going to X = 42.15, Y = 5.51 mm","Absolute half steps X=3136 Y=397","Estimated grid: X = 42.15 mm, Y = 5.51 mm"]}
+{"time":"2026-12-19T00:39:37.864Z","command":"?","lines":["STATE homed=1 x=42.154 y=5.508 servo=40"]}
+{"time":"2026-12-19T00:39:38.105Z","command":"42.75,5.51","lines":["Going to X = 42.75, Y = 5.51 mm","Absolute half steps X=3183 Y=397","Estimated grid: X = 42.76 mm, Y = 5.51 mm"]}
+{"time":"2026-12-19T00:39:38.231Z","command":"?","lines":["STATE homed=1 x=42.755 y=5.508 servo=40"]}
+{"time":"2026-12-19T00:39:40.072Z","command":"c90 162587348","lines":["Servo at 40 deg","CAP id=162587348 angle=-90 servo=40 hover=42485.38 hoverSd=18.99 touch=42693.78 touchSd=24.52 delta=208.40 frozen=0"]}
+{"time":"2026-12-19T00:39:40.313Z","command":"41.75,4.51","lines":["Going to X = 41.75, Y = 4.51 mm","Absolute half steps X=3106 Y=325","Estimated grid: X = 41.75 mm, Y = 4.51 mm"]}
+{"time":"2026-12-19T00:39:40.439Z","command":"?","lines":["STATE homed=1 x=41.746 y=4.509 servo=40"]}
+{"time":"2026-12-19T00:39:40.681Z","command":"42.35,5.11","lines":["Going to X = 42.35, Y = 5.11 mm","Absolute half steps X=3151 Y=368","Estimated grid: X = 42.35 mm, Y = 5.11 mm"]}
+{"time":"2026-12-19T00:39:40.807Z","command":"?","lines":["STATE homed=1 x=42.346 y=5.105 servo=40"]}
+{"time":"2026-12-19T00:39:42.634Z","command":"c90 162587349","lines":["Servo at 40 deg","CAP id=162587349 angle=-90 servo=40 hover=42485.08 hoverSd=17.31 touch=42671.26 touchSd=17.31 delta=186.18 frozen=0"]}
+{"time":"2026-12-19T00:39:42.978Z","command":"41.75,3.31","lines":["Going to X = 41.75, Y = 3.31 mm","Absolute half steps X=3106 Y=239","Estimated grid: X = 41.75 mm, Y = 3.32 mm"]}
+{"time":"2026-12-19T00:39:43.112Z","command":"?","lines":["STATE homed=1 x=41.746 y=3.316 servo=40"]}
+{"time":"2026-12-19T00:39:43.358Z","command":"42.35,3.91","lines":["Going to X = 42.35, Y = 3.91 mm","Absolute half steps X=3151 Y=282","Estimated grid: X = 42.35 mm, Y = 3.91 mm"]}
+{"time":"2026-12-19T00:39:43.490Z","command":"?","lines":["STATE homed=1 x=42.346 y=3.912 servo=40"]}
+{"time":"2026-12-19T00:39:45.300Z","command":"c90 162587350","lines":["Servo at 40 deg","CAP id=162587350 angle=-90 servo=40 hover=42507.98 hoverSd=18.36 touch=42666.40 touchSd=16.03 delta=158.42 frozen=0"]}
+{"time":"2026-12-19T00:39:45.655Z","command":"41.75,5.51","lines":["Going to X = 41.75, Y = 5.51 mm","Absolute half steps X=3106 Y=397","Estimated grid: X = 41.75 mm, Y = 5.51 mm"]}
+{"time":"2026-12-19T00:39:45.780Z","command":"?","lines":["STATE homed=1 x=41.746 y=5.508 servo=40"]}
+{"time":"2026-12-19T00:39:46.021Z","command":"42.35,5.51","lines":["Going to X = 42.35, Y = 5.51 mm","Absolute half steps X=3151 Y=397","Estimated grid: X = 42.35 mm, Y = 5.51 mm"]}
+{"time":"2026-12-19T00:39:46.145Z","command":"?","lines":["STATE homed=1 x=42.346 y=5.508 servo=40"]}
+{"time":"2026-12-19T00:39:47.969Z","command":"c90 162587351","lines":["Servo at 40 deg","CAP id=162587351 angle=-90 servo=40 hover=42484.52 hoverSd=20.71 touch=42690.42 touchSd=22.20 delta=205.90 frozen=0"]}
+{"time":"2026-12-19T00:39:48.429Z","command":"44.70,4.20","lines":["Going to X = 44.70, Y = 4.20 mm","Absolute half steps X=3335 Y=303","Estimated grid: X = 44.70 mm, Y = 4.20 mm"]}
+{"time":"2026-12-19T00:39:48.551Z","command":"?","lines":["STATE homed=1 x=44.702 y=4.204 servo=40"]}
+{"time":"2026-12-19T00:39:48.798Z","command":"44.70,4.80","lines":["Going to X = 44.70, Y = 4.80 mm","Absolute half steps X=3335 Y=346","Estimated grid: X = 44.70 mm, Y = 4.80 mm"]}
+{"time":"2026-12-19T00:39:48.924Z","command":"?","lines":["STATE homed=1 x=44.702 y=4.800 servo=40"]}
+{"time":"2026-12-19T00:39:50.759Z","command":"c90 162587352","lines":["Servo at 40 deg","CAP id=162587352 angle=-90 servo=40 hover=42468.28 hoverSd=15.98 touch=50115.18 touchSd=30.59 delta=7646.90 frozen=0"]}
+{"time":"2026-12-19T00:39:52.914Z","command":"c90 162587353","lines":["Servo at 40 deg","CAP id=162587353 angle=-90 servo=40 hover=42448.74 hoverSd=15.12 touch=50110.36 touchSd=25.49 delta=7661.62 frozen=0"]}
+{"time":"2026-12-19T00:39:54.555Z","command":"31.35,3.26","lines":["Going to X = 31.35, Y = 3.26 mm","Absolute half steps X=2368 Y=235","Estimated grid: X = 31.35 mm, Y = 3.26 mm"]}
+{"time":"2026-12-19T00:39:54.683Z","command":"?","lines":["STATE homed=1 x=31.352 y=3.260 servo=40"]}
+{"time":"2026-12-19T00:39:54.932Z","command":"31.95,3.86","lines":["Going to X = 31.95, Y = 3.86 mm","Absolute half steps X=2410 Y=278","Estimated grid: X = 31.94 mm, Y = 3.86 mm"]}
+{"time":"2026-12-19T00:39:55.073Z","command":"?","lines":["STATE homed=1 x=31.944 y=3.857 servo=40"]}
+{"time":"2026-12-19T00:39:56.895Z","command":"c90 162587354","lines":["Servo at 40 deg","CAP id=162587354 angle=-90 servo=40 hover=42410.02 hoverSd=15.51 touch=42548.30 touchSd=19.63 delta=138.28 frozen=0"]}
+{"time":"2026-12-19T00:39:57.143Z","command":"31.35,2.86","lines":["Going to X = 31.35, Y = 2.86 mm","Absolute half steps X=2368 Y=206","Estimated grid: X = 31.35 mm, Y = 2.86 mm"]}
+{"time":"2026-12-19T00:39:57.271Z","command":"?","lines":["STATE homed=1 x=31.352 y=2.858 servo=40"]}
+{"time":"2026-12-19T00:39:57.524Z","command":"31.95,3.46","lines":["Going to X = 31.95, Y = 3.46 mm","Absolute half steps X=2410 Y=249","Estimated grid: X = 31.94 mm, Y = 3.45 mm"]}
+{"time":"2026-12-19T00:39:57.652Z","command":"?","lines":["STATE homed=1 x=31.944 y=3.454 servo=40"]}
+{"time":"2026-12-19T00:39:59.456Z","command":"c90 162587355","lines":["Servo at 40 deg","CAP id=162587355 angle=-90 servo=40 hover=42403.62 hoverSd=16.14 touch=42538.30 touchSd=15.98 delta=134.68 frozen=0"]}
+{"time":"2026-12-19T00:39:59.584Z","command":"31.75,3.26","lines":["Going to X = 31.75, Y = 3.26 mm","Absolute half steps X=2396 Y=235","Estimated grid: X = 31.75 mm, Y = 3.26 mm"]}
+{"time":"2026-12-19T00:39:59.716Z","command":"?","lines":["STATE homed=1 x=31.746 y=3.260 servo=40"]}
+{"time":"2026-12-19T00:39:59.959Z","command":"32.35,3.86","lines":["Going to X = 32.35, Y = 3.86 mm","Absolute half steps X=2439 Y=278","Estimated grid: X = 32.35 mm, Y = 3.86 mm"]}
+{"time":"2026-12-19T00:40:00.077Z","command":"?","lines":["STATE homed=1 x=32.352 y=3.857 servo=40"]}
+{"time":"2026-12-19T00:40:01.887Z","command":"c90 162587356","lines":["Servo at 40 deg","CAP id=162587356 angle=-90 servo=40 hover=42413.02 hoverSd=16.41 touch=42571.54 touchSd=18.08 delta=158.52 frozen=0"]}
+{"time":"2026-12-19T00:40:02.130Z","command":"31.35,3.66","lines":["Going to X = 31.35, Y = 3.66 mm","Absolute half steps X=2368 Y=264","Estimated grid: X = 31.35 mm, Y = 3.66 mm"]}
+{"time":"2026-12-19T00:40:02.258Z","command":"?","lines":["STATE homed=1 x=31.352 y=3.663 servo=40"]}
+{"time":"2026-12-19T00:40:02.508Z","command":"31.95,4.26","lines":["Going to X = 31.95, Y = 4.26 mm","Absolute half steps X=2410 Y=307","Estimated grid: X = 31.94 mm, Y = 4.26 mm"]}
+{"time":"2026-12-19T00:40:02.630Z","command":"?","lines":["STATE homed=1 x=31.944 y=4.259 servo=40"]}
+{"time":"2026-12-19T00:40:04.464Z","command":"c90 162587357","lines":["Servo at 40 deg","CAP id=162587357 angle=-90 servo=40 hover=42427.96 hoverSd=22.90 touch=42574.56 touchSd=18.19 delta=146.60 frozen=0"]}
+{"time":"2026-12-19T00:40:04.704Z","command":"30.95,3.26","lines":["Going to X = 30.95, Y = 3.26 mm","Absolute half steps X=2339 Y=235","Estimated grid: X = 30.94 mm, Y = 3.26 mm"]}
+{"time":"2026-12-19T00:40:04.831Z","command":"?","lines":["STATE homed=1 x=30.944 y=3.260 servo=40"]}
+{"time":"2026-12-19T00:40:05.074Z","command":"31.55,3.86","lines":["Going to X = 31.55, Y = 3.86 mm","Absolute half steps X=2382 Y=278","Estimated grid: X = 31.55 mm, Y = 3.86 mm"]}
+{"time":"2026-12-19T00:40:05.199Z","command":"?","lines":["STATE homed=1 x=31.549 y=3.857 servo=40"]}
+{"time":"2026-12-19T00:40:07.012Z","command":"c90 162587358","lines":["Servo at 40 deg","CAP id=162587358 angle=-90 servo=40 hover=42414.44 hoverSd=14.35 touch=42586.72 touchSd=19.85 delta=172.28 frozen=0"]}
+{"time":"2026-12-19T00:40:07.265Z","command":"30.95,2.86","lines":["Going to X = 30.95, Y = 2.86 mm","Absolute half steps X=2339 Y=206","Estimated grid: X = 30.94 mm, Y = 2.86 mm"]}
+{"time":"2026-12-19T00:40:07.394Z","command":"?","lines":["STATE homed=1 x=30.944 y=2.858 servo=40"]}
+{"time":"2026-12-19T00:40:07.638Z","command":"31.55,3.46","lines":["Going to X = 31.55, Y = 3.46 mm","Absolute half steps X=2382 Y=249","Estimated grid: X = 31.55 mm, Y = 3.45 mm"]}
+{"time":"2026-12-19T00:40:07.775Z","command":"?","lines":["STATE homed=1 x=31.549 y=3.454 servo=40"]}
+{"time":"2026-12-19T00:40:09.602Z","command":"c90 162587359","lines":["Servo at 40 deg","CAP id=162587359 angle=-90 servo=40 hover=42417.14 hoverSd=19.84 touch=42562.32 touchSd=15.63 delta=145.18 frozen=0"]}
+{"time":"2026-12-19T00:40:09.853Z","command":"32.35,2.86","lines":["Going to X = 32.35, Y = 2.86 mm","Absolute half steps X=2439 Y=206","Estimated grid: X = 32.35 mm, Y = 2.86 mm"]}
+{"time":"2026-12-19T00:40:09.977Z","command":"?","lines":["STATE homed=1 x=32.352 y=2.858 servo=40"]}
+{"time":"2026-12-19T00:40:10.224Z","command":"32.35,3.46","lines":["Going to X = 32.35, Y = 3.46 mm","Absolute half steps X=2439 Y=249","Estimated grid: X = 32.35 mm, Y = 3.45 mm"]}
+{"time":"2026-12-19T00:40:10.345Z","command":"?","lines":["STATE homed=1 x=32.352 y=3.454 servo=40"]}
+{"time":"2026-12-19T00:40:12.178Z","command":"c90 162587360","lines":["Servo at 40 deg","CAP id=162587360 angle=-90 servo=40 hover=42431.76 hoverSd=19.83 touch=42609.26 touchSd=14.40 delta=177.50 frozen=0"]}
+{"time":"2026-12-19T00:40:12.417Z","command":"31.75,4.26","lines":["Going to X = 31.75, Y = 4.26 mm","Absolute half steps X=2396 Y=307","Estimated grid: X = 31.75 mm, Y = 4.26 mm"]}
+{"time":"2026-12-19T00:40:12.541Z","command":"?","lines":["STATE homed=1 x=31.746 y=4.259 servo=40"]}
+{"time":"2026-12-19T00:40:12.784Z","command":"32.35,4.26","lines":["Going to X = 32.35, Y = 4.26 mm","Absolute half steps X=2439 Y=307","Estimated grid: X = 32.35 mm, Y = 4.26 mm"]}
+{"time":"2026-12-19T00:40:12.916Z","command":"?","lines":["STATE homed=1 x=32.352 y=4.259 servo=40"]}
+{"time":"2026-12-19T00:40:14.739Z","command":"c90 162587361","lines":["Servo at 40 deg","CAP id=162587361 angle=-90 servo=40 hover=42427.14 hoverSd=14.86 touch=42616.84 touchSd=18.27 delta=189.70 frozen=0"]}
+{"time":"2026-12-19T00:40:15.091Z","command":"30.95,3.66","lines":["Going to X = 30.95, Y = 3.66 mm","Absolute half steps X=2339 Y=264","Estimated grid: X = 30.94 mm, Y = 3.66 mm"]}
+{"time":"2026-12-19T00:40:15.223Z","command":"?","lines":["STATE homed=1 x=30.944 y=3.663 servo=40"]}
+{"time":"2026-12-19T00:40:15.478Z","command":"31.55,4.26","lines":["Going to X = 31.55, Y = 4.26 mm","Absolute half steps X=2382 Y=307","Estimated grid: X = 31.55 mm, Y = 4.26 mm"]}
+{"time":"2026-12-19T00:40:15.610Z","command":"?","lines":["STATE homed=1 x=31.549 y=4.259 servo=40"]}
+{"time":"2026-12-19T00:40:17.429Z","command":"c90 162587362","lines":["Servo at 40 deg","CAP id=162587362 angle=-90 servo=40 hover=42438.20 hoverSd=17.43 touch=42626.48 touchSd=18.19 delta=188.28 frozen=0"]}
+{"time":"2026-12-19T00:40:17.791Z","command":"31.35,2.46","lines":["Going to X = 31.35, Y = 2.46 mm","Absolute half steps X=2368 Y=177","Estimated grid: X = 31.35 mm, Y = 2.46 mm"]}
+{"time":"2026-12-19T00:40:17.919Z","command":"?","lines":["STATE homed=1 x=31.352 y=2.456 servo=40"]}
+{"time":"2026-12-19T00:40:18.172Z","command":"31.95,3.06","lines":["Going to X = 31.95, Y = 3.06 mm","Absolute half steps X=2410 Y=221","Estimated grid: X = 31.94 mm, Y = 3.07 mm"]}
+{"time":"2026-12-19T00:40:18.301Z","command":"?","lines":["STATE homed=1 x=31.944 y=3.066 servo=40"]}
+{"time":"2026-12-19T00:40:20.113Z","command":"c90 162587363","lines":["Servo at 40 deg","CAP id=162587363 angle=-90 servo=40 hover=42442.60 hoverSd=15.92 touch=42622.18 touchSd=15.49 delta=179.58 frozen=0"]}
+{"time":"2026-12-19T00:40:20.366Z","command":"32.75,3.86","lines":["Going to X = 32.75, Y = 3.86 mm","Absolute half steps X=2467 Y=278","Estimated grid: X = 32.75 mm, Y = 3.86 mm"]}
+{"time":"2026-12-19T00:40:20.503Z","command":"?","lines":["STATE homed=1 x=32.746 y=3.857 servo=40"]}
+{"time":"2026-12-19T00:40:22.330Z","command":"c90 162587364","lines":["Servo at 40 deg","CAP id=162587364 angle=-90 servo=40 hover=42444.42 hoverSd=19.22 touch=365867.97 touchSd=64.63 delta=323423.56 frozen=0"]}
+{"time":"2026-12-19T00:40:28.869Z","command":"c90 162587365","error":"No answer to \"c90 162587365\" within 6 s."}
+{"time":"2026-12-19T00:40:29.010Z","command":"last90","lines":["CAP id=162587365 angle=-90 servo=40 hover=42450.10 hoverSd=15.48 touch=366035.28 touchSd=75.85 delta=323585.19 frozen=0"]}
+{"time":"2026-12-19T00:40:29.667Z","command":"28.84,3.05","lines":["Going to X = 28.84, Y = 3.05 mm","Absolute half steps X=2190 Y=220","Estimated grid: X = 28.85 mm, Y = 3.05 mm"]}
+{"time":"2026-12-19T00:40:29.793Z","command":"?","lines":["STATE homed=1 x=28.845 y=3.052 servo=40"]}
+{"time":"2026-12-19T00:40:30.051Z","command":"29.44,3.65","lines":["Going to X = 29.44, Y = 3.65 mm","Absolute half steps X=2232 Y=263","Estimated grid: X = 29.44 mm, Y = 3.65 mm"]}
+{"time":"2026-12-19T00:40:30.191Z","command":"?","lines":["STATE homed=1 x=29.437 y=3.649 servo=40"]}
+{"time":"2026-12-19T00:40:32.009Z","command":"c90 162587366","lines":["Servo at 40 deg","CAP id=162587366 angle=-90 servo=40 hover=42438.08 hoverSd=20.10 touch=42628.66 touchSd=30.99 delta=190.58 frozen=0"]}
+{"time":"2026-12-19T00:40:32.256Z","command":"28.84,2.65","lines":["Going to X = 28.84, Y = 2.65 mm","Absolute half steps X=2190 Y=191","Estimated grid: X = 28.85 mm, Y = 2.65 mm"]}
+{"time":"2026-12-19T00:40:32.392Z","command":"?","lines":["STATE homed=1 x=28.845 y=2.650 servo=40"]}
+{"time":"2026-12-19T00:40:32.630Z","command":"29.44,3.25","lines":["Going to X = 29.44, Y = 3.25 mm","Absolute half steps X=2232 Y=234","Estimated grid: X = 29.44 mm, Y = 3.25 mm"]}
+{"time":"2026-12-19T00:40:32.759Z","command":"?","lines":["STATE homed=1 x=29.437 y=3.246 servo=40"]}
+{"time":"2026-12-19T00:40:34.577Z","command":"c90 162587367","lines":["Servo at 40 deg","CAP id=162587367 angle=-90 servo=40 hover=42433.68 hoverSd=19.35 touch=42626.82 touchSd=26.50 delta=193.14 frozen=0"]}
+{"time":"2026-12-19T00:40:34.820Z","command":"28.84,4.05","lines":["Going to X = 28.84, Y = 4.05 mm","Absolute half steps X=2190 Y=292","Estimated grid: X = 28.85 mm, Y = 4.05 mm"]}
+{"time":"2026-12-19T00:40:34.945Z","command":"?","lines":["STATE homed=1 x=28.845 y=4.051 servo=40"]}
+{"time":"2026-12-19T00:40:35.203Z","command":"29.44,4.05","lines":["Going to X = 29.44, Y = 4.05 mm","Absolute half steps X=2232 Y=292","Estimated grid: X = 29.44 mm, Y = 4.05 mm"]}
+{"time":"2026-12-19T00:40:35.335Z","command":"?","lines":["STATE homed=1 x=29.437 y=4.051 servo=40"]}
+{"time":"2026-12-19T00:40:37.142Z","command":"c90 162587368","lines":["Servo at 40 deg","CAP id=162587368 angle=-90 servo=40 hover=42424.46 hoverSd=17.03 touch=42597.70 touchSd=18.01 delta=173.24 frozen=0"]}
+{"time":"2026-12-19T00:40:37.385Z","command":"28.44,3.05","lines":["Going to X = 28.44, Y = 3.05 mm","Absolute half steps X=2161 Y=220","Estimated grid: X = 28.44 mm, Y = 3.05 mm"]}
+{"time":"2026-12-19T00:40:37.514Z","command":"?","lines":["STATE homed=1 x=28.437 y=3.052 servo=40"]}
+{"time":"2026-12-19T00:40:37.760Z","command":"29.04,3.65","lines":["Going to X = 29.04, Y = 3.65 mm","Absolute half steps X=2204 Y=263","Estimated grid: X = 29.04 mm, Y = 3.65 mm"]}
+{"time":"2026-12-19T00:40:37.883Z","command":"?","lines":["STATE homed=1 x=29.042 y=3.649 servo=40"]}
+{"time":"2026-12-19T00:40:39.708Z","command":"c90 162587369","lines":["Servo at 40 deg","CAP id=162587369 angle=-90 servo=40 hover=42422.58 hoverSd=16.76 touch=42595.50 touchSd=19.64 delta=172.92 frozen=0"]}
+{"time":"2026-12-19T00:40:39.951Z","command":"28.44,2.65","lines":["Going to X = 28.44, Y = 2.65 mm","Absolute half steps X=2161 Y=191","Estimated grid: X = 28.44 mm, Y = 2.65 mm"]}
+{"time":"2026-12-19T00:40:40.076Z","command":"?","lines":["STATE homed=1 x=28.437 y=2.650 servo=40"]}
+{"time":"2026-12-19T00:40:40.302Z","command":"29.04,3.25","lines":["Going to X = 29.04, Y = 3.25 mm","Absolute half steps X=2204 Y=234","Estimated grid: X = 29.04 mm, Y = 3.25 mm"]}
+{"time":"2026-12-19T00:40:40.420Z","command":"?","lines":["STATE homed=1 x=29.042 y=3.246 servo=40"]}
+{"time":"2026-12-19T00:40:42.250Z","command":"c90 162587370","lines":["Servo at 40 deg","CAP id=162587370 angle=-90 servo=40 hover=42421.62 hoverSd=17.21 touch=42594.30 touchSd=19.85 delta=172.68 frozen=0"]}
+{"time":"2026-12-19T00:40:42.503Z","command":"28.84,2.25","lines":["Going to X = 28.84, Y = 2.25 mm","Absolute half steps X=2190 Y=162","Estimated grid: X = 28.85 mm, Y = 2.25 mm"]}
+{"time":"2026-12-19T00:40:42.631Z","command":"?","lines":["STATE homed=1 x=28.845 y=2.248 servo=40"]}
+{"time":"2026-12-19T00:40:42.875Z","command":"29.44,2.85","lines":["Going to X = 29.44, Y = 2.85 mm","Absolute half steps X=2232 Y=205","Estimated grid: X = 29.44 mm, Y = 2.84 mm"]}
+{"time":"2026-12-19T00:40:43.003Z","command":"?","lines":["STATE homed=1 x=29.437 y=2.844 servo=40"]}
+{"time":"2026-12-19T00:40:44.826Z","command":"c90 162587371","lines":["Servo at 40 deg","CAP id=162587371 angle=-90 servo=40 hover=42424.50 hoverSd=16.79 touch=42606.32 touchSd=27.75 delta=181.82 frozen=0"]}
+{"time":"2026-12-19T00:40:45.176Z","command":"28.84,4.45","lines":["Going to X = 28.84, Y = 4.45 mm","Absolute half steps X=2190 Y=321","Estimated grid: X = 28.85 mm, Y = 4.45 mm"]}
+{"time":"2026-12-19T00:40:45.300Z","command":"?","lines":["STATE homed=1 x=28.845 y=4.453 servo=40"]}
+{"time":"2026-12-19T00:40:45.551Z","command":"29.44,4.45","lines":["Going to X = 29.44, Y = 4.45 mm","Absolute half steps X=2232 Y=321","Estimated grid: X = 29.44 mm, Y = 4.45 mm"]}
+{"time":"2026-12-19T00:40:45.677Z","command":"?","lines":["STATE homed=1 x=29.437 y=4.453 servo=40"]}
+{"time":"2026-12-19T00:40:47.420Z","command":"c90 162587372","lines":["Servo at 40 deg","CAP id=162587372 angle=-90 servo=40 hover=42446.16 hoverSd=22.06 touch=42597.26 touchSd=13.63 delta=151.10 frozen=0"]}
+{"time":"2026-12-19T00:40:47.668Z","command":"28.44,3.45","lines":["Going to X = 28.44, Y = 3.45 mm","Absolute half steps X=2161 Y=249","Estimated grid: X = 28.44 mm, Y = 3.45 mm"]}
+{"time":"2026-12-19T00:40:47.792Z","command":"?","lines":["STATE homed=1 x=28.437 y=3.454 servo=40"]}
+{"time":"2026-12-19T00:40:48.042Z","command":"29.04,4.05","lines":["Going to X = 29.04, Y = 4.05 mm","Absolute half steps X=2204 Y=292","Estimated grid: X = 29.04 mm, Y = 4.05 mm"]}
+{"time":"2026-12-19T00:40:48.172Z","command":"?","lines":["STATE homed=1 x=29.042 y=4.051 servo=40"]}
+{"time":"2026-12-19T00:40:49.971Z","command":"c90 162587373","lines":["Servo at 40 deg","CAP id=162587373 angle=-90 servo=40 hover=42433.58 hoverSd=16.05 touch=42599.16 touchSd=19.65 delta=165.58 frozen=0"]}
+{"time":"2026-12-19T00:40:50.314Z","command":"28.44,2.25","lines":["Going to X = 28.44, Y = 2.25 mm","Absolute half steps X=2161 Y=162","Estimated grid: X = 28.44 mm, Y = 2.25 mm"]}
+{"time":"2026-12-19T00:40:50.443Z","command":"?","lines":["STATE homed=1 x=28.437 y=2.248 servo=40"]}
+{"time":"2026-12-19T00:40:50.692Z","command":"29.04,2.85","lines":["Going to X = 29.04, Y = 2.85 mm","Absolute half steps X=2204 Y=205","Estimated grid: X = 29.04 mm, Y = 2.84 mm"]}
+{"time":"2026-12-19T00:40:50.818Z","command":"?","lines":["STATE homed=1 x=29.042 y=2.844 servo=40"]}
+{"time":"2026-12-19T00:40:52.552Z","command":"c90 162587374","lines":["Servo at 40 deg","CAP id=162587374 angle=-90 servo=40 hover=42428.88 hoverSd=17.92 touch=42619.66 touchSd=21.63 delta=190.78 frozen=0"]}
+{"time":"2026-12-19T00:40:52.894Z","command":"28.44,4.45","lines":["Going to X = 28.44, Y = 4.45 mm","Absolute half steps X=2161 Y=321","Estimated grid: X = 28.44 mm, Y = 4.45 mm"]}
+{"time":"2026-12-19T00:40:53.018Z","command":"?","lines":["STATE homed=1 x=28.437 y=4.453 servo=40"]}
+{"time":"2026-12-19T00:40:53.264Z","command":"29.04,4.45","lines":["Going to X = 29.04, Y = 4.45 mm","Absolute half steps X=2204 Y=321","Estimated grid: X = 29.04 mm, Y = 4.45 mm"]}
+{"time":"2026-12-19T00:40:53.388Z","command":"?","lines":["STATE homed=1 x=29.042 y=4.453 servo=40"]}
+{"time":"2026-12-19T00:40:55.231Z","command":"c90 162587375","lines":["Servo at 40 deg","CAP id=162587375 angle=-90 servo=40 hover=42435.74 hoverSd=21.26 touch=42609.62 touchSd=20.40 delta=173.88 frozen=0"]}
+{"time":"2026-12-19T00:40:56.223Z","command":"26.98,11.99","lines":["Going to X = 26.98, Y = 11.99 mm","Absolute half steps X=2058 Y=864","Estimated grid: X = 26.99 mm, Y = 11.99 mm"]}
+{"time":"2026-12-19T00:40:56.354Z","command":"?","lines":["STATE homed=1 x=26.986 y=11.987 servo=40"]}
+{"time":"2026-12-19T00:40:56.599Z","command":"27.58,11.99","lines":["Going to X = 27.58, Y = 11.99 mm","Absolute half steps X=2100 Y=864","Estimated grid: X = 27.58 mm, Y = 11.99 mm"]}
+{"time":"2026-12-19T00:40:56.728Z","command":"?","lines":["STATE homed=1 x=27.577 y=11.987 servo=40"]}
+{"time":"2026-12-19T00:40:58.462Z","command":"c90 162587376","lines":["Servo at 40 deg","CAP id=162587376 angle=-90 servo=40 hover=42477.76 hoverSd=21.55 touch=42682.96 touchSd=23.18 delta=205.20 frozen=0"]}
+{"time":"2026-12-19T00:40:58.709Z","command":"26.98,10.99","lines":["Going to X = 26.98, Y = 10.99 mm","Absolute half steps X=2058 Y=792","Estimated grid: X = 26.99 mm, Y = 10.99 mm"]}
+{"time":"2026-12-19T00:40:58.837Z","command":"?","lines":["STATE homed=1 x=26.986 y=10.988 servo=40"]}
+{"time":"2026-12-19T00:40:59.087Z","command":"27.58,11.59","lines":["Going to X = 27.58, Y = 11.59 mm","Absolute half steps X=2100 Y=835","Estimated grid: X = 27.58 mm, Y = 11.58 mm"]}
+{"time":"2026-12-19T00:40:59.218Z","command":"?","lines":["STATE homed=1 x=27.577 y=11.584 servo=40"]}
+{"time":"2026-12-19T00:41:01.038Z","command":"c90 162587377","lines":["Servo at 40 deg","CAP id=162587377 angle=-90 servo=40 hover=42463.24 hoverSd=13.56 touch=42636.38 touchSd=18.00 delta=173.14 frozen=0"]}
+{"time":"2026-12-19T00:41:01.178Z","command":"27.38,11.39","lines":["Going to X = 27.38, Y = 11.39 mm","Absolute half steps X=2086 Y=821","Estimated grid: X = 27.38 mm, Y = 11.39 mm"]}
+{"time":"2026-12-19T00:41:01.302Z","command":"?","lines":["STATE homed=1 x=27.380 y=11.390 servo=40"]}
+{"time":"2026-12-19T00:41:01.534Z","command":"27.98,11.99","lines":["Going to X = 27.98, Y = 11.99 mm","Absolute half steps X=2129 Y=864","Estimated grid: X = 27.99 mm, Y = 11.99 mm"]}
+{"time":"2026-12-19T00:41:01.663Z","command":"?","lines":["STATE homed=1 x=27.986 y=11.987 servo=40"]}
+{"time":"2026-12-19T00:41:03.496Z","command":"c90 162587378","lines":["Servo at 40 deg","CAP id=162587378 angle=-90 servo=40 hover=42498.10 hoverSd=19.52 touch=42671.36 touchSd=22.99 delta=173.26 frozen=0"]}
+{"time":"2026-12-19T00:41:03.744Z","command":"26.98,11.79","lines":["Going to X = 26.98, Y = 11.79 mm","Absolute half steps X=2058 Y=850","Estimated grid: X = 26.99 mm, Y = 11.79 mm"]}
+{"time":"2026-12-19T00:41:03.869Z","command":"?","lines":["STATE homed=1 x=26.986 y=11.792 servo=40"]}
+{"time":"2026-12-19T00:41:04.116Z","command":"27.58,12.39","lines":["Going to X = 27.58, Y = 12.39 mm","Absolute half steps X=2100 Y=893","Estimated grid: X = 27.58 mm, Y = 12.39 mm"]}
+{"time":"2026-12-19T00:41:04.246Z","command":"?","lines":["STATE homed=1 x=27.577 y=12.389 servo=40"]}
+{"time":"2026-12-19T00:41:06.067Z","command":"c90 162587379","lines":["Servo at 40 deg","CAP id=162587379 angle=-90 servo=40 hover=42710.76 hoverSd=97.82 touch=43301.12 touchSd=105.37 delta=590.36 frozen=0"]}
+{"time":"2026-12-19T00:41:06.309Z","command":"26.58,11.39","lines":["Going to X = 26.58, Y = 11.39 mm","Absolute half steps X=2029 Y=821","Estimated grid: X = 26.58 mm, Y = 11.39 mm"]}
+{"time":"2026-12-19T00:41:06.436Z","command":"?","lines":["STATE homed=1 x=26.577 y=11.390 servo=40"]}
+{"time":"2026-12-19T00:41:06.689Z","command":"27.18,11.99","lines":["Going to X = 27.18, Y = 11.99 mm","Absolute half steps X=2072 Y=864","Estimated grid: X = 27.18 mm, Y = 11.99 mm"]}
+{"time":"2026-12-19T00:41:06.823Z","command":"?","lines":["STATE homed=1 x=27.183 y=11.987 servo=40"]}
+{"time":"2026-12-19T00:41:08.635Z","command":"c90 162587380","lines":["Servo at 40 deg","CAP id=162587380 angle=-90 servo=40 hover=43337.36 hoverSd=102.62 touch=44556.30 touchSd=78.54 delta=1218.94 frozen=0"]}
+{"time":"2026-12-19T00:41:10.763Z","command":"c90 162587381","lines":["Servo at 40 deg","CAP id=162587381 angle=-90 servo=40 hover=43393.78 hoverSd=62.68 touch=43520.62 touchSd=49.44 delta=126.84 frozen=0"]}
+{"time":"2026-12-19T00:41:13.017Z","command":"c90 162587382","lines":["Servo at 40 deg","CAP id=162587382 angle=-90 servo=40 hover=43094.72 hoverSd=75.39 touch=43184.96 touchSd=89.63 delta=90.24 frozen=0"]}
+{"time":"2026-12-19T00:41:13.254Z","command":"26.58,10.99","lines":["Going to X = 26.58, Y = 10.99 mm","Absolute half steps X=2029 Y=792","Estimated grid: X = 26.58 mm, Y = 10.99 mm"]}
+{"time":"2026-12-19T00:41:13.384Z","command":"?","lines":["STATE homed=1 x=26.577 y=10.988 servo=40"]}
+{"time":"2026-12-19T00:41:13.632Z","command":"27.18,11.59","lines":["Going to X = 27.18, Y = 11.59 mm","Absolute half steps X=2072 Y=835","Estimated grid: X = 27.18 mm, Y = 11.58 mm"]}
+{"time":"2026-12-19T00:41:13.760Z","command":"?","lines":["STATE homed=1 x=27.183 y=11.584 servo=40"]}
+{"time":"2026-12-19T00:41:15.493Z","command":"c90 162587383","lines":["Servo at 40 deg","CAP id=162587383 angle=-90 servo=40 hover=43111.24 hoverSd=54.43 touch=43349.66 touchSd=61.20 delta=238.42 frozen=0"]}
+{"time":"2026-12-19T00:41:15.747Z","command":"27.98,10.99","lines":["Going to X = 27.98, Y = 10.99 mm","Absolute half steps X=2129 Y=792","Estimated grid: X = 27.99 mm, Y = 10.99 mm"]}
+{"time":"2026-12-19T00:41:15.873Z","command":"?","lines":["STATE homed=1 x=27.986 y=10.988 servo=40"]}
+{"time":"2026-12-19T00:41:16.117Z","command":"27.98,11.59","lines":["Going to X = 27.98, Y = 11.59 mm","Absolute half steps X=2129 Y=835","Estimated grid: X = 27.99 mm, Y = 11.58 mm"]}
+{"time":"2026-12-19T00:41:16.245Z","command":"?","lines":["STATE homed=1 x=27.986 y=11.584 servo=40"]}
+{"time":"2026-12-19T00:41:18.066Z","command":"c90 162587384","lines":["Servo at 40 deg","CAP id=162587384 angle=-90 servo=40 hover=43191.06 hoverSd=174.58 touch=43288.24 touchSd=81.65 delta=97.18 frozen=0"]}
+{"time":"2026-12-19T00:41:18.318Z","command":"27.38,12.39","lines":["Going to X = 27.38, Y = 12.39 mm","Absolute half steps X=2086 Y=893","Estimated grid: X = 27.38 mm, Y = 12.39 mm"]}
+{"time":"2026-12-19T00:41:18.454Z","command":"?","lines":["STATE homed=1 x=27.380 y=12.389 servo=40"]}
+{"time":"2026-12-19T00:41:18.702Z","command":"27.98,12.39","lines":["Going to X = 27.98, Y = 12.39 mm","Absolute half steps X=2129 Y=893","Estimated grid: X = 27.99 mm, Y = 12.39 mm"]}
+{"time":"2026-12-19T00:41:18.828Z","command":"?","lines":["STATE homed=1 x=27.986 y=12.389 servo=40"]}
+{"time":"2026-12-19T00:41:20.650Z","command":"c90 162587385","lines":["Servo at 40 deg","CAP id=162587385 angle=-90 servo=40 hover=42465.38 hoverSd=18.04 touch=42683.14 touchSd=22.33 delta=217.76 frozen=0"]}
+{"time":"2026-12-19T00:41:21.002Z","command":"26.58,11.79","lines":["Going to X = 26.58, Y = 11.79 mm","Absolute half steps X=2029 Y=850","Estimated grid: X = 26.58 mm, Y = 11.79 mm"]}
+{"time":"2026-12-19T00:41:21.128Z","command":"?","lines":["STATE homed=1 x=26.577 y=11.792 servo=40"]}
+{"time":"2026-12-19T00:41:21.384Z","command":"27.18,12.39","lines":["Going to X = 27.18, Y = 12.39 mm","Absolute half steps X=2072 Y=893","Estimated grid: X = 27.18 mm, Y = 12.39 mm"]}
+{"time":"2026-12-19T00:41:21.503Z","command":"?","lines":["STATE homed=1 x=27.183 y=12.389 servo=40"]}
+{"time":"2026-12-19T00:41:23.327Z","command":"c90 162587386","lines":["Servo at 40 deg","CAP id=162587386 angle=-90 servo=40 hover=42470.94 hoverSd=15.51 touch=42656.38 touchSd=21.28 delta=185.44 frozen=0"]}
+{"time":"2026-12-19T00:41:24.110Z","command":"26.49,17.50","lines":["Going to X = 26.49, Y = 17.50 mm","Absolute half steps X=2023 Y=1261","Estimated grid: X = 26.49 mm, Y = 17.49 mm"]}
+{"time":"2026-12-19T00:41:24.237Z","command":"?","lines":["STATE homed=1 x=26.493 y=17.494 servo=40"]}
+{"time":"2026-12-19T00:41:24.487Z","command":"27.09,17.50","lines":["Going to X = 27.09, Y = 17.50 mm","Absolute half steps X=2065 Y=1261","Estimated grid: X = 27.08 mm, Y = 17.49 mm"]}
+{"time":"2026-12-19T00:41:24.612Z","command":"?","lines":["STATE homed=1 x=27.085 y=17.494 servo=40"]}
+{"time":"2026-12-19T00:41:26.432Z","command":"c90 162587387","lines":["Servo at 40 deg","CAP id=162587387 angle=-90 servo=40 hover=42484.82 hoverSd=18.13 touch=42683.16 touchSd=15.25 delta=198.34 frozen=0"]}
+{"time":"2026-12-19T00:41:26.685Z","command":"26.49,16.50","lines":["Going to X = 26.49, Y = 16.50 mm","Absolute half steps X=2023 Y=1189","Estimated grid: X = 26.49 mm, Y = 16.50 mm"]}
+{"time":"2026-12-19T00:41:26.813Z","command":"?","lines":["STATE homed=1 x=26.493 y=16.496 servo=40"]}
+{"time":"2026-12-19T00:41:27.056Z","command":"27.09,17.10","lines":["Going to X = 27.09, Y = 17.10 mm","Absolute half steps X=2065 Y=1233","Estimated grid: X = 27.08 mm, Y = 17.11 mm"]}
+{"time":"2026-12-19T00:41:27.188Z","command":"?","lines":["STATE homed=1 x=27.085 y=17.106 servo=40"]}
+{"time":"2026-12-19T00:41:29.014Z","command":"c90 162587388","lines":["Servo at 40 deg","CAP id=162587388 angle=-90 servo=40 hover=42498.20 hoverSd=20.50 touch=42693.58 touchSd=16.18 delta=195.38 frozen=0"]}
+{"time":"2026-12-19T00:41:29.161Z","command":"26.89,16.90","lines":["Going to X = 26.89, Y = 16.90 mm","Absolute half steps X=2051 Y=1218","Estimated grid: X = 26.89 mm, Y = 16.90 mm"]}
+{"time":"2026-12-19T00:41:29.290Z","command":"?","lines":["STATE homed=1 x=26.887 y=16.898 servo=40"]}
+{"time":"2026-12-19T00:41:29.535Z","command":"27.49,17.50","lines":["Going to X = 27.49, Y = 17.50 mm","Absolute half steps X=2094 Y=1261","Estimated grid: X = 27.49 mm, Y = 17.49 mm"]}
+{"time":"2026-12-19T00:41:29.668Z","command":"?","lines":["STATE homed=1 x=27.493 y=17.494 servo=40"]}
+{"time":"2026-12-19T00:41:31.478Z","command":"c90 162587389","lines":["Servo at 40 deg","CAP id=162587389 angle=-90 servo=40 hover=42489.22 hoverSd=17.93 touch=42704.78 touchSd=17.39 delta=215.56 frozen=0"]}
+{"time":"2026-12-19T00:41:31.727Z","command":"26.49,17.30","lines":["Going to X = 26.49, Y = 17.30 mm","Absolute half steps X=2023 Y=1247","Estimated grid: X = 26.49 mm, Y = 17.30 mm"]}
+{"time":"2026-12-19T00:41:31.854Z","command":"?","lines":["STATE homed=1 x=26.493 y=17.300 servo=40"]}
+{"time":"2026-12-19T00:41:32.103Z","command":"27.09,17.90","lines":["Going to X = 27.09, Y = 17.90 mm","Absolute half steps X=2065 Y=1290","Estimated grid: X = 27.08 mm, Y = 17.90 mm"]}
+{"time":"2026-12-19T00:41:32.224Z","command":"?","lines":["STATE homed=1 x=27.085 y=17.897 servo=40"]}
+{"time":"2026-12-19T00:41:34.039Z","command":"c90 162587390","lines":["Servo at 40 deg","CAP id=162587390 angle=-90 servo=40 hover=42482.86 hoverSd=18.31 touch=42687.50 touchSd=18.16 delta=204.64 frozen=0"]}
+{"time":"2026-12-19T00:41:34.285Z","command":"26.09,16.90","lines":["Going to X = 26.09, Y = 16.90 mm","Absolute half steps X=1994 Y=1218","Estimated grid: X = 26.08 mm, Y = 16.90 mm"]}
+{"time":"2026-12-19T00:41:34.416Z","command":"?","lines":["STATE homed=1 x=26.085 y=16.898 servo=40"]}
+{"time":"2026-12-19T00:41:34.670Z","command":"26.69,17.50","lines":["Going to X = 26.69, Y = 17.50 mm","Absolute half steps X=2037 Y=1261","Estimated grid: X = 26.69 mm, Y = 17.49 mm"]}
+{"time":"2026-12-19T00:41:34.797Z","command":"?","lines":["STATE homed=1 x=26.690 y=17.494 servo=40"]}
+{"time":"2026-12-19T00:41:36.603Z","command":"c90 162587391","lines":["Servo at 40 deg","CAP id=162587391 angle=-90 servo=40 hover=42491.28 hoverSd=15.18 touch=42697.58 touchSd=15.74 delta=206.30 frozen=0"]}
+{"time":"2026-12-19T00:41:36.855Z","command":"26.09,16.50","lines":["Going to X = 26.09, Y = 16.50 mm","Absolute half steps X=1994 Y=1189","Estimated grid: X = 26.08 mm, Y = 16.50 mm"]}
+{"time":"2026-12-19T00:41:36.986Z","command":"?","lines":["STATE homed=1 x=26.085 y=16.496 servo=40"]}
+{"time":"2026-12-19T00:41:37.234Z","command":"26.69,17.10","lines":["Going to X = 26.69, Y = 17.10 mm","Absolute half steps X=2037 Y=1233","Estimated grid: X = 26.69 mm, Y = 17.11 mm"]}
+{"time":"2026-12-19T00:41:37.357Z","command":"?","lines":["STATE homed=1 x=26.690 y=17.106 servo=40"]}
+{"time":"2026-12-19T00:41:39.176Z","command":"c90 162587392","lines":["Servo at 40 deg","CAP id=162587392 angle=-90 servo=40 hover=42497.28 hoverSd=15.42 touch=42702.90 touchSd=16.58 delta=205.62 frozen=0"]}
+{"time":"2026-12-19T00:41:39.412Z","command":"27.49,16.50","lines":["Going to X = 27.49, Y = 16.50 mm","Absolute half steps X=2094 Y=1189","Estimated grid: X = 27.49 mm, Y = 16.50 mm"]}
+{"time":"2026-12-19T00:41:39.530Z","command":"?","lines":["STATE homed=1 x=27.493 y=16.496 servo=40"]}
+{"time":"2026-12-19T00:41:39.776Z","command":"27.49,17.10","lines":["Going to X = 27.49, Y = 17.10 mm","Absolute half steps X=2094 Y=1233","Estimated grid: X = 27.49 mm, Y = 17.11 mm"]}
+{"time":"2026-12-19T00:41:39.899Z","command":"?","lines":["STATE homed=1 x=27.493 y=17.106 servo=40"]}
+{"time":"2026-12-19T00:41:41.726Z","command":"c90 162587393","lines":["Servo at 40 deg","CAP id=162587393 angle=-90 servo=40 hover=42496.98 hoverSd=14.58 touch=42706.24 touchSd=18.73 delta=209.26 frozen=0"]}
+{"time":"2026-12-19T00:41:41.958Z","command":"26.89,17.90","lines":["Going to X = 26.89, Y = 17.90 mm","Absolute half steps X=2051 Y=1290","Estimated grid: X = 26.89 mm, Y = 17.90 mm"]}
+{"time":"2026-12-19T00:41:42.077Z","command":"?","lines":["STATE homed=1 x=26.887 y=17.897 servo=40"]}
+{"time":"2026-12-19T00:41:42.299Z","command":"27.49,17.90","lines":["Going to X = 27.49, Y = 17.90 mm","Absolute half steps X=2094 Y=1290","Estimated grid: X = 27.49 mm, Y = 17.90 mm"]}
+{"time":"2026-12-19T00:41:42.418Z","command":"?","lines":["STATE homed=1 x=27.493 y=17.897 servo=40"]}
+{"time":"2026-12-19T00:41:44.149Z","command":"c90 162587394","lines":["Servo at 40 deg","CAP id=162587394 angle=-90 servo=40 hover=42496.18 hoverSd=17.19 touch=42731.08 touchSd=15.48 delta=234.90 frozen=0"]}
+{"time":"2026-12-19T00:41:44.485Z","command":"26.09,17.30","lines":["Going to X = 26.09, Y = 17.30 mm","Absolute half steps X=1994 Y=1247","Estimated grid: X = 26.08 mm, Y = 17.30 mm"]}
+{"time":"2026-12-19T00:41:44.620Z","command":"?","lines":["STATE homed=1 x=26.085 y=17.300 servo=40"]}
+{"time":"2026-12-19T00:41:44.850Z","command":"26.69,17.90","lines":["Going to X = 26.69, Y = 17.90 mm","Absolute half steps X=2037 Y=1290","Estimated grid: X = 26.69 mm, Y = 17.90 mm"]}
+{"time":"2026-12-19T00:41:44.974Z","command":"?","lines":["STATE homed=1 x=26.690 y=17.897 servo=40"]}
+{"time":"2026-12-19T00:41:46.796Z","command":"c90 162587395","lines":["Servo at 40 deg","CAP id=162587395 angle=-90 servo=40 hover=42500.88 hoverSd=20.08 touch=42735.12 touchSd=17.56 delta=234.24 frozen=0"]}
+{"time":"2026-12-19T00:41:47.143Z","command":"26.49,16.10","lines":["Going to X = 26.49, Y = 16.10 mm","Absolute half steps X=2023 Y=1160","Estimated grid: X = 26.49 mm, Y = 16.09 mm"]}
+{"time":"2026-12-19T00:41:47.270Z","command":"?","lines":["STATE homed=1 x=26.493 y=16.093 servo=40"]}
+{"time":"2026-12-19T00:41:47.511Z","command":"27.09,16.70","lines":["Going to X = 27.09, Y = 16.70 mm","Absolute half steps X=2065 Y=1204","Estimated grid: X = 27.08 mm, Y = 16.70 mm"]}
+{"time":"2026-12-19T00:41:47.644Z","command":"?","lines":["STATE homed=1 x=27.085 y=16.704 servo=40"]}
+{"time":"2026-12-19T00:41:49.478Z","command":"c90 162587396","lines":["Servo at 40 deg","CAP id=162587396 angle=-90 servo=40 hover=42524.02 hoverSd=16.67 touch=42760.92 touchSd=20.34 delta=236.90 frozen=0"]}
+{"time":"2026-12-19T00:41:49.729Z","command":"27.89,17.50","lines":["Going to X = 27.89, Y = 17.50 mm","Absolute half steps X=2122 Y=1261","Estimated grid: X = 27.89 mm, Y = 17.49 mm"]}
+{"time":"2026-12-19T00:41:49.860Z","command":"?","lines":["STATE homed=1 x=27.887 y=17.494 servo=40"]}
+{"time":"2026-12-19T00:41:51.680Z","command":"c90 162587397","lines":["Servo at 40 deg","CAP id=162587397 angle=-90 servo=40 hover=42502.40 hoverSd=17.04 touch=42732.86 touchSd=23.90 delta=230.46 frozen=0"]}

@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Optical alignment · Tester Controller</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f1;color:#162b27;font:15px/1.5 "Segoe UI",system-ui,sans-serif}
+header{background:#103d35;color:white;display:flex;justify-content:space-between;align-items:center;padding:16px 4vw;gap:14px;flex-wrap:wrap}
+h1,h2,p{margin:0}h1{font-size:22px;letter-spacing:-.6px}h2{font-size:17px;letter-spacing:-.3px}
+main{max-width:1520px;margin:25px auto;padding:0 3vw;display:grid;grid-template-columns:minmax(0,1fr) 320px;gap:22px;align-items:start}
+section,aside{background:white;border:1px solid #d5ded9;border-radius:12px;overflow:hidden}
+aside{padding:18px;display:grid;gap:12px}hr{border:0;border-top:1px solid #e1e7e4;margin:3px 0}
+nav,footer,.actions{display:flex;align-items:center;gap:10px;flex-wrap:wrap}nav,footer{padding:14px 18px}
+nav strong{margin-right:auto}button,.file,select{font:inherit;padding:7px 12px;background:white;border:1px solid #becdc5;color:#173a30;border-radius:7px;cursor:pointer;font-weight:600;font-size:14px}
+.file{background:#bdf0c7;border-color:#bdf0c7}button:disabled{opacity:.5;cursor:default}button:hover:enabled,.file:hover{border-color:#069869}select{width:100%}
+.small,small,footer{color:#50665e;font-size:13px}#stage{background:#132924;text-align:center;min-height:240px;display:grid;align-items:center;color:#fff}
+canvas,video{width:100%;display:block}#photo{cursor:crosshair;touch-action:manipulation}#map{background:#eff5f1;border-radius:8px}
+[hidden]{display:none!important}.tag{letter-spacing:1.2px;font-size:11px;text-transform:uppercase;font-weight:700}
+#hint{padding:12px 18px;background:#eff9f3}#info{font-weight:600}#tip{color:#7b4007}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid #e1e7e4;gap:8px;padding:18px}
+.stats b{display:block;font-size:clamp(18px,2vw,27px);font-variant-numeric:tabular-nums}
+@media(max-width:850px){main{grid-template-columns:1fr;margin-top:12px;gap:12px}#map{max-width:300px}header{padding:12px}nav,footer,.stats{padding:10px}}
+</style>
+<header><div><div class="tag">Tester Controller · 100 × 70 mm · Top</div><h1>Optical alignment</h1></div>
+<div class="actions"><label class="file">Open photo<input id="file" type="file" accept="image/*" hidden></label>
+<button id="cam">Use camera</button><button id="freeze" hidden>Capture frame</button><button id="cancel" hidden>Close camera</button></div></header>
+<main><div><section>
+<nav><strong id="title">Board view</strong><button id="fit" disabled>Zoom to PCB</button><button id="overlay">Hide overlay</button></nav>
+<div id="stage"><p id="empty">Choose a photo or capture a camera frame.</p><video id="video" playsinline muted hidden></video><canvas id="photo" hidden></canvas></div>
+<p id="hint" role="status">Keep the motor supply off. This page has no machine controls.</p>
+<footer><span><i class="dot" style="background:#e6a528"></i>Alignment points</span><span><i class="dot" style="background:#179b70"></i>U1 checks</span><span><i class="dot" style="background:#588bdd"></i>Projected pads</span><span><i class="dot" style="background:#e83283"></i>Target</span></footer>
+<div class="stats"><div><small>U1 matches</small><b id="matches">—</b></div><div><small>Median error</small><b id="median">—</b></div><div><small>Largest error</small><b id="worst">—</b></div></div>
+</section>
+<p class="small" style="padding:12px">Errors compare the projected Gerber centres with bright pad centres in this frame. The 28 U1 pads are independent of the five alignment points. The overlay shows expected pad positions, even behind the arm. It cannot verify electrical contact.</p>
+</div>
+<aside>
+<h2>1 &nbsp; Align the board</h2>
+<p class="small">Orient USB left and the motor connectors at the bottom. Click the five marked pad centres in order. Use the numbered map below.</p>
+<canvas id="map" width="560" height="400"></canvas>
+<div id="info">Waiting for an image</div>
+<div class="actions"><button id="undo" disabled>Undo</button><button id="reset" disabled>Start over</button></div>
+<label class="small">Brightness threshold <output id="level">85</output><br><input style="width:100%" id="threshold" type="range" min="40" max="205" value="85"></label>
+<hr><h2>2 &nbsp; Check the landing</h2>
+<select id="pad" aria-label="Target pad"></select>
+<p class="small">Select a target. Click the actual tip at board height only if clearly visible. A raised tip or a marker above the PCB gives a misleading offset.</p>
+<p id="tip">No tip marked</p>
+<button id="clear" disabled>Clear tip mark</button>
+<hr><p class="small">Local processing only. Each frame needs its own alignment because the bed moves. The camera button uses a camera available to this browser.</p>
+</aside></main>
+<script>
+const pads=[{"key": "J7 pin 1", "net": "/HAND", "x": 53.5, "y": 5}, {"key": "J7 pin 2", "net": "/HAND", "x": 56.04, "y": 5}, {"key": "J6 pin 1", "net": "/PROBE", "x": 60.94, "y": 5}, {"key": "J6 pin 2", "net": "/PROBE", "x": 63.48, "y": 5}, {"key": "J8 pin 1", "net": "GND", "x": 67.5, "y": 5}, {"key": "J8 pin 2", "net": "GND", "x": 70.04, "y": 5}, {"key": "J9 pin 1", "net": "/X_LIMIT", "x": 74.5, "y": 5}, {"key": "J9 pin 2", "net": "GND", "x": 77.04, "y": 5}, {"key": "J10 pin 1", "net": "/Y_LIMIT", "x": 81.5, "y": 5}, {"key": "J10 pin 2", "net": "GND", "x": 84.04, "y": 5}, {"key": "R2 pin 1", "net": "+3V3", "x": 72, "y": 13.5}, {"key": "R2 pin 2", "net": "/X_LIMIT", "x": 82.16, "y": 13.5}, {"key": "R3 pin 1", "net": "+3V3", "x": 72, "y": 19}, {"key": "R3 pin 2", "net": "/Y_LIMIT", "x": 82.16, "y": 19}, {"key": "R4 pin 2", "net": "/PROBE", "x": 60.94, "y": 19.84}, {"key": "R1 pin 1", "net": "+3V3", "x": 46, "y": 25}, {"key": "R1 pin 2", "net": "/HAND", "x": 56.16, "y": 25}, {"key": "C1 pin 1", "net": "+5V", "x": 23, "y": 28.5}, {"key": "C1 pin 2", "net": "GND", "x": 28, "y": 28.5}, {"key": "R4 pin 1", "net": "/PROBE_IO", "x": 60.94, "y": 30}, {"key": "J2 pin 2", "net": "GND", "x": 8.5, "y": 31.5}, {"key": "J2 pin 1", "net": "+5V", "x": 13.5, "y": 31.5}, {"key": "J5 pin 1", "net": "GND", "x": 95, "y": 34}, {"key": "U1 pin 17", "net": "Net 1", "x": 38.08, "y": 35.838}, {"key": "U1 pin 18", "net": "Net 2", "x": 40.62, "y": 35.838}, {"key": "U1 pin 19", "net": "Net 3", "x": 43.16, "y": 35.838}, {"key": "U1 pin 20", "net": "/MY_IN2", "x": 45.7, "y": 35.838}, {"key": "U1 pin 21", "net": "/MY_IN1", "x": 48.24, "y": 35.838}, {"key": "U1 pin 22", "net": "/SERVO", "x": 50.78, "y": 35.838}, {"key": "U1 pin 23", "net": "/Y_LIMIT", "x": 53.32, "y": 35.838}, {"key": "U1 pin 24", "net": "/X_LIMIT", "x": 55.86, "y": 35.838}, {"key": "U1 pin 25", "net": "/HAND", "x": 58.4, "y": 35.838}, {"key": "U1 pin 26", "net": "/PROBE_IO", "x": 60.94, "y": 35.838}, {"key": "U1 pin 27", "net": "Net 4", "x": 63.48, "y": 35.838}, {"key": "U1 pin 28", "net": "Net 5", "x": 66.02, "y": 35.838}, {"key": "C2 pin 1", "net": "+5V", "x": 84, "y": 36}, {"key": "C2 pin 2", "net": "GND", "x": 89, "y": 36}, {"key": "J5 pin 2", "net": "+5V", "x": 95, "y": 36.54}, {"key": "J5 pin 3", "net": "/SERVO", "x": 95, "y": 39.08}, {"key": "C5 pin 1", "net": "+5V", "x": 92, "y": 44.2}, {"key": "C5 pin 2", "net": "GND", "x": 97, "y": 44.2}, {"key": "U1 pin 1", "net": "Net 6", "x": 27.941, "y": 56.168}, {"key": "U1 pin 2", "net": "+3V3", "x": 30.481, "y": 56.168}, {"key": "U1 pin 3", "net": "+3V3", "x": 33.021, "y": 56.168}, {"key": "U1 pin 4", "net": "GND", "x": 35.561, "y": 56.168}, {"key": "U1 pin 5", "net": "/MX_IN1", "x": 38.101, "y": 56.168}, {"key": "U1 pin 6", "net": "/MX_IN2", "x": 40.641, "y": 56.168}, {"key": "U1 pin 7", "net": "/MX_IN3", "x": 43.181, "y": 56.168}, {"key": "U1 pin 8", "net": "/MX_IN4", "x": 45.721, "y": 56.168}, {"key": "U1 pin 9", "net": "/MY_IN3", "x": 48.261, "y": 56.168}, {"key": "U1 pin 10", "net": "/MY_IN4", "x": 50.801, "y": 56.168}, {"key": "U1 pin 11", "net": "Net 7", "x": 53.341, "y": 56.168}, {"key": "U1 pin 12", "net": "Net 8", "x": 55.881, "y": 56.168}, {"key": "U1 pin 13", "net": "Net 9", "x": 58.421, "y": 56.168}, {"key": "U1 pin 14", "net": "Net 10", "x": 60.961, "y": 56.168}, {"key": "U1 pin 15", "net": "Net 11", "x": 63.501, "y": 56.168}, {"key": "U1 pin 16", "net": "GND", "x": 66.041, "y": 56.168}, {"key": "C4 pin 2", "net": "GND", "x": 88.6, "y": 57.6}, {"key": "C4 pin 1", "net": "+5V", "x": 88.6, "y": 62.6}, {"key": "J3 pin 1", "net": "/MX_IN1", "x": 11.5, "y": 64.2}, {"key": "J3 pin 2", "net": "/MX_IN2", "x": 14.04, "y": 64.2}, {"key": "J3 pin 3", "net": "/MX_IN3", "x": 16.58, "y": 64.2}, {"key": "J3 pin 4", "net": "/MX_IN4", "x": 19.12, "y": 64.2}, {"key": "J3 pin 5", "net": "GND", "x": 21.66, "y": 64.2}, {"key": "J3 pin 6", "net": "+5V", "x": 24.2, "y": 64.2}, {"key": "C3 pin 1", "net": "+5V", "x": 28.2, "y": 64.2}, {"key": "C3 pin 2", "net": "GND", "x": 33.2, "y": 64.2}, {"key": "J4 pin 1", "net": "/MY_IN1", "x": 72, "y": 64.2}, {"key": "J4 pin 2", "net": "/MY_IN2", "x": 74.54, "y": 64.2}, {"key": "J4 pin 3", "net": "/MY_IN3", "x": 77.08, "y": 64.2}, {"key": "J4 pin 4", "net": "/MY_IN4", "x": 79.62, "y": 64.2}, {"key": "J4 pin 5", "net": "GND", "x": 82.16, "y": 64.2}, {"key": "J4 pin 6", "net": "+5V", "x": 84.7, "y": 64.2}], example=null;
+const $=id=>document.getElementById(id);
+const anchors=['J7 pin 1','J5 pin 1','J4 pin 6','J3 pin 1','J2 pin 2'].map(k=>pads.find(p=>p.key===k));
+const src=document.createElement('canvas'), img=src.getContext('2d',{willReadFrequently:true}), cv=$('photo'), ctx=cv.getContext('2d');
+const xy=p=>[p.x,p.y], dist=(a,b)=>Math.hypot(a[0]-b[0],a[1]-b[1]);
+let marks=[], H=null, checks=[], tip=null, zoom=false, show=true, crop, stream, loaded=false;
+const target=()=>pads[+$('pad').value];
+pads.forEach((p,i)=>$('pad').add(new Option(p.key+' · '+p.net,i)));
+$('pad').value=pads.findIndex(p=>p.key==='J9 pin 1');
+// Least squares planar projective fit. Normalise board and frame coordinates
+// before solving the eight independent coefficients by pivoted elimination.
+function solve(A,b){
+  const n=b.length, E=A.map((r,i)=>r.concat(b[i]));
+  for(let i=0;i<n;i++){
+    let k=i;
+    for(let j=i+1;j<n;j++)if(Math.abs(E[j][i])>Math.abs(E[k][i]))k=j;
+    [E[i],E[k]]=[E[k],E[i]];
+    const d=E[i][i]; if(Math.abs(d)<1e-10)throw Error('Alignment points overlap.');
+    E[i]=E[i].map(v=>v/d);
+    for(let j=0;j<n;j++)if(i!==j){const m=E[j][i];E[j]=E[j].map((v,k)=>v-m*E[i][k]);}
+  }
+  return E.map(r=>r[n]);
+}
+function homography(a,b){
+ const A=[],B=[];
+ a.forEach(([u,v],i)=>{
+   const x=(u-50)/50,y=(v-35)/50,X=b[i][0]/src.width,Y=b[i][1]/src.width;
+   A.push([x,y,1,0,0,0,-x*X,-y*X],[0,0,0,x,y,1,-x*Y,-y*Y]);B.push(X,Y);
+ });
+ const T=A[0].map((_,i)=>A.map(row=>row[i]));
+ const dot=(u,v)=>u.reduce((s,x,i)=>s+x*v[i],0);
+ const [g,h,c,d,e,f,j,k]=solve(T.map(u=>T.map(v=>dot(u,v))),T.map(u=>dot(u,B)));
+ return {
+  image([u,v]){const x=(u-50)/50,y=(v-35)/50,w=src.width/(j*x+k*y+1);return [(g*x+h*y+c)*w,(d*x+e*y+f)*w]},
+  board([x,y]){const X=x/src.width,Y=y/src.width,[u,v]=solve([[g-X*j,h-X*k],[d-Y*j,e-Y*k]],[X-c,Y-f]);return [50*u+50,50*v+35]}
+ };
+}
+// Find a compact bright connected component. Reject blobs cut by the
+// search window so that long silkscreen lines do not become pad centres.
+function nearest([x,y],scale,reach){
+ const r=Math.ceil(Math.min(120,Math.max(12,scale*3.3))),n=2*r+1,l=Math.round(x)-r,t=Math.round(y)-r;
+ const pixels=img.getImageData(l,t,n,n).data, seen=new Uint8Array(n*n), cut=+$('threshold').value;
+ let best=null,gap=reach;
+ for(let i=0;i<n*n;i++){
+  if(seen[i]||pixels[4*i]<=cut)continue;
+  let queue=[i],sumX=0,sumY=0,border=false;
+  seen[i]=1;
+  for(let q=0;q<queue.length;q++){
+   const s=queue[q],a=s%n,b=Math.floor(s/n);
+   sumX+=a;sumY+=b;
+   if(!a||!b||a===n-1||b===n-1)border=true;
+   for(let v=Math.max(0,b-1);v<=Math.min(b+1,n-1);v++)for(let u=Math.max(0,a-1);u<=Math.min(a+1,n-1);u++){
+    const o=v*n+u;if(!seen[o]&&pixels[4*o]>cut){seen[o]=1;queue.push(o)}
+   }
+  }
+  const count=queue.length;
+  if(border||count<Math.max(5,scale*scale*.2)||count>scale*scale*6.5)continue;
+  const point=[l+sumX/count,t+sumY/count],err=dist(point,[x,y]);
+  if(err<gap){gap=err;best=point}
+ }
+ return best;
+}
+function calibrate(){
+ H=null;checks=[];tip=null;zoom=false;
+ if(marks.length<5){draw();return}
+ try {
+  const a=anchors.map(xy),rough=homography(a,marks), scale=dist(marks[2],marks[3])/73.2;
+  if(scale<2||scale>src.width/60)throw Error('Board too small or points out of order.');
+  const centres=marks.map(p=>nearest(p,scale,.95*scale));
+  if(centres.some(p=>!p))throw Error('Check point '+(centres.findIndex(p=>!p)+1)+' or adjust the threshold.');
+  const fit=homography(a,centres);
+  if(a.some((p,i)=>dist(fit.board(centres[i]),p)>.7 ||dist(rough.board(marks[i]),p)>1.6))
+    throw Error('Alignment points disagree. Verify the numbered pins.');
+  const corners=[[0,0],[100,0],[100,70],[0,70]].map(fit.image);
+  if(corners.some(([x,y])=>!(x>=0&&y>=0&&x<src.width&&y<src.height)) || corners[0][0]>=corners[1][0] || corners[0][1]>=corners[3][1])
+    throw Error('Keep all corners in frame and check board orientation.');
+  for(const p of pads.filter(p=>p.key.startsWith('U1 '))){
+   const hit=nearest(fit.image(xy(p)),scale,scale*1.1);
+   if(!hit||checks.some(c=>dist(c.hit,hit)<1))continue;
+   checks.push({p,hit,err:dist(fit.board(hit),xy(p))});
+  }
+  H=fit;zoom=true;draw();
+ }catch(err){H=null;checks=[];draw();$('hint').textContent=err.message}
+}
+function ring(c,[x,y],r,color,width=2){
+ c.beginPath();c.arc(x,y,r,0,Math.PI*2);c.lineWidth=width;c.strokeStyle=color;c.stroke();
+}
+function number(c,[x,y],i,size){
+ c.fillStyle=i===marks.length?'#ed3782':'#ffc24a';c.beginPath();c.arc(x,y,size,0,Math.PI*2);c.fill();
+ c.font='bold '+Math.round(size*1.25)+'px system-ui';c.textAlign='center';c.textBaseline='middle';c.fillStyle='#142a22';c.fillText(i+1,x,y);
+}
+function draw(){
+ const guide=$('map').getContext('2d'), pos=p=>[30+p.x*5,25+p.y*5];
+ guide.clearRect(0,0,560,400);guide.fillStyle='#165748';guide.fillRect(30,25,500,350);
+ guide.fillStyle='#95b6a9';
+ for(const p of pads){const [x,y]=pos(p);guide.fillRect(x-3,y-3,6,6)}
+ anchors.forEach((p,i)=>number(guide,pos(p),i,15));
+ if(H)ring(guide,pos(target()),12,'#ff5399',5);
+ if(!loaded)return;
+ $('fit').disabled=!H;$('fit').textContent=zoom?'Full frame':'Zoom to PCB';
+ $('reset').disabled=$('undo').disabled=!marks.length;
+ $('clear').disabled=!tip;
+ $('info').textContent=marks.length<5?'Next · '+(marks.length+1)+' of 5 · '+anchors[marks.length].key:H?'Five alignment points fitted':'Review alignment';
+ $('matches').textContent=H?checks.length+' / 28':'—';
+ const e=checks.map(c=>c.err).sort((a,b)=>a-b);
+ $('median').textContent=e.length?((e[Math.floor((e.length-1)/2)]+e[Math.floor(e.length/2)])/2).toFixed(2)+' mm':'—';
+ $('worst').textContent=e.length?e.at(-1).toFixed(2)+' mm':'—';
+ $('hint').textContent=!H?'Select the numbered pad centres in the photo.':e.length<24||e.at(-1)>.35?'Check alignment and focus. Do not rely on this frame.':'Inspect the green circles against both U1 rows. Pink marks the selected target.';
+ $('tip').textContent='No tip marked';
+ crop=[0,0,src.width,src.height];
+ if(H&&zoom){
+   const c=[[0,0],[100,0],[100,70],[0,70]].map(H.image),xs=c.map(p=>p[0]),ys=c.map(p=>p[1]);
+   const m=(Math.max(...xs)-Math.min(...xs))*.08,x=Math.max(0,Math.min(...xs)-m),y=Math.max(0,Math.min(...ys)-m);
+   crop=[x,y,Math.min(src.width,Math.max(...xs)+m)-x,Math.min(src.height,Math.max(...ys)+m)-y];
+ }
+ const [l,t,w,h]=crop;
+ cv.width=1600;cv.height=Math.round(1600*h/w);
+ const view=([x,y])=>[(x-l+.5)*cv.width/w,(y-t+.5)*cv.height/h];
+ ctx.drawImage(src,l,t,w,h,0,0,cv.width,cv.height);
+ if(!show)return;
+ if(!H){marks.forEach((p,i)=>number(ctx,view(p),i,13));return}
+ const point=p=>view(H.image(xy(p)));
+ ctx.strokeStyle='#ffdc85';ctx.lineWidth=2;ctx.beginPath();
+ for(const p of [[0,0],[100,0],[100,70],[0,70]])ctx.lineTo(...view(H.image(p)));
+ ctx.closePath();ctx.stroke();
+ for(const p of pads)ring(ctx,point(p),zoom?9:4,'#84bbff',2);
+ for(const c of checks)ring(ctx,point(c.p),zoom?10:5,c.err>.35?'#ff7954':'#6cffb0',3);
+ anchors.forEach((p,i)=>{const [x,y]=point(p);ring(ctx,[x,y],zoom?14:7,'#ffc24a',3);if(zoom)number(ctx,[x,y+(i===2||i===3?37:-36)],i,14)});
+ ring(ctx,point(target()),zoom?19:10,'#ff3984',5);
+ if(tip){
+   ring(ctx,view(tip),8,'white',3);
+   const [x,y]=H.board(tip),p=target(),dx=x-p.x,dy=y-p.y;
+   $('tip').textContent='Marked point relative to target · '+Math.abs(dx).toFixed(2)+' mm '+(dx<0?'left':'right')+', '+Math.abs(dy).toFixed(2)+' mm '+(dy<0?'up':'down')+'. Distance '+Math.hypot(dx,dy).toFixed(2)+' mm. Image estimate only.';
+ }
+}
+cv.onclick=e=>{
+ const b=cv.getBoundingClientRect();
+ const p=[crop[0]+(e.clientX-b.left)*crop[2]/b.width-.5,crop[1]+(e.clientY-b.top)*crop[3]/b.height-.5];
+ if(!show)return;
+ if(H && (checks.length<24 || checks.some(c=>c.err>.35))){$('hint').textContent='Tip estimate disabled. Improve focus or repeat alignment first.';return}
+ if(H){tip=p;draw()}else if(marks.length<5){marks.push(p);calibrate()}
+};
+$('pad').onchange=()=>{tip=null;draw()};
+$('undo').onclick=()=>{marks.pop();calibrate()};
+$('reset').onclick=()=>{marks=[];show=true;$('overlay').textContent='Hide overlay';calibrate()};
+$('threshold').oninput=()=>{$('level').value=$('threshold').value;calibrate()};
+$('fit').onclick=()=>{zoom=!zoom;draw()};
+$('overlay').onclick=()=>{show=!show;$('overlay').textContent=show?'Hide overlay':'Show overlay';draw()};
+$('clear').onclick=()=>{tip=null;draw()};
+function closeCamera(){
+ stream?.getTracks().forEach(t=>t.stop());stream=null;$('video').srcObject=null;
+ $('video').hidden=$('cancel').hidden=$('freeze').hidden=true;$('cam').hidden=false;
+ cv.hidden=!loaded;$('empty').hidden=loaded;
+}
+function frame(input,w,h,title,points=[]){
+ const ratio=Math.min(1,2800/Math.max(w,h));
+ src.width=Math.round(w*ratio);src.height=Math.round(h*ratio);
+ img.drawImage(input,0,0,src.width,src.height);
+ $('title').textContent=title;marks=points;loaded=true;show=true;$('threshold').value=$('level').value=85;
+ $('overlay').textContent='Hide overlay';closeCamera();calibrate();
+}
+async function openImage(url,title,points){
+ const im=new Image();im.src=url;
+ try{await im.decode();frame(im,im.naturalWidth,im.naturalHeight,title,points)}
+ catch{$('hint').textContent='Cannot open this photo. Try PNG or JPEG.'}
+ finally{if(url.startsWith('blob:'))URL.revokeObjectURL(url)}
+}
+$('file').onchange=e=>{const f=e.target.files[0];if(f)openImage(URL.createObjectURL(f),'Photo · '+f.name);e.target.value=''};
+$('cam').onclick=async()=>{
+ try{
+  stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920},height:{ideal:1080}},audio:false});
+  $('video').srcObject=stream;await $('video').play();
+  cv.hidden=$('empty').hidden=$('cam').hidden=true;$('video').hidden=$('freeze').hidden=$('cancel').hidden=false;
+ }catch{closeCamera();$('hint').textContent='Camera unavailable. Use Open photo or a browser with camera permission.'}
+};
+$('freeze').onclick=()=>{const v=$('video');if(v.videoWidth)frame(v,v.videoWidth,v.videoHeight,'Captured frame')};
+$('cancel').onclick=closeCamera;
+window.addEventListener('pagehide',closeCamera);
+draw();
+if(example)openImage(example,'Photo 2 · five anchors',[[941,255],[1140,358],[1112,482],[756,484],[744,352]]);
+</script></html>

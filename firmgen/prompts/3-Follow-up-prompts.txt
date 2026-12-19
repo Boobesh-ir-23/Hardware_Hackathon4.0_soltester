@@ -1,0 +1,26 @@
+Paste ONE at a time, only after the firmware builds and passes its own checks.
+
+--- A. Review before flashing ---
+Before flashing, check your code against my specification and answer each line with yes or no and the file and line:
+pins exactly as in section 3; motor pins LOW first at boot; ! works in the middle of a move; stop flag is cleared when the line is received and not when it starts; lift() works after a stop; MOVE, TOUCH and LOWER refuse before HOME; raw touch value used and not filtered; ESP_LOG is off; all 15 settings in HELLO. Fix every "no".
+
+--- B. Home switches (USB only, 5 V off) ---
+Send HELLO once per second for 30 seconds and show me only the "limits" values. I will press X, then Y. Expected: 0 when free, 1 when pressed. Do not move anything.
+
+--- C. Motors (5 V on, motors NOT touching the racks) ---
+Run TEST X. Wait for me to say OK. Then run TEST Y. Each motor must turn once forward and once back.
+
+--- D. Servo (arm removed) ---
+Run TEST Z. The servo must turn 15 degrees and come back.
+
+--- E. If the web page says "The board did not answer" ---
+The web page opens the USB Serial/JTAG port at 115200 and sends "1 HELLO\n". It needs one complete JSON line with "id":1, "ok":true and "device":"pcb-tester" within 1.5 seconds. Find why this fails. Check: output goes to USB Serial/JTAG and not UART0, the TX buffer is large enough, the line is not cut, nothing else is printed inside the line. Change nothing else.
+
+--- F. If the touch reading is always the same number ---
+The raw touch reading is frozen. Check that the touch sensor scans continuously, that the raw value is read and not the benchmark or filtered value, and that after RESIST the GPIO1 pin is given back to the touch sensor and fully set up again. Change only the sensor file.
+
+--- G. If a motor shakes but does not turn ---
+The motor vibrates but does not turn. Check the half-step table and the order IN1, IN2, IN3, IN4 = GPIO13, 14, 15, 16 for X and GPIO9, 10, 17, 18 for Y. Check that step timing uses microseconds and not vTaskDelay. Change only the motor file.
+
+--- H. For any other fault ---
+This command was sent: <paste>. This was the reply: <paste>. The specification says: <paste that part>. Find the cause, change only what is needed, and keep every pin, command and reply the same.

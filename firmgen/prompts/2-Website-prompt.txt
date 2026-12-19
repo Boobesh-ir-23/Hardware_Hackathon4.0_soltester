@@ -1,0 +1,60 @@
+Build a web page that controls my bare-PCB tester. It runs on a laptop in Chrome or Edge, with no internet, no login and no server logic. Use plain HTML, CSS and JavaScript modules, served from localhost by a small Python script. Canvas draws the board. The only library allowed is fflate (to open zip files), stored locally. If you cannot build web pages, say so now and do not change the firmware.
+
+The machine is an ESP32-S3 on USB. Its firmware already exists and must not be changed.
+
+1. WHAT THE USER DOES (five steps, one open at a time)
+ 1 Choose the board: drop the Gerber zip, choose which side faces up (top or bottom).
+ 2 Place it: the board goes in the back right corner of the machine. Largest board is 100 x 100 mm.
+ 3 Line up the probe on two pads.
+ 4 Test: the machine touches every pad by itself, with progress and live position shown.
+ 5 Result: Good, Bad or Needs a check, with every fault explained in plain words and circled on the board picture.
+Always show: connection state, Connect button, and a red Stop button that works at any time (also the Escape key).
+
+2. TALKING TO THE MACHINE (Web Serial API, 115200, USB vendor ID 0x303A)
+- Send "<id> <COMMAND> [values]\n". Each command gets one JSON line with the same id: {"id":3,"ok":true,...} or {"id":3,"ok":false,"error":"text"}. Send the next command only after the reply.
+- Ignore any line that does not start with "{". Events {"ev":"pos","x":..,"y":..,"z":..,"homed":..} update the live position.
+- Stop = send the single character "!" with no newline. The machine must then HOME again before moving.
+- On connecting send HELLO (try 3 times, 1.5 s each). It must answer device "pcb-tester".
+- Commands: HOME (allow 120 s). MOVE x y (mm, 0 to 100). TOUCH replies contact, hover, hoverSd, touch, touchSd, z. LOWER, RAISE. RESIST replies ohm, where -1 = not connected. SET name value, then SAVE.
+- Pad reading = touch - hover.
+- Handle: wrong browser, port busy, cable pulled out, no answer.
+
+3. READING THE GERBER FILES (in the browser)
+- Open the zip. Find copper, solder mask, outline, silkscreen and drill files from the X2 FileFunction attribute first, then from the file name (KiCad, Altium and Eagle names).
+- Gerber RS-274X: format line, mm and inch, apertures C R O P, aperture macros, regions (G36/G37), arcs, clear polarity, step and repeat, X2 net and pin names. Excellon: mm and inch, leading/trailing zeros, slots, plated and non-plated.
+- Draw each copper layer as pixels, 25 pixels per mm. Connected pixels = one piece of copper. Plated holes join layers. Joined pieces = one NET.
+- PADS = copper showing through the solder mask opening on the upper side. Touch point = the deepest point inside the pad, away from the drill hole. For plated holes up to 1.6 mm use the hole centre, because the probe tip rests on the rim.
+- For each net save its copper area facing down (near) and all its other copper area (far).
+- Coordinates: u = mm from the left edge, v = mm from the back edge, seen from above. Mirror the board when the bottom side faces up.
+- Draw a realistic board picture: green mask, gold pads, white silkscreen, real holes and outline.
+- Clear errors for: no copper layer, damaged zip, board too large, no bare pads. Warn about pads narrower than 0.6 mm.
+
+4. MACHINE POSITION
+- Machine x = mm to the LEFT of the right edge. Machine y = mm forward from the back edge. Start with x = boardWidth - u - 0.2 and y = v - 0.2.
+- Line up: choose two large pads far apart. Go to each one. The user moves the probe with arrow buttons (0.1, 0.5, 1 or 5 mm) until it is over the middle, then confirms. TOUCH must feel the pad.
+- From the two pads calculate shift and rotation, no scaling. If the distance between them is wrong by more than 1 mm, say it may be the wrong board and start again.
+
+5. THE TEST
+- HOME if needed. Order the pads for a short route (nearest next, then 2-opt).
+- Touch one large pad 5 times. The standard deviation is the noise. At least 3 of 5 must make contact, otherwise stop with a clear message.
+- For every pad: MOVE, TOUCH. If no contact, try 4 points around it inside the same pad.
+- Touch every suspicious pad again before calling it a fault.
+
+6. FINDING FAULTS (never use fixed sensor numbers)
+- Two readings differ if the gap is more than the larger of 6 x noise and 6 percent.
+- BREAK: pads of the same net must read the same. If they form two or more groups, the copper is broken. Reading size follows copper area, so estimate where along the track the break is.
+- Expected reading of each net = k * (near + w * far)^p. Fit k, w and p to all nets of this scan with medians, so bad nets do not spoil it. If the fit is poor, or there are fewer than 8 nets, do not use it.
+- If a saved good board of the same design exists, compare with that instead.
+- SHORT: two nets closer than 1.5 mm that read the same while at least one reads clearly too high. Mark the place where they are closest.
+- Any other net far from its expected reading: "Reads too low" or "Reads too high, check by hand".
+- Result "Good" only if every pad was tested, no fault was found AND shorts could really be checked. Otherwise "Needs a check". Never claim more than was measured.
+
+7. RESULT PAGE
+- List of faults, for example: "Broken connection. R1 pin 1 is not connected to U1 pin 4. The break is near the marked circle." Clicking one highlights its copper.
+- Check with the hand probe: MOVE to one pad, LOWER, the user touches the other pad with the hand probe, RESIST, show ohms or "Not connected", then RAISE.
+- Buttons: Save report (one HTML file with picture, faults and all readings), Test again, Next board, Save as the good board (kept in the browser).
+
+8. SIMULATION
+Opening the page with ?sim=1 uses a simulated machine that answers the same commands, so the page can be tested without hardware. Always show a clear banner "Simulated machine. These are not real readings."
+
+Use simple English on the page. Show me it working in simulation first: one good board, one with a cut track, one with two tracks joined.

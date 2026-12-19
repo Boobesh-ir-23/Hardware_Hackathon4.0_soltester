@@ -1,0 +1,164 @@
+Pad comparison, 19 Dec 2026, after rewiring (XSW=GPIO6, YSW=GPIO7), servo DOWN -70 deg
+Homed: X min 0.256 mm, Y min 0.499 mm. All moves accepted (positions echoed back).
+delta = touch - hover (raw touch counts, ESP32-S3 TOUCH1 / GPIO1)
+
+Spot                      machine X,Y     hover    touch     delta
+J2 pin 2 (GND)            91.80,32.70     44988    357089    312101
+J2 pin 2 (GND)            91.80,32.70     45007    358461    313454
+J2 pin 2 (GND)            91.80,32.70     44974    359186    314212
+J9 pin 1 (/X_LIMIT)       23.78,5.02      44466     44728       262
+J9 pin 1 (/X_LIMIT)       23.78,5.02      44485     44763       278
+Bare spot (no copper)     35.71,14.24     44442     44849       407
+Bare spot (no copper)     35.71,14.24     44425     44824       399
+
+Reading:
+- GND pad: huge and repeatable (+312k, about 7x the hover value). Clear contact with a very large
+  capacitance or a path to the tester's own ground.
+- X_LIMIT pad and bare spot: +260..410. Same size as each other, bare spot even higher, so this is
+  the arm/probe moving near the board (stray capacitance), not pad contact. The small net is not
+  distinguishable from bare FR4 at this level yet.
+
+Check (user, multimeter continuity): bare board, J2 GND pad to aluminium = open (no beep).
+So the GND reading is a real capacitance through the insulation, not a short. Readings were not
+frozen, which also argues against a short. Next: confirm the probe actually lands on J9 pin 1
+(that position came from the fit and was never checked by eye).
+
+Servo DOWN changed to -75 deg (firmware uploaded), re-homed: X min 0.256, Y min 0.000 (was 0.499).
+J9 pin 1 found 1 mm toward Y home by eye: machine 23.78,4.02.
+Spot                      machine X,Y     hover    touch     delta
+J9 pin 1 (/X_LIMIT)       23.78,4.02      43201    403525    360324   (raw while down: 418331)
+Bare spot                 35.71,14.24     43219     43489       270
+Bare spot                 35.71,14.24     43223     43499       276
+J2 pin 2 (GND)            91.80,32.70     43139     43390       251   <- missed this time
+
+Reading:
+- Contact vs no contact is now very clear: copper contact = +300k..400k, no copper = +250..410.
+- But the size does not follow copper area. /X_LIMIT (model ~1.9 pF) reads MORE than GND.
+  So these big numbers are not yet a calibrated capacitance. Needs a known-capacitor check.
+- GND pad missed at the same coordinates after re-homing; Y home moved ~0.5 mm (0.499 -> 0.000).
+
+100 uF electrolytic between probe tip and GND, probe up: RAW 69968.00, sd 0, frozen=1 (x3).
+So a very large capacitance makes the sensor stop (frozen), it does not settle near 300-400k.
+The pad contacts (300-400k, sd 80-160, not frozen) are real, moving measurements, not a ceiling.
+Open question: why /X_LIMIT (+360k at -75 deg) > GND (+313k at -70 deg). Not yet compared at the same angle.
+
+Hand-confirmed contact, servo -75 deg, probe left down (no lift):
+J2 pin 2 (GND), user confirmed on pad: RAW 345693 / 345690 / 345775 (sd 104-147). Hover ~43100 -> +302.6k.
+
+J9 pin 1 attempts in place (board reset by each upload, carriage not moved by me):
+-75 at 23.78,3.02: 42850 | -80: 42857 | -85: 42812 | -93: 42860 (all = hover, no contact)
+User edited to -78 and had the monitor open (position may have changed then).
+-79: hover 42446 -> down 51852 / 51855 (sd 14-18) = +9,400. New middle level, not hover, not 300k.
+
+J9 pin 1 (/X_LIMIT), user confirmed tip centred on pad, servo -79:
+in place: 51884 / 51884 / 51855
+c cycles (lift + lower): delta +9388 / +9404 / +9373 (hover ~42477, sd 24-27)  -> repeat spread 31 counts
+
+RESULT (all with user-confirmed contact):
+  GND (J2 pin 2, largest net)      +302,600
+  /X_LIMIT (J9 pin 1, small net)     +9,390   (+-16)
+  bare FR4, no copper                  +270
+Order GND >> X_LIMIT >> bare, as the copper areas predict. Bare-vs-small-net gap is ~35x the bare
+signal and ~600x the repeat spread, so a missing/open small net is clearly detectable.
+The earlier "+360k at J9 pin 1" (-75 deg, 23.78,4.02) was most likely the tip on neighbouring GND
+copper, not on J9 pin 1: the position was never confirmed by eye.
+
+Re-homed: Y min 0.250. Servo -79.
+J4 pin 5 (GND), user confirmed, machine 16.10,61.90: in place 373182; c cycles +386156 / +386400
+  -> same net as J2 pin 2 (+302.6k at -75). Same-net pads differ ~25%: big-net contact reading depends
+     on contact quality/pressure. Still >40x the small net.
+J4 pin 6 (+5V) tries: 15.60,65.40 / 16.10,63.90 / 16.10,64.44 -> ~42950 (no contact)
+J4 pin 6 (+5V), user confirmed centred, machine 13.35,62.69 (line-up said 15.60,65.40: off by -2.25,-2.71):
+in place 79128 / 79100; c cycles +36598 / +36575 / +36577 (spread 23)
+
+SUMMARY, three nets, user-confirmed contact:
+  GND      (J2 p2 / J4 p5)   +302,600 / +386,300   (big net; contact-dependent, ~25% between pads)
+  +5V      (J4 p6)            +36,580  (+-12)
+  /X_LIMIT (J9 p1)             +9,390  (+-16)
+  bare FR4                       +270
+Order matches copper size. Small and medium nets repeat within ~30 counts.
+Positioning: line-up coordinates are off by up to ~3 mm now (board likely moved during rewiring,
+plus ~0.5 mm Y home variation). Re-do the line-up before an automatic run.
+
+NEW LINE-UP (same homing session, Y min 0.250, no re-home):
+  J4 pin 6 (+5V)      board 84.70,64.20  machine 13.35,62.69   +36,580
+  J3 pin 1 (/MX_IN1)  board 11.50,64.20  machine 87.17,63.79   +7,152 / +7,133 / +7,140
+  J7 pin 1 (/HAND)    board 53.50,5.00   machine 44.70,4.80    +7,897 / +7,889 / +7,887
+  J2 pin 2 (GND)      predicted by 3-point fit at 90.13,31.60 -> first try reads 427,052 (GND level)
+  J2 pin 2: user moved X +1.5 mm to 91.63,31.60 and confirmed centred. Contact is intermittent there:
+    in place 43043 (none); c cycles +328,284 then +420 (none). Same spot, lift-lower gives hit or miss.
+    -> marginal contact (pressure/flatness or tip skidding), not position alone.
+
+FIT from 4 line-up pads (affine, least squares): residuals 0.26 / 0.58 / 0.40 / 0.72 mm, all in X.
+  scale u 1.020, v 0.986, rotation -0.84 deg. (3-point fit missed J2 pin 2 by 1.5 mm in X.)
+AUTOMATIC test on pads never guided by eye (c at fitted position, then X offsets +-0.5, +-1.0):
+  J4 pin 2 (/MY_IN2)   23.45,62.84  first try  +8,574   HIT
+  J3 pin 3 (/MX_IN3)   82.57,63.71  hit only at X -1.0 (81.57)  +6,197
+  J6 pin 1 (/PROBE)    37.51,4.69   first try  +2,694   weak (partial contact?)
+  J10 pin 1 (/Y_LIMIT) 16.54,4.38   no contact at any X offset (+430..456) -> likely Y error at front right
+Conclusion: fit lands within about 1 mm; ~1 mm X error on some pads. Needs a small search around each
+pad (or a better X/Y model) before a reliable fully automatic run.
+
+J10 pin 1 (/Y_LIMIT), user guided from fit (16.54,4.38) by +0.7 X, -1.5 Y -> 17.24,2.88, confirmed centred:
+  c cycles +9,802 / +9,788 / +9,772
+5-point affine fit: residuals 0.30 / 0.53 / 0.94 / 0.70 / 0.72 mm.
+Why a straight-line fit cannot get better: along the front pin row (v = 5) Y drops 1.9 mm over 27.5 mm
+of X (J7 -> J10, ~4 deg), along the back row (v = 64.2) only 1.1 mm over 74 mm (~0.85 deg).
+The machine-to-board mapping is not rigid/linear (axes not square, or the Y axis racks/bends with X).
+Needs either a local search around each pad or a non-linear (bilinear / per-region) correction.
+
+SEARCH TEST (same grid as the page now uses: centre, 8 spots at 0.7 mm, 4 at 1.4 mm; contact = delta >= 2000),
+5-point fit, no help from the user:
+  J4 pin 2 (/MY_IN2)   first spot          +8,568
+  J9 pin 1 (/X_LIMIT)  first spot          +9,314
+  J3 pin 2 (/MX_IN2)   first spot          +6,725
+  J6 pin 1 (/PROBE)    first spot          +2,707  (+2,694 earlier at a spot 0.75 mm away: probably the real
+                                                     value for this short net, not edge contact)
+  J3 pin 3 (/MX_IN3)   2nd spot (+0.7 X)   +6,164
+  J4 pin 1 (/MY_IN1)   3rd spot (-0.7 X)   +7,257
+  -> 6 of 6 pads found automatically. Same-net repeat: J3 pin 3 +6,197 earlier vs +6,164 now.
+
+FULL RUN from the website (bridge, search on, 5-point line-up), 73 pads:
+  37 pads found copper, 36 "no copper found". Many of the 36 were confirmed by hand earlier
+  (J4 pin 1/2, J9 pin 1, J10 pin 1, J2 pin 2, J6 pin 1), so these are positioning misses, not defects.
+  Found pads mostly needed +0.7 mm in X; misses cluster later in the run -> position drifted during the run.
+After the run, all 4 line-up pads miss at their saved positions (+240..370 counts). After re-homing
+(X min 0.256, Y min 0.000) they still miss -> not lost steps: the board (or the probe tip) moved.
+Readings of pads that were found agree with earlier single tests (e.g. J3 pin 2 +6,733 vs +6,725;
++5V pads 38,0xx-38,1xx on 7 pads; GND 381k-414k on 9 pads; +3V3 20,0xx on 3 pads).
+
+After the run: J3 pin 1 found again by search at 87.17,65.19 (+1.4 mm Y from its line-up spot): +7,099.
+=> the board moved about 1.4 mm in +Y during the run.
+Angle test on J3 pin 1 (hover 42,537):
+  Probe put down with c/d (fast, 40 -> -79), then raised in 5 deg steps: -79 +7130, -74 +7109, -69 +7107,
+  -64 +7106, -59 +7097, -54 +7102, -49 +7108. Contact holds and the value does not change with angle.
+  Probe lowered slowly from 40 in 5 deg steps: -30..-75 +119..+184, -79 +330 = never touched.
+=> Contact comes from the fast drop (the tip strikes and stays), not from depth. The servo arm swings in an
+   arc, so the tip also slides sideways as it goes down: this is the likely reason the board was pushed
+   1.4 mm over ~400 touch-downs. A lower angle does not make contact on its own.
+
+LINE SCAN across U1 pins 20-26 (0.3 mm steps along the fitted row, 62 readings):
+  copper windows (board u, fit frame): p20 45.39-45.99, p21 47.78-48.38, p22 50.17-50.76, p23 52.55-53.15,
+  p24 54.94-55.54, p25 57.33-57.92, p26 none. Readings: +8.3k, +7.0k, +8.7k, +9.6k, +9.1k, +7.6k.
+  -> pitch on the machine 2.39 mm instead of 2.54: X travel ~6% short in this region (fit error 0 -> 0.8 mm).
+  -> the tip reads copper over only a 0.6-0.9 mm window per pad.
+Search changed: copper threshold 800 (tiny unconnected pins read +1,160..1,600), step 0.4 mm, learned local
+correction map (seeded with the scan). Simulation (Calibration/sim_drift_search.py): route order, smooth map error
++ drift -> 100% found, 0 wrong net.
+SPOT CHECK with learned map (stopped after 8 pads):
+  U1 pin 26 no copper (41 tries) | U1 pin 21 no copper (39 tries, found by the scan 25 min earlier)
+  U1 pin 19 +1,176 and U1 pin 18 +1,160 (found +0.8 mm Y) | U1 pin 6 +6,346 (+0.8 Y) | U1 pin 10 +6,575 first spot
+  J3 pin 6 +35,843 found +0.4 X, +1.6 Y (it was first spot 20 min earlier)
+  -> the tip position keeps changing by 1-1.6 mm, mostly in Y, between and within runs, not monotonic.
+     This is a loose probe (servo horn or tip mount), not something software can predict. Fix mechanically.
+Readings where copper was touched stay consistent (J3 pin 6 +35.7k..35.8k, +5V family 35.7-38.2k).
+
+LIVE CAMERA (19 Dec ~07:00-07:30): DroidCam phone on the frame, read by serve.py from http://127.0.0.1:4747/video (USB).
+  The DroidCam laptop virtual webcam only gave a "Start DroidCam" placeholder / green frames to other programs.
+  Board lock 38-51 pads, fit 0.05-0.06 mm. Marker = blue wire wrap at the probe tip bottom (unique colour, steady +-1.5 px).
+  First run: motor/servo power off (controller reported moves, camera showed none). Y homing then failed: bed jammed.
+  After unjamming: homed OK. Calibration scans at J3 pin 1: all readings -12..-57 (no contact, not even bare board).
+  Camera: tip marker moves only 4 px between 'u' (+40) and 'd' (-79): THE SERVO ARM IS NOT SWINGING.
+SERVO DEAD (19 Dec ~08:00): 5 V present red-brown; signal at the servo plug measured 3.3 V / 0 V by multimeter with a
+  test firmware; GPIO 8 drive/readback fine; servo cold and silent under every pulse pattern (tester, slow sweep,
+  standard 1000-2000 us). Diagnosis firmware kept in ServoSweep/. Tester firmware (Firmware-CapTest) re-uploaded.
